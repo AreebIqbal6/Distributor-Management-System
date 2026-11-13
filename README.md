@@ -47,8 +47,7 @@ A complete, formal software engineering specification conforming to **IEEE Std 8
   4. **SDS Architecture (4-Tier Topology):** [`docs/diagrams/sds_architecture.png`](docs/diagrams/sds_architecture.png)
   5. **ERD (Relational 3NF Database Schema):** [`docs/diagrams/erd_diagram.png`](docs/diagrams/erd_diagram.png)
   6. **SEMANTIC.NET (Domain Ontology Knowledge Graph):** [`docs/diagrams/semantic_net.png`](docs/diagrams/semantic_net.png)
-* **Academic & Technical Evaluation Documentation:**
-  * **DBMS Defense Guide:** [`docs/DBMS_PROJECT_DEFENSE_GUIDE.md`](docs/DBMS_PROJECT_DEFENSE_GUIDE.md) (`.docx` available in `docs/`)
+* **Technical Due Diligence & Audit Documentation:**
   * **Repository Audit Report:** [`docs/Repository_Audit_Report.md`](docs/Repository_Audit_Report.md)
 
 ---
