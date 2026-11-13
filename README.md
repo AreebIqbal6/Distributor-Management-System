@@ -1,12 +1,22 @@
-# Shaheen Global Traders POS
+<p align="center">
+  <img src="public/logo_transparent.png" alt="Shaheen Global Traders Logo" width="160" />
+</p>
 
-A modern, offline-first Point of Sale (POS) and B2B ordering system designed specifically for wholesale and retail trading. Built with performance, reliability, and ease of use in mind.
+<h1 align="center">Shaheen Global Traders POS</h1>
 
-![Shaheen POS](https://img.shields.io/badge/Version-0.5.85-blue)
-![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178c6?logo=typescript&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-Database-3ecf8e?logo=supabase&logoColor=white)
-![Tauri](https://img.shields.io/badge/Tauri-v2-ffc131?logo=tauri&logoColor=black)
+<p align="center">
+  <strong>A modern, offline-first Point of Sale (POS) and B2B ordering system designed specifically for wholesale and retail trading. Built with performance, reliability, and ease of use in mind.</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-0.5.86-blue?style=flat-square" alt="Version 0.5.86" />
+  <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5.0-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Supabase-Database-3ecf8e?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Tauri-v2-ffc131?style=flat-square&logo=tauri&logoColor=black" alt="Tauri" />
+</p>
+
+---
 
 ## 🚀 Features
 
@@ -28,7 +38,7 @@ A modern, offline-first Point of Sale (POS) and B2B ordering system designed spe
 
 A complete, formal software engineering specification conforming to **IEEE Std 830-1998 (SRS)** and **IEEE Std 1016-2009 (SDD/SDS)** is available in both Microsoft Word (`.docx`) and GitHub Markdown (`.md`) formats:
 
-* **IEEE Master Document (MS Word with 6 Embedded Diagrams):** [`docs/Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx`](docs/Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx) (or root [`Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx`](Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx))
+* **IEEE Master Document (MS Word with 6 Embedded Diagrams):** [`docs/Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx`](docs/Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx)
 * **Specification (Markdown):** [`docs/Shaheen_Traders_POS_SRS_DFD_SDS_ERD_SEMANTIC_NET.md`](docs/Shaheen_Traders_POS_SRS_DFD_SDS_ERD_SEMANTIC_NET.md)
 * **Architectural Diagrams (300 DPI Vector-Rendered PNGs):**
   1. **DFD Level 0 (Context):** [`docs/diagrams/dfd_level_0.png`](docs/diagrams/dfd_level_0.png)
@@ -37,6 +47,9 @@ A complete, formal software engineering specification conforming to **IEEE Std 8
   4. **SDS Architecture (4-Tier Topology):** [`docs/diagrams/sds_architecture.png`](docs/diagrams/sds_architecture.png)
   5. **ERD (Relational 3NF Database Schema):** [`docs/diagrams/erd_diagram.png`](docs/diagrams/erd_diagram.png)
   6. **SEMANTIC.NET (Domain Ontology Knowledge Graph):** [`docs/diagrams/semantic_net.png`](docs/diagrams/semantic_net.png)
+* **Academic & Technical Evaluation Documentation:**
+  * **DBMS Defense Guide:** [`docs/DBMS_PROJECT_DEFENSE_GUIDE.md`](docs/DBMS_PROJECT_DEFENSE_GUIDE.md) (`.docx` available in `docs/`)
+  * **Repository Audit Report:** [`docs/Repository_Audit_Report.md`](docs/Repository_Audit_Report.md)
 
 ---
 
