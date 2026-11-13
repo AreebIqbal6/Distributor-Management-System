@@ -56,7 +56,7 @@ export const saveOrderBackup = async (orderId: string, cart: any[], details: any
       // NATIVE TAURI DESKTOP MODE
       let basePath = localStorage.getItem('shaheen_backuppath');
       if (!basePath || basePath.startsWith('Web Folder')) {
-        try { basePath = await desktopDir(); } catch { basePath = 'D:\\AREEB'; }
+        try { basePath = await desktopDir(); } catch { basePath = 'D:\\BACKUP'; }
       }
       
       let secondaryPath = localStorage.getItem('shaheen_secondary_backuppath');

@@ -112,6 +112,6 @@ npm run tauri build
 
 ---
 
-## 📝 License
+## 📝 License & Attribution
 
-Proprietary Software. All rights reserved.
+Proprietary Software. Developed and maintained by [Precision Quality Services](https://precisionqualityservices.vercel.app). All rights reserved.

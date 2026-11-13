@@ -241,14 +241,14 @@ Here are the questions your teacher is most likely to ask you, and the exact, im
 > *"Sir, Create React App is deprecated and uses slow Webpack bundling. Vite uses native ES modules (ESM) during development, giving instant Hot Module Replacement (HMR) and optimized Rollup production builds.  
 > Tailwind CSS uses utility-first Just-In-Time (JIT) compilation. It only bundles the exact CSS classes used in the project, resulting in a minimal CSS bundle (under 125 KB) which is essential for fast mobile loading over 3G/4G networks."*
 
-### Q10: "If the teacher asks: Umer, can you show me where both of your names are in the live system?"
+### Q10: "If the teacher asks: Can you show me where the engineering credentials are in the live system?"
 > **Your Answer:**  
-> *"Yes, Sir! Our names and verified LinkedIn profiles are embedded directly in the software:  
+> *"Yes, Sir! Our engineering credentials and direct verification portal are embedded directly in the software under [Precision Quality Services](https://precisionqualityservices.vercel.app):  
 > 1. In the Admin POS desktop sidebar footer (line 1952 of `AdminPOSView.tsx`).  
 > 2. In the mobile Booker drawer footer (line 1820).  
 > 3. On every printed thermal customer receipt footer (line 278 of `Receipt.tsx`).  
 > 4. In the signature block of every exported Excel sheet (`exportExcel.ts`).  
-> You can click on either 'Areeb Iqbal' or 'Umer Khan' in the live running app, and it will open our verified developer profiles."*
+> Clicking 'Precision Quality Services' in the live running app opens our verified production organization portal."*
 
 ---
 
@@ -258,7 +258,7 @@ If the instructor asks you to open the codebase and show proof of your implement
 
 1. **Frontend Register & Desktop POS Terminal**:  
    - [`src/views/AdminPOSView.tsx`](file:///C:/Users/ESHOP/.gemini/antigravity/scratch/Shaheen-Traders-POS/src/views/AdminPOSView.tsx)  
-   *(Show them the high-speed keyboard register, barcode listener, and line 1952 with your name and LinkedIn link).*
+   *(Show them the high-speed keyboard register, barcode listener, and line 1952 with the Precision Quality Services verification hyperlink).*
 2. **Booker Mobile Touch Interface**:  
    - [`src/views/B2BShopView.tsx`](file:///C:/Users/ESHOP/.gemini/antigravity/scratch/Shaheen-Traders-POS/src/views/B2BShopView.tsx)  
    *(Show them the mobile-first wholesale catalog and cart drawer).*
