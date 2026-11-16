@@ -3,6 +3,7 @@ import React from 'react';
 import Barcode from 'react-barcode';
 import { QRCodeSVG } from 'qrcode.react';
 import { toWords } from 'number-to-words';
+import { getCurrencySymbol, getCurrencyWord } from '../utils/currency';
 
 export interface ReceiptData {
   id: string;
@@ -20,6 +21,13 @@ export interface ReceiptData {
     price: number;
     uom?: string;
   }[];
+  subTotal?: number;
+  taxAmount?: number;
+  taxRate?: number;
+  taxName?: string;
+  previousBalance?: number;
+  netTotalDue?: number;
+  paymentTerms?: string;
   total: number;
 }
 
@@ -45,6 +53,11 @@ export default function Receipt({ data, className = '', isPrintable = true }: Re
   const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
   const outletLocation = localStorage.getItem('shaheen_outlet_location') || 'Main Outlet';
   const logo = localStorage.getItem('shaheen_logo');
+  const ntn = localStorage.getItem('shaheen_ntn') || '';
+  const strn = localStorage.getItem('shaheen_strn') || '';
+  const isBilingual = localStorage.getItem('shaheen_bilingual_receipt') === 'true';
+  const sym = getCurrencySymbol();
+  const currencyWord = getCurrencyWord();
   
   // Smart chunking: first page gets fewer items (has header), continuation pages get more
   const chunks: typeof data.items[] = [];
@@ -126,33 +139,57 @@ export default function Receipt({ data, className = '', isPrintable = true }: Re
                      <span>Ammar: 0335 1243494</span>
                      <span>&bull;</span>
                      <span>Irfan: 0318 2345703</span>
+                  </div>
+                  {(ntn || strn) && (
+                    <div className="text-[9px] font-bold text-slate-600 mt-0.5 tracking-wider flex items-center justify-center gap-3">
+                      {ntn && <span>NTN: {ntn}</span>}
+                      {ntn && strn && <span>&bull;</span>}
+                      {strn && <span>STRN: {strn}</span>}
                     </div>
+                  )}
                 </div>
 
                 {/* 3. Grid Details */}
                 <div className="border-t-2 border-b-2 border-slate-800 py-1 mb-1 print:border-t-2 print:border-b-2 shrink-0">
                    <div className="grid grid-cols-2 gap-x-8 gap-y-0.5 text-[11px]">
                       <div className="flex gap-2">
-                         <span className="font-bold text-slate-900 uppercase">SHOP NAME:</span>
+                         <span className="font-bold text-slate-900 uppercase">
+                           {isBilingual ? 'SHOP NAME / دکان:' : 'SHOP NAME:'}
+                         </span>
                          <span className="text-slate-700">{data.clientName || '-'}</span>
                       </div>
                       <div className="flex gap-2">
-                         <span className="font-bold text-slate-900 uppercase">AREA:</span>
+                         <span className="font-bold text-slate-900 uppercase">
+                           {isBilingual ? 'AREA / علاقہ:' : 'AREA:'}
+                         </span>
                          <span className="text-slate-700">{data.area || '-'}</span>
                       </div>
                       <div className="flex gap-2">
-                         <span className="font-bold text-slate-900 uppercase">DATE OF DELIVERY:</span>
+                         <span className="font-bold text-slate-900 uppercase">
+                           {isBilingual ? 'DATE / تاریخ:' : 'DATE OF DELIVERY:'}
+                         </span>
                          <span className="text-slate-700">{new Date(data.createdAt).toLocaleDateString('en-GB')}</span>
                       </div>
                       <div className="flex gap-2">
-                         <span className="font-bold text-slate-900 uppercase">BOOKER NAME:</span>
+                         <span className="font-bold text-slate-900 uppercase">
+                           {isBilingual ? 'BOOKER / بک کرنے والا:' : 'BOOKER NAME:'}
+                         </span>
                          <span className="text-slate-700">{data.bookerName || '-'}</span>
                       </div>
                       <div className="flex gap-2">
-                         <span className="font-bold text-slate-900 uppercase">ORDER ID:</span>
+                         <span className="font-bold text-slate-900 uppercase">
+                           {isBilingual ? 'ORDER ID / آرڈر نمبر:' : 'ORDER ID:'}
+                         </span>
                          <span className="text-slate-700 font-mono font-bold text-xs self-center">{displayId}</span>
                       </div>
-                      <div></div>
+                      {data.paymentTerms && (
+                        <div className="flex gap-2">
+                           <span className="font-bold text-slate-900 uppercase">
+                             {isBilingual ? 'PAYMENT / ادائیگی:' : 'PAYMENT:'}
+                           </span>
+                           <span className="text-slate-700 font-semibold">{data.paymentTerms}</span>
+                        </div>
+                      )}
                    </div>
                 </div>
               </>
@@ -197,23 +234,33 @@ export default function Receipt({ data, className = '', isPrintable = true }: Re
                 <div className="border-t-2 border-b-2 border-slate-800 py-1 mb-1 print:border-t-2 print:border-b-2 shrink-0">
                    <div className="grid grid-cols-2 gap-x-8 gap-y-0.5 text-[11px]">
                       <div className="flex gap-2">
-                         <span className="font-bold text-slate-900 uppercase">SHOP NAME:</span>
+                         <span className="font-bold text-slate-900 uppercase">
+                           {isBilingual ? 'SHOP NAME / دکان:' : 'SHOP NAME:'}
+                         </span>
                          <span className="text-slate-700">{data.clientName || '-'}</span>
                       </div>
                       <div className="flex gap-2">
-                         <span className="font-bold text-slate-900 uppercase">AREA:</span>
+                         <span className="font-bold text-slate-900 uppercase">
+                           {isBilingual ? 'AREA / علاقہ:' : 'AREA:'}
+                         </span>
                          <span className="text-slate-700">{data.area || '-'}</span>
                       </div>
                       <div className="flex gap-2">
-                         <span className="font-bold text-slate-900 uppercase">DATE OF DELIVERY:</span>
+                         <span className="font-bold text-slate-900 uppercase">
+                           {isBilingual ? 'DATE / تاریخ:' : 'DATE OF DELIVERY:'}
+                         </span>
                          <span className="text-slate-700">{new Date(data.createdAt).toLocaleDateString('en-GB')}</span>
                       </div>
                       <div className="flex gap-2">
-                         <span className="font-bold text-slate-900 uppercase">BOOKER NAME:</span>
+                         <span className="font-bold text-slate-900 uppercase">
+                           {isBilingual ? 'BOOKER / بک کرنے والا:' : 'BOOKER NAME:'}
+                         </span>
                          <span className="text-slate-700">{data.bookerName || '-'}</span>
                       </div>
                       <div className="flex gap-2">
-                         <span className="font-bold text-slate-900 uppercase">ORDER ID:</span>
+                         <span className="font-bold text-slate-900 uppercase">
+                           {isBilingual ? 'ORDER ID / آرڈر نمبر:' : 'ORDER ID:'}
+                         </span>
                          <span className="text-slate-700 font-mono font-bold text-xs self-center">{displayId}</span>
                       </div>
                       <div></div>
@@ -227,13 +274,27 @@ export default function Receipt({ data, className = '', isPrintable = true }: Re
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-200 border-b-2 border-t-2 border-slate-800 text-[11px]">
-                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-8">S.No</th>
-                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-[85px]">SKU</th>
-                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-[105px]">Prod ID</th>
-                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800">Product Name</th>
-                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-[60px]">Quantity</th>
-                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-[65px]">Rate/Pcs</th>
-                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-[75px]">Amount</th>
+                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-8">
+                      {isBilingual ? 'S.No / نمبر' : 'S.No'}
+                    </th>
+                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-[85px]">
+                      {isBilingual ? 'SKU / کوڈ' : 'SKU'}
+                    </th>
+                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-[105px]">
+                      {isBilingual ? 'Barcode / بارکوڈ' : 'Prod ID'}
+                    </th>
+                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800">
+                      {isBilingual ? 'Product Name / تفصیل پروڈکٹ' : 'Product Name'}
+                    </th>
+                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-[60px]">
+                      {isBilingual ? 'Qty / تعداد' : 'Quantity'}
+                    </th>
+                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-[65px]">
+                      {isBilingual ? 'Rate / قیمت' : 'Rate/Pcs'}
+                    </th>
+                    <th className="py-0.5 px-1 font-bold text-slate-900 border-x-2 border-slate-800 text-center w-[75px]">
+                      {isBilingual ? 'Amount / کل رقم' : 'Amount'}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -254,14 +315,61 @@ export default function Receipt({ data, className = '', isPrintable = true }: Re
                 </tbody>
               </table>
               {isLastPage && (
-                <div className="flex flex-col items-end border-b-[3px] border-slate-800 pb-0.5 mt-1 print:border-b-2">
-                  <div className="flex items-center gap-4 text-base mb-0.5">
-                      <span className="font-bold text-slate-900 uppercase tracking-widest text-sm">GRAND TOTAL:</span>
-                      <span className="font-black text-slate-900 text-base">Rs. {data.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
+                <div className="flex flex-col items-end border-b-[3px] border-slate-800 pb-1 mt-1 print:border-b-2">
+                  {typeof data.taxAmount === 'number' && data.taxAmount > 0 ? (
+                    <>
+                      <div className="flex items-center justify-between w-64 text-xs py-0.5 border-b border-dashed border-slate-300">
+                        <span className="font-semibold text-slate-700 uppercase">
+                          {isBilingual ? 'Subtotal / کل میزان:' : 'SUBTOTAL:'}
+                        </span>
+                        <span className="font-bold text-slate-800 font-mono">
+                          {sym} {(data.subTotal || (data.total - data.taxAmount)).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between w-64 text-xs py-0.5 border-b border-dashed border-slate-300">
+                        <span className="font-semibold text-slate-700 uppercase">
+                          {data.taxName || 'GST'} ({data.taxRate || 18}%):
+                        </span>
+                        <span className="font-bold text-slate-800 font-mono">
+                          {sym} {data.taxAmount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                        </span>
+                      </div>
+                    </>
+                  ) : null}
+
+                  <div className="flex items-center gap-4 text-base my-0.5">
+                      <span className="font-bold text-slate-900 uppercase tracking-widest text-sm">
+                        {isBilingual ? 'GRAND TOTAL / کل رقم:' : 'GRAND TOTAL:'}
+                      </span>
+                      <span className="font-black text-slate-900 text-base font-mono">
+                        {sym} {data.total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                      </span>
                   </div>
+
                   <span className="font-semibold text-slate-600 italic text-[9px] uppercase">
-                      Amount in Words: {toWords(Math.floor(data.total))} Rupees Only
+                      Amount in Words: {toWords(Math.floor(data.total))} {currencyWord} Only
                   </span>
+
+                  {typeof data.previousBalance === 'number' && data.previousBalance > 0 && (
+                    <div className="w-full mt-2 pt-1 border-t-2 border-slate-800 flex flex-col items-end bg-amber-50/50 p-1.5 rounded-sm">
+                      <div className="flex items-center justify-between w-72 text-xs py-0.5">
+                        <span className="font-bold text-amber-900 uppercase">
+                          {isBilingual ? 'Previous Khata / سابقہ کھاتہ:' : 'PREVIOUS KHATA BALANCE:'}
+                        </span>
+                        <span className="font-bold text-amber-900 font-mono">
+                          {sym} {data.previousBalance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between w-72 text-[13px] py-0.5 border-t border-amber-300">
+                        <span className="font-black text-slate-900 uppercase">
+                          {isBilingual ? 'Net Total Due / کل واجب الادا:' : 'NET TOTAL BALANCE DUE:'}
+                        </span>
+                        <span className="font-black text-slate-900 font-mono">
+                          {sym} {(data.total + data.previousBalance).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                        </span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -270,9 +378,26 @@ export default function Receipt({ data, className = '', isPrintable = true }: Re
             <div className="shrink-0 mt-auto pt-2">
               {isLastPage ? (
                 <div className="flex justify-between items-end">
-                  <div className="w-56 text-center border-t-2 border-slate-800 pt-1 mt-2">
-                      <p className="text-[10px] font-bold text-slate-900 uppercase tracking-widest">Authorized Sign</p>
-                  </div>
+                  {typeof data.previousBalance === 'number' && data.previousBalance > 0 ? (
+                    <div className="flex items-end gap-6">
+                      <div className="w-44 text-center border-t-2 border-slate-800 pt-1 mt-2">
+                        <p className="text-[9px] font-bold text-slate-900 uppercase tracking-wider">
+                          {isBilingual ? 'Customer Khata Sign / دستخط گاہک' : 'Customer Khata Sign'}
+                        </p>
+                      </div>
+                      <div className="w-44 text-center border-t-2 border-slate-800 pt-1 mt-2">
+                        <p className="text-[9px] font-bold text-slate-900 uppercase tracking-wider">
+                          {isBilingual ? 'Authorized Sign / مجاز دستخط' : 'Authorized Sign'}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="w-56 text-center border-t-2 border-slate-800 pt-1 mt-2">
+                        <p className="text-[10px] font-bold text-slate-900 uppercase tracking-widest">
+                          {isBilingual ? 'Authorized Sign / مجاز دستخط' : 'Authorized Sign'}
+                        </p>
+                    </div>
+                  )}
                   <div className="text-[10px] font-semibold text-slate-500 pt-1.5 uppercase tracking-widest flex flex-col items-end gap-0.5">
                       <span>PAGE {pageNumber} OF {totalPages}</span>
                       <span>Powered by <a href="https://precisionqualityservices.vercel.app" onClick={(e) => { if (window.__TAURI_INTERNALS__) { e.preventDefault(); import("@tauri-apps/plugin-shell").then(m => m.open("https://precisionqualityservices.vercel.app")).catch(console.error); } }} target="_blank" rel="noopener noreferrer" className="hover:underline text-blue-500 hover:text-blue-600 transition-colors">Precision Quality Services</a></span>

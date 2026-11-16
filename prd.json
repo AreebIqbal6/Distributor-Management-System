@@ -1,0 +1,76 @@
+{
+  "project": "Shaheen Traders POS - Commercial Enterprise Feature Expansion",
+  "version": "1.0.0",
+  "stories": [
+    {
+      "id": "STORY-01",
+      "title": "Multi-Currency Management Module",
+      "description": "Provide configurable currency symbol (Rs, $, AED, SAR, EUR, GBP) stored in settings and formatted dynamically across views.",
+      "acceptanceCriteria": [
+        "src/utils/currency.ts exports getCurrencySymbol, formatCurrency, and SUPPORTED_CURRENCIES",
+        "SettingsView allows selecting active currency from supported list",
+        "Cart, POS, and Receipts format amounts using active currency symbol",
+        "Unit tests verify fallback to Rs and formatting rules"
+      ],
+      "passes": true
+    },
+    {
+      "id": "STORY-02",
+      "title": "WhatsApp Customer Invoicing & Ledger Generator",
+      "description": "Create automated 1-click WhatsApp customer invoice and ledger statement dispatchers with Tauri shell and web fallback.",
+      "acceptanceCriteria": [
+        "src/utils/whatsapp.ts exports generateCustomerReceiptWhatsApp and generateLedgerStatementWhatsApp",
+        "Phone number sanitization handles local 03xx to international 923xx format safely",
+        "Receipt modal, Sales History, and Ledger view feature active WhatsApp buttons",
+        "Unit tests cover edge cases (missing phone, special characters in notes, zero balance)"
+      ],
+      "passes": true
+    },
+    {
+      "id": "STORY-03",
+      "title": "Configurable Sales Tax / GST Engine with NTN/STRN",
+      "description": "Add Tax configuration in SettingsView and calculate real-time taxes on cart checkout and receipts.",
+      "acceptanceCriteria": [
+        "SettingsView has Tax Toggle, Tax Rate %, NTN, and STRN inputs with instant persistence",
+        "AdminPOSView calculates taxAmount = (subTotal * taxRate) / 100 when tax is enabled",
+        "Cashier can toggle tax on/off per order if needed",
+        "Receipts display Tax breakdown, rate, NTN, and STRN clearly"
+      ],
+      "passes": true
+    },
+    {
+      "id": "STORY-04",
+      "title": "Customer Khata (Credit) Balance on Receipts",
+      "description": "Display customer previous ledger balance and total outstanding balance on thermal receipts.",
+      "acceptanceCriteria": [
+        "Receipt shows previous balance and net total due when client has credit/outstanding ledger balance",
+        "Customer signature line is clearly displayed for acknowledging credit dues",
+        "Zero or negative balance does not render erroneous negative dues"
+      ],
+      "passes": true
+    },
+    {
+      "id": "STORY-05",
+      "title": "Bilingual Urdu/English Thermal Receipt Mode",
+      "description": "Optional toggle in SettingsView to print bilingual Urdu/English labels on 80mm thermal receipts.",
+      "acceptanceCriteria": [
+        "SettingsView provides toggle for Bilingual Urdu Receipts",
+        "Receipt.tsx displays Urdu subtitles alongside English headers when enabled",
+        "Layout remains perfectly aligned on 80mm roll without text truncation"
+      ],
+      "passes": true
+    },
+    {
+      "id": "STORY-06",
+      "title": "Mobile / Phone UI Perfection & CodeRabbit Quality Gate",
+      "description": "Verify zero mobile layout issues, touch target accessibility, and 5-lens CodeRabbit audit.",
+      "acceptanceCriteria": [
+        "All views render without horizontal overflow on 320px–414px mobile widths",
+        "npm test passes 100% of unit tests",
+        "npm run lint passes with 0 errors and 0 warnings",
+        "npm run build generates clean production bundle"
+      ],
+      "passes": true
+    }
+  ]
+}

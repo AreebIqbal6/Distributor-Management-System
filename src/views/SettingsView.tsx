@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Store, Receipt, Printer, Database, Download, Upload, FolderDown, FolderSearch, AlertTriangle, X, RefreshCw, Eye, EyeOff } from 'lucide-react';
+import { Store, Receipt, Printer, Database, Download, Upload, FolderDown, FolderSearch, AlertTriangle, X, RefreshCw, Eye, EyeOff, Calculator, Globe, Building2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { supabase } from '../lib/supabase';
 import { ensureBackupFolder } from '../utils/backupValidator';
 import { broadcastCloudRevocation, purgeAdminSession } from '../utils/authSecurity';
+import { SUPPORTED_CURRENCIES, getCurrencyCode, setCurrency } from '../utils/currency';
 
 
 export default function SettingsView() {
@@ -22,7 +23,7 @@ export default function SettingsView() {
       const desktop = await desktopDir();
           setBackupPath(desktop);
         } catch {
-          setBackupPath('D:\\AREEB');
+          setBackupPath('D:\\BACKUP');
         }
       }
       
@@ -66,6 +67,34 @@ export default function SettingsView() {
   
   const [cashDrawerKick, setCashDrawerKick] = useState(() => {
     return localStorage.getItem('shaheen_cashdrawerkick') !== 'false';
+  });
+
+  // Multi-Currency & Localization
+  const [currencyCode, setCurrencyCode] = useState(() => getCurrencyCode());
+  const [bilingualReceipt, setBilingualReceipt] = useState(() => {
+    return localStorage.getItem('shaheen_bilingual_receipt') === 'true';
+  });
+
+  // Sales Tax / GST Engine & Registration
+  const [taxEnabled, setTaxEnabled] = useState(() => {
+    return localStorage.getItem('shaheen_tax_enabled') === 'true';
+  });
+  const [taxRate, setTaxRate] = useState(() => {
+    return localStorage.getItem('shaheen_tax_rate') || '18';
+  });
+  const [taxName, setTaxName] = useState(() => {
+    return localStorage.getItem('shaheen_tax_name') || 'GST';
+  });
+  const [ntn, setNtn] = useState(() => {
+    return localStorage.getItem('shaheen_ntn') || '';
+  });
+  const [strn, setStrn] = useState(() => {
+    return localStorage.getItem('shaheen_strn') || '';
+  });
+
+  // Bank Account for WhatsApp Statements
+  const [bankDetails, setBankDetails] = useState(() => {
+    return localStorage.getItem('shaheen_bank_details') || '';
   });
 
   const [adminEmail, setAdminEmail] = useState('');
@@ -184,6 +213,22 @@ export default function SettingsView() {
     localStorage.setItem('shaheen_cashdrawerkick', String(cashDrawerKick));
     localStorage.setItem('shaheen_timezone', timezone);
 
+    // Persist Multi-Currency
+    setCurrency(currencyCode);
+
+    // Persist Bilingual Receipts
+    localStorage.setItem('shaheen_bilingual_receipt', String(bilingualReceipt));
+
+    // Persist Sales Tax / GST Settings
+    localStorage.setItem('shaheen_tax_enabled', String(taxEnabled));
+    localStorage.setItem('shaheen_tax_rate', taxRate.trim());
+    localStorage.setItem('shaheen_tax_name', taxName.trim());
+    localStorage.setItem('shaheen_ntn', ntn.trim());
+    localStorage.setItem('shaheen_strn', strn.trim());
+
+    // Persist Bank Details
+    localStorage.setItem('shaheen_bank_details', bankDetails.trim());
+
     try {
       await supabase.from('settings').upsert({ key: 'shaheen_store_name', value: storeName.trim() });
     } catch (err) {
@@ -191,6 +236,8 @@ export default function SettingsView() {
     }
     
     window.dispatchEvent(new Event('branding_updated'));
+    window.dispatchEvent(new Event('shaheen_tax_changed'));
+    window.dispatchEvent(new Event('shaheen_receipt_config_changed'));
 
     if ('__TAURI_INTERNALS__' in window || '__TAURI__' in window) {
       toast.loading("Validating backup folders...", { id: "save-val" });
@@ -416,6 +463,24 @@ export default function SettingsView() {
                 />
               </div>
               <div className="flex flex-col gap-1.5">
+                <label className="text-[13px] font-semibold text-zinc-600">Active Currency</label>
+                <select 
+                   value={currencyCode} 
+                   onChange={(e) => {
+                     const selected = e.target.value;
+                     setCurrencyCode(selected);
+                     setCurrency(selected);
+                   }}
+                   className="border border-zinc-200 dark:border-zinc-700 rounded-sm px-3 py-2 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 transition-all text-zinc-800 dark:text-zinc-200 font-medium text-[13px] bg-white dark:bg-zinc-800"
+                >
+                  {SUPPORTED_CURRENCIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="flex flex-col gap-1.5">
                 <label className="text-[13px] font-semibold text-zinc-600">System Timezone</label>
                 <select 
                    value={timezone} 
@@ -443,6 +508,116 @@ export default function SettingsView() {
           </div>
         </div>
 
+        {/* Taxation & Legal Registration (FBR / GST) */}
+        <div className="bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-700 rounded-sm shadow-sm overflow-hidden">
+          <div className="border-b border-zinc-100 bg-zinc-50 dark:bg-zinc-900 px-5 py-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Calculator className="text-zinc-600 dark:text-zinc-400" size={18} />
+              <h2 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">Taxation & Legal Registration (GST / FBR)</h2>
+            </div>
+            <div 
+              onClick={() => {
+                const newVal = !taxEnabled;
+                setTaxEnabled(newVal);
+                localStorage.setItem('shaheen_tax_enabled', String(newVal));
+                window.dispatchEvent(new Event('shaheen_tax_changed'));
+              }}
+              className={"w-10 h-5 rounded-full relative cursor-pointer shadow-inner transition-colors " + (taxEnabled ? "bg-blue-600" : "bg-zinc-200 dark:bg-zinc-700")}
+              title="Toggle Sales Tax"
+            >
+              <div className={"w-3.5 h-3.5 bg-white rounded-full absolute top-[3px] shadow-sm transition-all " + (taxEnabled ? "right-1" : "left-1")}></div>
+            </div>
+          </div>
+          <div className="p-5 flex flex-col gap-4 text-[13px]">
+            <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
+              <div>
+                <p className="font-semibold text-zinc-800 dark:text-zinc-200">Enable Automated Sales Tax Calculation</p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">Apply sales tax / GST at checkout and display breakdown on thermal receipts</p>
+              </div>
+              <span className={"text-xs font-bold px-2 py-0.5 rounded " + (taxEnabled ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300" : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400")}>
+                {taxEnabled ? "ACTIVE" : "DISABLED"}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[13px] font-semibold text-zinc-600 dark:text-zinc-400">Tax Name</label>
+                <input 
+                  type="text" 
+                  value={taxName} 
+                  onChange={(e) => setTaxName(e.target.value)} 
+                  placeholder="GST / Sales Tax"
+                  className="border border-zinc-200 dark:border-zinc-700 rounded-sm px-3 py-2 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 transition-all text-zinc-800 dark:text-zinc-200 font-medium text-[13px] bg-white dark:bg-zinc-800" 
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[13px] font-semibold text-zinc-600 dark:text-zinc-400">Default Tax Rate (%)</label>
+                <input 
+                  type="number" 
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value={taxRate} 
+                  onChange={(e) => setTaxRate(e.target.value)} 
+                  placeholder="18"
+                  className="border border-zinc-200 dark:border-zinc-700 rounded-sm px-3 py-2 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 transition-all text-zinc-800 dark:text-zinc-200 font-medium text-[13px] bg-white dark:bg-zinc-800" 
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[13px] font-semibold text-zinc-600 dark:text-zinc-400">National Tax Number (NTN)</label>
+                <input 
+                  type="text" 
+                  value={ntn} 
+                  onChange={(e) => setNtn(e.target.value)} 
+                  placeholder="e.g. 1234567-8"
+                  className="border border-zinc-200 dark:border-zinc-700 rounded-sm px-3 py-2 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 transition-all text-zinc-800 dark:text-zinc-200 font-medium text-[13px] bg-white dark:bg-zinc-800" 
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[13px] font-semibold text-zinc-600 dark:text-zinc-400">Sales Tax Reg. (STRN)</label>
+                <input 
+                  type="text" 
+                  value={strn} 
+                  onChange={(e) => setStrn(e.target.value)} 
+                  placeholder="e.g. 32-77-8761-001-91"
+                  className="border border-zinc-200 dark:border-zinc-700 rounded-sm px-3 py-2 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 transition-all text-zinc-800 dark:text-zinc-200 font-medium text-[13px] bg-white dark:bg-zinc-800" 
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-end mt-1">
+              <button onClick={handleSave} className="bg-blue-600 text-white px-5 py-2 rounded-sm font-semibold shadow-sm hover:bg-blue-700 transition-colors text-[12px]">
+                Save Tax Configuration
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Banking Details (For WhatsApp Invoices & Reminders) */}
+        <div className="bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-700 rounded-sm shadow-sm overflow-hidden">
+          <div className="border-b border-zinc-100 bg-zinc-50 dark:bg-zinc-900 px-5 py-4 flex items-center gap-2">
+            <Building2 className="text-zinc-600 dark:text-zinc-400" size={18} />
+            <h2 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">Business Bank Details (WhatsApp Invoices)</h2>
+          </div>
+          <div className="p-5 flex flex-col gap-3">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Provide bank account, IBAN, or JazzCash/EasyPaisa details to be automatically included at the bottom of WhatsApp receipts and customer ledger payment reminders.
+            </p>
+            <textarea
+              value={bankDetails}
+              onChange={(e) => setBankDetails(e.target.value)}
+              placeholder="e.g. Meezan Bank | Shaheen Traders | IBAN: PK36MEZN0001234567890101&#10;EasyPaisa / JazzCash: 0300-1234567"
+              rows={2}
+              className="w-full border border-zinc-200 dark:border-zinc-700 rounded-sm px-3 py-2 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 transition-all text-zinc-800 dark:text-zinc-200 font-medium text-[13px] bg-white dark:bg-zinc-800"
+            />
+            <div className="flex justify-end">
+              <button onClick={handleSave} className="bg-blue-600 text-white px-5 py-2 rounded-sm font-semibold shadow-sm hover:bg-blue-700 transition-colors text-[12px]">
+                Save Bank Details
+              </button>
+            </div>
+          </div>
+        </div>
+
         {/* Hardware Integration */}
         <div className="bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-700 rounded-sm shadow-sm overflow-hidden">
           <div className="border-b border-zinc-100 bg-zinc-50 dark:bg-zinc-900 px-5 py-4 flex items-center gap-2">
@@ -450,6 +625,23 @@ export default function SettingsView() {
             <h2 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">Hardware Integration</h2>
           </div>
           <div className="p-5 flex flex-col gap-3 text-[13px]">
+            <div className="flex items-center justify-between py-2 border-b border-zinc-100 dark:border-zinc-800">
+              <div>
+                <p className="font-semibold text-zinc-800 dark:text-zinc-200">Bilingual Urdu / English Thermal Receipts (اردو رسید)</p>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">Print dual Urdu and English headers, item column names, and khata notes on 80mm receipts</p>
+              </div>
+              <div 
+                onClick={() => {
+                  const newVal = !bilingualReceipt;
+                  setBilingualReceipt(newVal);
+                  localStorage.setItem('shaheen_bilingual_receipt', String(newVal));
+                  window.dispatchEvent(new Event('shaheen_receipt_config_changed'));
+                }}
+                className={"w-10 h-5 rounded-full relative cursor-pointer shadow-inner transition-colors " + (bilingualReceipt ? "bg-blue-600" : "bg-zinc-200 dark:bg-zinc-700")}
+              >
+                <div className={"w-3.5 h-3.5 bg-white rounded-full absolute top-[3px] shadow-sm transition-all " + (bilingualReceipt ? "right-1" : "left-1")}></div>
+              </div>
+            </div>
             <div className="flex items-center justify-between py-2 border-b border-zinc-100">
               <div>
                 <p className="font-semibold text-zinc-800 dark:text-zinc-200">Auto-Print Receipt</p>

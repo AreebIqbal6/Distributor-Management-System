@@ -30,6 +30,7 @@ import IncomingOrdersView from '../components/admin/IncomingOrdersView';
 import { PosCatalogGrid } from './pos/PosCatalogGrid';
 import { PosCartPanel } from './pos/PosCartPanel';
 import { PosCheckoutPanel } from './pos/PosCheckoutPanel';
+import { generateCustomerReceiptWhatsAppText, openWhatsAppMessage } from '../utils/whatsapp';
 import { PosIncomingAlertDrawer } from './pos/PosIncomingAlertDrawer';
 
 import { QRCodeSVG } from 'qrcode.react';
@@ -804,10 +805,50 @@ export default function AdminPOSView() {
     return item.price * item.quantity;
   }, []);
 
+  // Sales Tax / GST Engine Configuration
+  const [taxEnabled, setTaxEnabled] = useState(() => localStorage.getItem('shaheen_tax_enabled') === 'true');
+  const [taxRate, setTaxRate] = useState(() => parseFloat(localStorage.getItem('shaheen_tax_rate') || '18') || 18);
+  const [taxName, setTaxName] = useState(() => localStorage.getItem('shaheen_tax_name') || 'GST');
+  const [orderTaxExempt, setOrderTaxExempt] = useState(false);
+
+  useEffect(() => {
+    const updateTax = () => {
+      setTaxEnabled(localStorage.getItem('shaheen_tax_enabled') === 'true');
+      setTaxRate(parseFloat(localStorage.getItem('shaheen_tax_rate') || '18') || 18);
+      setTaxName(localStorage.getItem('shaheen_tax_name') || 'GST');
+    };
+    window.addEventListener('shaheen_tax_changed', updateTax);
+    return () => window.removeEventListener('shaheen_tax_changed', updateTax);
+  }, []);
+
   // Prevent subtotal loop freezing on weak CPUs
   const subTotal = useMemo(() => cart.reduce((sum, item) => sum + calculateItemPrice(item), 0), [cart, calculateItemPrice]);
-  const tax = 0; 
+  const tax = useMemo(() => {
+    if (!taxEnabled || orderTaxExempt) return 0;
+    return (subTotal * taxRate) / 100;
+  }, [subTotal, taxEnabled, orderTaxExempt, taxRate]);
   const total = useMemo(() => subTotal + tax, [subTotal, tax]);
+
+  // Customer Khata (Credit) Outstanding Balance Calculation
+  const customerPreviousBalance = useMemo(() => {
+    if (!clientName || !clientName.trim()) return 0;
+    const target = clientName.trim().toLowerCase();
+    let billed = 0;
+    (pastOrders || []).forEach(o => {
+      if (o.status === 'CANCELLED') return;
+      const c = (o.clientName || o.client_name || '').toLowerCase();
+      if (c === target) billed += (o.total || 0);
+    });
+    let paid = 0;
+    try {
+      const payments: any[] = JSON.parse(localStorage.getItem('shaheen_ledger_payments') || '[]');
+      payments.forEach(p => {
+        if ((p.clientName || '').toLowerCase() === target) paid += (p.amount || 0);
+      });
+    } catch {}
+    const bal = billed - paid;
+    return bal > 0 ? bal : 0;
+  }, [clientName, pastOrders]);
 
   // Incoming Orders System
   const [incomingOrders, setIncomingOrders] = useState<any[]>([]);
@@ -1397,6 +1438,10 @@ export default function AdminPOSView() {
       const orderData = {
         items: cart,
         total,
+        subTotal,
+        tax,
+        taxRate: taxEnabled && !orderTaxExempt ? taxRate : 0,
+        taxName,
         clientName: clientName.trim(),
         paymentTerms,
         area,
@@ -1645,6 +1690,40 @@ export default function AdminPOSView() {
                   onStartNewOrder={handleStartNewOrder}
                   subTotal={subTotal}
                   total={total}
+                  tax={tax}
+                  taxRate={taxRate}
+                  taxName={taxName}
+                  taxEnabled={taxEnabled}
+                  orderTaxExempt={orderTaxExempt}
+                  onToggleTaxExempt={() => setOrderTaxExempt(!orderTaxExempt)}
+                  previousBalance={customerPreviousBalance}
+                  onShareWhatsApp={() => {
+                    const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+                    const ntn = localStorage.getItem('shaheen_ntn') || undefined;
+                    const strn = localStorage.getItem('shaheen_strn') || undefined;
+                    const text = generateCustomerReceiptWhatsAppText({
+                      receiptNumber: lastReceiptNumber ? String(lastReceiptNumber) : draftOrderId,
+                      storeName,
+                      clientName,
+                      area,
+                      items: cart.map(item => ({
+                        name: item.name,
+                        quantity: item.quantity,
+                        unit: item.uom,
+                        price: item.price,
+                        total: item.price * item.quantity
+                      })),
+                      subTotal,
+                      taxAmount: tax > 0 ? tax : undefined,
+                      taxRate: tax > 0 ? taxRate : undefined,
+                      total,
+                      previousBalance: customerPreviousBalance,
+                      netTotalDue: customerPreviousBalance ? total + customerPreviousBalance : undefined,
+                      ntn,
+                      strn
+                    });
+                    openWhatsAppMessage(contactNumber, text);
+                  }}
                   clientName={clientName}
                   setClientName={setClientName}
                   shops={shops}
@@ -2032,6 +2111,10 @@ export default function AdminPOSView() {
           cart={cart}
           total={total}
           subTotal={subTotal}
+          taxAmount={tax}
+          taxRate={taxRate}
+          taxName={taxName}
+          previousBalance={customerPreviousBalance}
           clientName={clientName}
           paymentTerms={paymentTerms as string}
           area={area}
@@ -2064,6 +2147,9 @@ export default function AdminPOSView() {
             bookerName={receiptOrderDetails.booker_name || receiptOrderDetails.bookerName || 'Self'}
             contactNumber={receiptOrderDetails.client_phone || receiptOrderDetails.contact_number || receiptOrderDetails.contactNumber || 'N/A'}
             subTotal={receiptOrderDetails.subTotal || receiptOrderDetails.total || receiptOrderDetails.total_amount || 0}
+            taxAmount={receiptOrderDetails.tax || receiptOrderDetails.taxAmount}
+            taxRate={receiptOrderDetails.taxRate}
+            taxName={receiptOrderDetails.taxName}
             createdAt={receiptOrderDetails.created_at || receiptOrderDetails.createdAt || receiptOrderDetails.date}
           />
         )}

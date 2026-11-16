@@ -3,12 +3,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { Product } from '../views/ProductsView';
 import Receipt from './Receipt';
-import { FolderDown, Globe, Printer, X, Check, Download, CheckCircle2 } from 'lucide-react';
+import { FolderDown, Globe, Printer, X, Check, Download, CheckCircle2, MessageCircle } from 'lucide-react';
 import { saveOrderBackup } from '../utils/exportManager';
+import { generateCustomerReceiptWhatsAppText, openWhatsAppMessage } from '../utils/whatsapp';
 import toast from 'react-hot-toast';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
-
-
 
 interface OrderPreviewModalProps {
   isOpen: boolean;
@@ -18,6 +17,10 @@ interface OrderPreviewModalProps {
   cart: CartItem[];
   total: number;
   subTotal: number;
+  taxAmount?: number;
+  taxRate?: number;
+  taxName?: string;
+  previousBalance?: number;
   clientName: string;
   paymentTerms: string;
   area?: string;
@@ -37,6 +40,10 @@ export default function OrderPreviewModal({
   cart,
   total,
   subTotal,
+  taxAmount,
+  taxRate,
+  taxName,
+  previousBalance,
   clientName,
   paymentTerms,
   area,
@@ -51,6 +58,43 @@ export default function OrderPreviewModal({
   const [isCompletedLocally, setIsCompletedLocally] = useState(false);
   const submitting = isSubmitting || isLocalSubmitting;
   const isSubmittingRef = useRef(false);
+
+  const handleShareWhatsApp = async () => {
+    const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+    const ntn = localStorage.getItem('shaheen_ntn') || undefined;
+    const strn = localStorage.getItem('shaheen_strn') || undefined;
+    const text = generateCustomerReceiptWhatsAppText({
+      receiptNumber: draftOrderId,
+      storeName,
+      clientName,
+      area,
+      date: createdAt ? (typeof createdAt === 'string' ? createdAt : createdAt.toISOString()) : new Date().toISOString(),
+      items: cart.map(item => ({
+        name: item.name,
+        quantity: item.quantity,
+        unit: item.uom,
+        price: item.price,
+        total: item.price * item.quantity
+      })),
+      subTotal,
+      taxAmount: taxAmount || (total > subTotal ? total - subTotal : undefined),
+      taxRate,
+      total,
+      previousBalance,
+      netTotalDue: previousBalance ? total + previousBalance : undefined,
+      ntn,
+      strn
+    });
+
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success('Invoice copied to clipboard!');
+    } catch {
+      // Ignore clipboard write restrictions
+    }
+
+    await openWhatsAppMessage(contactNumber, text);
+  };
 
   useEffect(() => {
     if (isOpen) {
@@ -97,6 +141,12 @@ export default function OrderPreviewModal({
                      bookerName: bookerName || 'Irfan',
                      createdAt: createdAt ? (typeof createdAt === 'string' ? createdAt : createdAt.toISOString()) : new Date().toISOString(),
                      items: cart,
+                     subTotal,
+                     taxAmount,
+                     taxRate,
+                     taxName,
+                     previousBalance,
+                     paymentTerms,
                      total: total
                    }} 
                  />
@@ -111,6 +161,13 @@ export default function OrderPreviewModal({
              <>
 
                   <button 
+                    onClick={handleShareWhatsApp}
+                    className="px-4 py-2.5 rounded-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2 shadow-sm"
+                  >
+                   <MessageCircle size={18} />
+                   Share WhatsApp
+                 </button>
+                 <button 
                     onClick={() => {
                       window.print();
                     }}
@@ -158,7 +215,14 @@ export default function OrderPreviewModal({
                  </button>
                )}
 
-               <button 
+                               <button 
+                  onClick={handleShareWhatsApp}
+                  className="px-4 py-2.5 rounded-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <MessageCircle size={18} />
+                  Share WhatsApp
+                </button>
+<button 
                 onClick={async () => {
                   const { exportReceiptToPDF } = await import('../utils/exportPdf');
                    const result = await exportReceiptToPDF(draftOrderId, true);
@@ -238,6 +302,10 @@ export default function OrderPreviewModal({
               createdAt: new Date().toISOString(),
               items: cart,
               subTotal,
+              taxAmount,
+              taxRate,
+              taxName,
+              previousBalance,
               total,
               paymentTerms
             }} 

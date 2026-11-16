@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Package, Printer, ShoppingBag, User, ChevronDown, MapPin, Phone, FileText, X } from 'lucide-react';
+import { Package, Printer, ShoppingBag, User, ChevronDown, MapPin, Phone, FileText, X, MessageCircle } from 'lucide-react';
+import { getCurrencySymbol } from '../../utils/currency';
 import type { CartItem, Booker } from '../../types/index';
 import { formatPakistaniPhone } from '../../utils/formatPhone';
 
@@ -23,6 +24,14 @@ interface PosCheckoutPanelProps {
   setBookerName: (name: string) => void;
   bookersList: Booker[];
   cart: CartItem[];
+  tax?: number;
+  taxRate?: number;
+  taxName?: string;
+  taxEnabled?: boolean;
+  orderTaxExempt?: boolean;
+  onToggleTaxExempt?: () => void;
+  previousBalance?: number;
+  onShareWhatsApp?: () => void;
 }
 
 export const PosCheckoutPanel: React.FC<PosCheckoutPanelProps> = ({
@@ -44,8 +53,17 @@ export const PosCheckoutPanel: React.FC<PosCheckoutPanelProps> = ({
   bookerName,
   setBookerName,
   bookersList,
-  cart
+  cart,
+  tax = 0,
+  taxRate = 18,
+  taxName = 'GST',
+  taxEnabled = false,
+  orderTaxExempt = false,
+  onToggleTaxExempt,
+  previousBalance = 0,
+  onShareWhatsApp
 }) => {
+  const sym = getCurrencySymbol();
   const [showShopDropdown, setShowShopDropdown] = useState(false);
   const [showBookerDropdown, setShowBookerDropdown] = useState(false);
   const [isCustomPayment, setIsCustomPayment] = useState(false);
@@ -89,6 +107,14 @@ export const PosCheckoutPanel: React.FC<PosCheckoutPanelProps> = ({
           </p>
 
           <div className="w-full flex flex-col gap-3 mt-auto shrink-0 border-t border-slate-200 dark:border-zinc-800/50 pt-4 p-4">
+            {onShareWhatsApp && (
+              <button
+                onClick={onShareWhatsApp}
+                className="w-full h-10 bg-emerald-600 hover:bg-emerald-700 text-white rounded-sm font-semibold text-[14px] transition-all flex items-center justify-center gap-2 shadow-sm"
+              >
+                <MessageCircle size={16} /> Share WhatsApp Receipt
+              </button>
+            )}
             <button
               onClick={() => window.print()}
               className="w-full h-10 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-sm font-bold text-[14px] hover:bg-slate-50 dark:hover:bg-slate-700 dark:bg-[#0a0a0c] hover:border-slate-400 transition-all flex items-center justify-center gap-2 shadow-sm"
@@ -109,16 +135,67 @@ export const PosCheckoutPanel: React.FC<PosCheckoutPanelProps> = ({
             <div className="flex justify-between items-center text-slate-500 dark:text-slate-400 text-xs">
               <span>Subtotal</span>
               <span className="font-medium text-slate-700 dark:text-slate-300 break-words max-w-[120px] text-right">
-                Rs {subTotal.toFixed(2)}
+                {sym} {subTotal.toFixed(2)}
               </span>
             </div>
+            {taxEnabled && tax > 0 && !orderTaxExempt && (
+              <div className="flex justify-between items-center text-slate-500 dark:text-slate-400 text-xs">
+                <span className="flex items-center gap-1.5">
+                  <span>{taxName} ({taxRate}%)</span>
+                  {onToggleTaxExempt && (
+                    <button 
+                      onClick={onToggleTaxExempt}
+                      type="button"
+                      className="text-[10px] px-1 py-0.2 bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 rounded border border-slate-300 text-slate-600 dark:text-slate-300 transition-colors"
+                      title="Exempt tax for this customer"
+                    >
+                      Exempt
+                    </button>
+                  )}
+                </span>
+                <span className="font-medium text-slate-700 dark:text-slate-300 break-words max-w-[120px] text-right">
+                  {sym} {tax.toFixed(2)}
+                </span>
+              </div>
+            )}
+            {taxEnabled && orderTaxExempt && (
+              <div className="flex justify-between items-center text-amber-600 dark:text-amber-400 text-xs">
+                <span className="flex items-center gap-1.5">
+                  <span>{taxName} (Tax Exempt)</span>
+                  {onToggleTaxExempt && (
+                    <button 
+                      onClick={onToggleTaxExempt}
+                      type="button"
+                      className="text-[10px] px-1 py-0.2 bg-amber-100 dark:bg-amber-950/40 rounded border border-amber-300 text-amber-800 dark:text-amber-300 transition-colors"
+                    >
+                      Reapply
+                    </button>
+                  )}
+                </span>
+                <span className="font-medium break-words max-w-[120px] text-right">
+                  {sym} 0.00
+                </span>
+              </div>
+            )}
             <div className="border-t border-slate-200 dark:border-zinc-800/50 my-1.5"></div>
             <div className="flex justify-between items-center flex-wrap gap-2">
               <span className="text-slate-800 dark:text-slate-200 font-semibold text-sm">TOTAL</span>
               <span className="font-bold text-lg text-slate-900 dark:text-slate-50 tracking-tight break-words text-right">
-                Rs {total.toFixed(2)}
+                {sym} {total.toFixed(2)}
               </span>
             </div>
+            {previousBalance > 0 && (
+              <div className="mt-1 pt-1 border-t border-dashed border-slate-200 dark:border-zinc-800/50 flex flex-col gap-1 text-xs">
+                <div className="flex justify-between text-amber-600 dark:text-amber-400 font-medium">
+                  <span>Prev. Khata Balance:</span>
+                  <span>{sym} {previousBalance.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-slate-900 dark:text-white font-bold text-sm">
+                  <span>Total Due:</span>
+                  <span className="text-emerald-600 dark:text-emerald-400">{sym} {(total + previousBalance).toFixed(2)}</span>
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200 dark:border-zinc-800/50 rounded-sm p-3 flex flex-col gap-2.5 mb-4 shrink-0 shadow-sm">

@@ -1,6 +1,8 @@
 import type { LedgerPayment } from '../types/index';
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Search, Plus, Trash2, ArrowUpRight, ArrowDownRight, Printer } from 'lucide-react';
+import { BookOpen, Search, Plus, Trash2, ArrowUpRight, ArrowDownRight, Printer, MessageCircle } from 'lucide-react';
+import { getCurrencySymbol } from '../utils/currency';
+import { generateLedgerStatementWhatsAppText, openWhatsAppMessage } from '../utils/whatsapp';
 import toast from 'react-hot-toast';
 
 
@@ -10,6 +12,7 @@ interface LedgerViewProps {
 }
 
 export default function LedgerView({ pastOrders }: LedgerViewProps) {
+  const sym = getCurrencySymbol();
   const [payments, setPayments] = useState<LedgerPayment[]>([]);
   const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -127,7 +130,7 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
           <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800/50 p-5 rounded-2xl flex items-center justify-between">
             <div>
               <p className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Total Outstanding</p>
-              <p className="text-2xl font-black text-slate-900 dark:text-slate-50">Rs {totalReceivables.toLocaleString('en-PK')}</p>
+              <p className="text-2xl font-black text-slate-900 dark:text-slate-50">{sym} {totalReceivables.toLocaleString()}</p>
             </div>
             <div className="w-12 h-12 rounded-full bg-amber-50 dark:bg-amber-900/20 flex items-center justify-center text-amber-600 dark:text-amber-400">
               <ArrowUpRight size={24} />
@@ -152,33 +155,66 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
                 {clientsList.length > 0 ? clientsList.map(c => (
                   <tr key={c.name} className="hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition-colors">
                     <td className="px-6 py-4 font-medium text-slate-900 dark:text-slate-50">{c.name}</td>
-                    <td className="px-6 py-4 text-right text-slate-600 dark:text-slate-400">Rs {c.billed.toLocaleString('en-PK')}</td>
-                    <td className="px-6 py-4 text-right text-green-600 dark:text-green-400 font-medium">Rs {c.paid.toLocaleString('en-PK')}</td>
+                    <td className="px-6 py-4 text-right text-slate-600 dark:text-slate-400">{sym} {c.billed.toLocaleString()}</td>
+                    <td className="px-6 py-4 text-right text-green-600 dark:text-green-400 font-medium">{sym} {c.paid.toLocaleString()}</td>
                     <td className="px-6 py-4 text-right font-bold text-slate-900 dark:text-white">
                        <span className={c.balance > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500'}>
-                         Rs {c.balance.toLocaleString('en-PK')}
+                         {sym} {c.balance.toLocaleString()}
                        </span>
                     </td>
                     <td className="px-6 py-4 text-right">
                       {c.balance > 0 && (
-                        <button
-                          onClick={() => {
-                            const newPayment: LedgerPayment = {
-                              id: Date.now().toString(),
-                              clientName: c.name,
-                              amount: c.balance,
-                              date: new Date().toISOString(),
-                              notes: 'Full balance settled'
-                            };
-                            const updated = [newPayment, ...payments];
-                            setPayments(updated);
-                            localStorage.setItem('shaheen_ledger_payments', JSON.stringify(updated));
-                            toast.success(`Marked ${c.name} as fully paid (Rs ${c.balance.toLocaleString('en-PK')})`);
-                          }}
-                          className="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold transition-colors whitespace-nowrap"
-                        >
-                          ✓ Mark Paid
-                        </button>
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            onClick={() => {
+                              const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+                              const bankDetails = localStorage.getItem('shaheen_bank_details') || undefined;
+                              
+                              const matchingOrder = (pastOrders || []).find((o: any) => 
+                                String(o.clientName || o.client_name || '').toLowerCase() === c.name.toLowerCase() && 
+                                (o.contactNumber || o.client_phone || o.contact_number)
+                              );
+                              const clientPhone = matchingOrder ? (matchingOrder.contactNumber || matchingOrder.client_phone || matchingOrder.contact_number) : undefined;
+                              
+                              const text = generateLedgerStatementWhatsAppText({
+                                clientName: c.name,
+                                storeName,
+                                totalBilled: c.billed,
+                                totalPaid: c.paid,
+                                balanceDue: c.balance,
+                                bankDetails
+                              });
+                              
+                              if (navigator.clipboard?.writeText) {
+                                navigator.clipboard.writeText(text).catch(() => {});
+                              }
+                              toast.success(`WhatsApp statement created for ${c.name}!`);
+                              openWhatsAppMessage(clientPhone, text);
+                            }}
+                            className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-900/50 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap"
+                            title="Send WhatsApp Khata Statement Reminder"
+                          >
+                            <MessageCircle size={14} /> Remind
+                          </button>
+                          <button
+                            onClick={() => {
+                              const newPayment: LedgerPayment = {
+                                id: Date.now().toString(),
+                                clientName: c.name,
+                                amount: c.balance,
+                                date: new Date().toISOString(),
+                                notes: 'Full balance settled'
+                              };
+                              const updated = [newPayment, ...payments];
+                              setPayments(updated);
+                              localStorage.setItem('shaheen_ledger_payments', JSON.stringify(updated));
+                              toast.success(`Marked ${c.name} as fully paid (${sym} ${c.balance.toLocaleString()})`);
+                            }}
+                            className="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold transition-colors whitespace-nowrap"
+                          >
+                            ✓ Mark Paid
+                          </button>
+                        </div>
                       )}
                     </td>
                   </tr>
@@ -212,7 +248,7 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
                       <td className="px-6 py-4 text-slate-600 dark:text-slate-400">{new Date(p.date).toLocaleDateString('en-PK')}</td>
                       <td className="px-6 py-4 font-medium text-slate-900 dark:text-slate-50">{p.clientName}</td>
                       <td className="px-6 py-4 text-slate-500 dark:text-slate-400 truncate max-w-[200px]">{p.notes || '-'}</td>
-                      <td className="px-6 py-4 text-right font-bold text-green-600 dark:text-green-400">+Rs {p.amount.toLocaleString('en-PK')}</td>
+                      <td className="px-6 py-4 text-right font-bold text-green-600 dark:text-green-400">+{sym} {p.amount.toLocaleString()}</td>
                       <td className="px-6 py-4 text-right">
                         <button onClick={() => handleDelete(p.id)} className="text-slate-400 hover:text-red-500 transition-colors p-1"><Trash2 size={16} /></button>
                       </td>
@@ -254,7 +290,7 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
                   </datalist>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 block">Amount Received (Rs)</label>
+                  <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 block">Amount Received ({sym})</label>
                   <input 
                     type="number" 
                     value={formData.amount || ''}
