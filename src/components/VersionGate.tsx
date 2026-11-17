@@ -76,6 +76,16 @@ export default function VersionGate() {
     };
   }, [checkVersion]);
 
+  // Automatically trigger update and reload after a brief 1.5s notice
+  useEffect(() => {
+    if (isOutdated && !isReloading) {
+      const timer = setTimeout(() => {
+        handleUpdateAndReload();
+      }, 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [isOutdated, isReloading]);
+
   const handleUpdateAndReload = async () => {
     setIsReloading(true);
 

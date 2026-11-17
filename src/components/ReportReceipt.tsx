@@ -43,7 +43,8 @@ export default function ReportReceipt({ data, className = '', isPrintable = true
   const rawStore = localStorage.getItem('shaheen_store_name');
   const storeName = (!rawStore || rawStore.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStore;
   const outletLocation = localStorage.getItem('shaheen_outlet_location') || 'Main Outlet';
-  const logo = localStorage.getItem('shaheen_logo');
+  const rawLogo = localStorage.getItem('shaheen_logo');
+  const logo = (!rawLogo || rawLogo.toLowerCase().includes('shaheen') || rawLogo === '/logo_old.png') ? '/logo_transparent.png' : rawLogo;
   
   // Smart chunking: first page gets fewer items (has header), continuation pages get more
   const chunks: typeof data.items[] = [];

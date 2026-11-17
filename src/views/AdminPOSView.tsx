@@ -193,7 +193,8 @@ export default function AdminPOSView() {
   
   const rawStoreName = localStorage.getItem('shaheen_store_name');
   const storeName = (!rawStoreName || rawStoreName.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStoreName;
-  const logo = localStorage.getItem('shaheen_logo');
+  const rawLogo = localStorage.getItem('shaheen_logo');
+  const logo = (!rawLogo || rawLogo.toLowerCase().includes('shaheen') || rawLogo === '/logo_old.png') ? '/logo_transparent.png' : rawLogo;
   
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isAuthChecking, setIsAuthChecking] = useState(true);

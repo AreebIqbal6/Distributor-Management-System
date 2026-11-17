@@ -14,6 +14,8 @@ import { Toaster, ToastBar, toast } from 'react-hot-toast';
 import { X } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import { saveOrderBackup } from './utils/exportManager';
+import { CURRENT_APP_VERSION } from './utils/versionEnforcer';
+import { updateDynamicBrandAndIcons } from './utils/dynamicBrandUpdater';
 
 
 
@@ -122,9 +124,10 @@ export default function App() {
         storeName = 'Distributor Management System';
         localStorage.setItem('shaheen_store_name', storeName);
       }
-      let logo = localStorage.getItem('shaheen_store_logo');
-      if (!logo || logo.includes('shaheen')) {
+      let logo = localStorage.getItem('shaheen_logo') || localStorage.getItem('shaheen_store_logo');
+      if (!logo || logo.toLowerCase().includes('shaheen') || logo === '/logo_old.png') {
         logo = '/logo_transparent.png';
+        localStorage.setItem('shaheen_logo', logo);
         localStorage.setItem('shaheen_store_logo', logo);
       }
       
@@ -133,39 +136,33 @@ export default function App() {
         if (!error && data) {
           const cloudName = data.find(d => d.key === 'shaheen_store_name')?.value;
           const cloudLogo = data.find(d => d.key === 'shaheen_logo')?.value;
-          if (cloudName && !cloudName.toLowerCase().includes('shaheen')) { 
-            storeName = cloudName; 
-            localStorage.setItem('shaheen_store_name', cloudName); 
+          if (cloudName) {
+            if (!cloudName.toLowerCase().includes('shaheen')) { 
+              storeName = cloudName; 
+              localStorage.setItem('shaheen_store_name', cloudName); 
+            } else {
+              storeName = 'Distributor Management System';
+              localStorage.setItem('shaheen_store_name', storeName);
+              supabase.from('settings').upsert({ key: 'shaheen_store_name', value: storeName }).catch(() => {});
+            }
           }
-          if (cloudLogo) { logo = cloudLogo; localStorage.setItem('shaheen_store_logo', cloudLogo); localStorage.setItem('shaheen_logo', cloudLogo); }
+          if (cloudLogo) {
+            if (!cloudLogo.toLowerCase().includes('shaheen') && cloudLogo !== '/logo_old.png') {
+              logo = cloudLogo;
+              localStorage.setItem('shaheen_store_logo', cloudLogo);
+              localStorage.setItem('shaheen_logo', cloudLogo);
+            } else {
+              logo = '/logo_transparent.png';
+              localStorage.setItem('shaheen_store_logo', logo);
+              localStorage.setItem('shaheen_logo', logo);
+              supabase.from('settings').upsert({ key: 'shaheen_logo', value: logo }).catch(() => {});
+            }
+          }
         }
       } catch(e) {}
       
-      // Dynamic Page Titles
-      let pageTitle = storeName;
-      if (location.pathname.startsWith('/admin')) {
-        pageTitle = 'Admin Dashboard | ' + storeName;
-      } else if (location.pathname === '/booker') {
-        pageTitle = 'Shop | ' + storeName;
-      } else if (location.pathname.startsWith('/receipt')) {
-        pageTitle = 'Receipt | ' + storeName;
-      } else if (location.pathname.startsWith('/report')) {
-        pageTitle = 'Report | ' + storeName;
-      } else if (location.pathname === '/select-role') {
-        pageTitle = 'Login | ' + storeName;
-      }
-      document.title = pageTitle;
-      
-      // Update Favicon
-      const icon = document.querySelector('link[rel="icon"]') || document.querySelector('link[rel="apple-touch-icon"]');
-      if (icon) {
-        icon.setAttribute('href', logo);
-      } else {
-        const newIcon = document.createElement('link');
-        newIcon.rel = 'icon';
-        newIcon.href = logo;
-        document.head.appendChild(newIcon);
-      }
+      // Dynamic Page Titles, Favicon, Touch Icons, and Web Manifest link
+      updateDynamicBrandAndIcons(storeName, logo, CURRENT_APP_VERSION);
       
       // Update Tauri Title
       try {
@@ -204,6 +201,13 @@ export default function App() {
       window.removeEventListener('branding_updated', syncBranding);
     };
   }, []);
+
+  // Update dynamic brand, title, and cache-busted icons on route transitions
+  useEffect(() => {
+    const storeName = localStorage.getItem('shaheen_store_name') || 'Distributor Management System';
+    const logo = localStorage.getItem('shaheen_logo') || '/logo_transparent.png';
+    updateDynamicBrandAndIcons(storeName, logo, CURRENT_APP_VERSION);
+  }, [location.pathname]);
 
   // ==========================================
   // PRIORITY 1: THE SYNC BEDROCK (BACKGROUND)

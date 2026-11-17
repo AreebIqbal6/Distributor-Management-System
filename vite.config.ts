@@ -105,17 +105,24 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
         start_url: '/?mode=booker',
+        id: '/?mode=booker&v=0.5.87',
         icons: [
           {
-            src: 'pwa-192x192.png',
+            src: 'pwa-192x192.png?v=0.5.87',
             sizes: '192x192',
             type: 'image/png'
           },
           {
-            src: 'pwa-512x512.png',
+            src: 'pwa-512x512.png?v=0.5.87',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any'
+          },
+          {
+            src: 'pwa-512x512.png?v=0.5.87',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable'
           }
         ]
       }

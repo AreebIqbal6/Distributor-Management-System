@@ -6,6 +6,8 @@ import { supabase } from '../lib/supabase';
 import { ensureBackupFolder } from '../utils/backupValidator';
 import { broadcastCloudRevocation, purgeAdminSession } from '../utils/authSecurity';
 import { SUPPORTED_CURRENCIES, getCurrencyCode, setCurrency } from '../utils/currency';
+import { updateDynamicBrandAndIcons } from '../utils/dynamicBrandUpdater';
+import packageJson from '../../package.json';
 
 
 export default function SettingsView() {
@@ -51,7 +53,8 @@ export default function SettingsView() {
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
   const [updateStatus, setUpdateStatus] = useState('');
   const [logo, setLogo] = useState(() => {
-    return localStorage.getItem('shaheen_logo') || '';
+    const raw = localStorage.getItem('shaheen_logo') || '';
+    return (!raw || raw.toLowerCase().includes('shaheen') || raw === '/logo_old.png') ? '/logo_transparent.png' : raw;
   });
   
   const [outletLocation, setOutletLocation] = useState(() => {
@@ -196,6 +199,7 @@ export default function SettingsView() {
         }
         
         window.dispatchEvent(new Event('branding_updated'));
+        updateDynamicBrandAndIcons(storeName, base64, packageJson.version);
         toast.success('Logo compressed and updated globally!');
       };
       img.src = event.target?.result as string;
@@ -239,6 +243,7 @@ export default function SettingsView() {
     window.dispatchEvent(new Event('branding_updated'));
     window.dispatchEvent(new Event('shaheen_tax_changed'));
     window.dispatchEvent(new Event('shaheen_receipt_config_changed'));
+    updateDynamicBrandAndIcons(storeName.trim(), logo, packageJson.version);
 
     if ('__TAURI_INTERNALS__' in window || '__TAURI__' in window) {
       toast.loading("Validating backup folders...", { id: "save-val" });

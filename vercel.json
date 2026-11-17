@@ -26,7 +26,7 @@
   ],
   "headers": [
     {
-      "source": "/(sw\\.js|index\\.html|admin\\.html|manifest\\.webmanifest|manifest-admin\\.json|workbox-.*\\.js)",
+      "source": "/(sw\\.js|index\\.html|admin\\.html|manifest\\.webmanifest|manifest-admin\\.json|workbox-.*\\.js|version\\.json)",
       "headers": [
         {
           "key": "Cache-Control",

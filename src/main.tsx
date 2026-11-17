@@ -6,39 +6,85 @@ import App from './App.tsx'
 import ErrorBoundary from './components/ErrorBoundary.tsx'
 import { registerSW } from 'virtual:pwa-register'
 import toast from 'react-hot-toast';
+import packageJson from '../package.json';
+import { updateDynamicBrandAndIcons } from './utils/dynamicBrandUpdater';
 
-// Register PWA service worker with manual prompt
+const CURRENT_VERSION = packageJson.version;
+
+// Pre-flight boot self-healing & automatic cache purging on version upgrade
+try {
+  const legacyStoreName = localStorage.getItem('shaheen_store_name');
+  if (!legacyStoreName || legacyStoreName.toLowerCase().includes('shaheen')) {
+    localStorage.setItem('shaheen_store_name', 'Distributor Management System');
+  }
+
+  const legacyLogo = localStorage.getItem('shaheen_logo');
+  if (!legacyLogo || legacyLogo.toLowerCase().includes('shaheen') || legacyLogo === '/logo_old.png') {
+    localStorage.setItem('shaheen_logo', '/logo_transparent.png');
+  }
+
+  const legacyStoreLogo = localStorage.getItem('shaheen_store_logo');
+  if (!legacyStoreLogo || legacyStoreLogo.toLowerCase().includes('shaheen') || legacyStoreLogo === '/logo_old.png') {
+    localStorage.setItem('shaheen_store_logo', '/logo_transparent.png');
+  }
+
+  // Version check for CacheStorage purging
+  const storedVersion = localStorage.getItem('dms_app_version');
+  if (storedVersion !== CURRENT_VERSION) {
+    console.log(`[Version Transition] Upgrading from ${storedVersion || 'legacy'} to ${CURRENT_VERSION}`);
+    localStorage.setItem('dms_app_version', CURRENT_VERSION);
+    if (typeof window !== 'undefined' && 'caches' in window) {
+      caches.keys().then((keys) => {
+        keys.forEach((key) => caches.delete(key));
+      }).catch(console.warn);
+    }
+  }
+
+  // Apply clean dynamic branding & cache-busted icons immediately at boot
+  const bootStoreName = localStorage.getItem('shaheen_store_name') || 'Distributor Management System';
+  const bootLogo = localStorage.getItem('shaheen_logo') || '/logo_transparent.png';
+  updateDynamicBrandAndIcons(bootStoreName, bootLogo, CURRENT_VERSION);
+} catch (e) {
+  console.warn('[Bootstrap] Error during pre-flight setup:', e);
+}
+
+// Controller change listener for instant seamless reload on SW activation
+let refreshing = false;
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!refreshing) {
+      refreshing = true;
+      console.log('[PWA] Service Worker updated and claimed clients. Reloading...');
+      window.location.reload();
+    }
+  });
+}
+
+// Register PWA service worker with automatic prompt and auto-activation
 const updateSW = registerSW({
   immediate: true,
   onNeedRefresh() {
-    toast(
-      (t) => (
-        <div 
-          onClick={() => updateSW(true)} 
-          style={{ cursor: 'pointer', fontWeight: 'bold' }}
-        >
-          🚀 New update available! Click here to reload.
-        </div>
-      ),
-      {
-        duration: Infinity,
-        position: 'top-center',
-        style: {
-          background: '#3b82f6',
-          color: '#fff',
-        }
-      }
-    );
+    console.log('[PWA] New version detected! Automatically activating update...');
+    toast.loading('Applying system update...', { id: 'pwa-auto-update', duration: 2500 });
+    // Proactively skip waiting and claim clients
+    updateSW(true);
   },
   onOfflineReady() {
-    console.log("App ready to work offline");
+    console.log('[PWA] App ready to work offline');
   },
 });
 
-// Check for updates every 15 minutes
+// Check for updates every 3 minutes
 setInterval(() => {
   updateSW(false);
-}, 15 * 60 * 1000);
+}, 3 * 60 * 1000);
+
+// Also check when tab / app comes into foreground
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    updateSW(false);
+  }
+});
 
 // Auto-recover from Vite chunk hash mismatches during app updates / Vercel deployments
 window.addEventListener('vite:preloadError', (event) => {

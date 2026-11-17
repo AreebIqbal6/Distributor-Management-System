@@ -1,12 +1,12 @@
 {
   "name": "distributor-management-system",
   "private": true,
-  "version": "0.5.86",
+  "version": "0.5.87",
   "type": "module",
   "main": "main.cjs",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node -e \"const fs=require('fs'); fs.writeFileSync('dist/admin.html', fs.readFileSync('dist/admin.html', 'utf8').replace('manifest.webmanifest', 'manifest-admin.json')); const m=JSON.parse(fs.readFileSync('dist/manifest.webmanifest','utf8')); m.name='Distributor Management System'; m.short_name='DMS'; m.start_url='/?mode=admin'; m.id='/?mode=admin'; fs.writeFileSync('dist/manifest-admin.json', JSON.stringify(m)); const pkg=JSON.parse(fs.readFileSync('package.json','utf8')); const vInfo=JSON.stringify({version:pkg.version,minRequiredVersion:pkg.version,updatedAt:new Date().toISOString()},null,2); fs.writeFileSync('dist/version.json', vInfo); fs.writeFileSync('public/version.json', vInfo);\"",
+    "build": "vite build && node -e \"const fs=require('fs'); fs.writeFileSync('dist/admin.html', fs.readFileSync('dist/admin.html', 'utf8').replace('manifest.webmanifest', 'manifest-admin.json')); const m=JSON.parse(fs.readFileSync('dist/manifest.webmanifest','utf8')); const pkg=JSON.parse(fs.readFileSync('package.json','utf8')); m.name='Distributor Management System'; m.short_name='DMS'; m.start_url='/?mode=admin'; m.id='/?mode=admin&v=' + pkg.version; fs.writeFileSync('dist/manifest-admin.json', JSON.stringify(m)); const vInfo=JSON.stringify({version:pkg.version,minRequiredVersion:pkg.version,updatedAt:new Date().toISOString()},null,2); fs.writeFileSync('dist/version.json', vInfo); fs.writeFileSync('public/version.json', vInfo);\"",
     "lint": "eslint .",
     "test": "vitest run",
     "preview": "vite preview",

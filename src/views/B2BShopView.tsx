@@ -36,13 +36,17 @@ export default function B2BShopView({ isImpersonating = false }: B2BShopViewProp
     const n = localStorage.getItem('shaheen_store_name');
     return (!n || n.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : n;
   });
-  const [logo, setLogo] = useState(() => localStorage.getItem('shaheen_store_logo') || '/logo_transparent.png');
+  const [logo, setLogo] = useState(() => {
+    const raw = localStorage.getItem('shaheen_store_logo') || localStorage.getItem('shaheen_logo');
+    return (!raw || raw.toLowerCase().includes('shaheen') || raw === '/logo_old.png') ? '/logo_transparent.png' : raw;
+  });
 
   useEffect(() => {
     const handleBranding = () => {
       const n = localStorage.getItem('shaheen_store_name');
       setStoreName((!n || n.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : n);
-      setLogo(localStorage.getItem('shaheen_store_logo') || '/logo_transparent.png');
+      const raw = localStorage.getItem('shaheen_store_logo') || localStorage.getItem('shaheen_logo');
+      setLogo((!raw || raw.toLowerCase().includes('shaheen') || raw === '/logo_old.png') ? '/logo_transparent.png' : raw);
     };
     window.addEventListener('branding_updated', handleBranding);
     return () => window.removeEventListener('branding_updated', handleBranding);

@@ -53,7 +53,8 @@ export default function Receipt({ data, className = '', isPrintable = true }: Re
   const rawStore = localStorage.getItem('shaheen_store_name');
   const storeName = (!rawStore || rawStore.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStore;
   const outletLocation = localStorage.getItem('shaheen_outlet_location') || 'Main Outlet';
-  const logo = localStorage.getItem('shaheen_logo');
+  const rawLogo = localStorage.getItem('shaheen_logo');
+  const logo = (!rawLogo || rawLogo.toLowerCase().includes('shaheen') || rawLogo === '/logo_old.png') ? '/logo_transparent.png' : rawLogo;
   const ntn = localStorage.getItem('shaheen_ntn') || '';
   const strn = localStorage.getItem('shaheen_strn') || '';
   const isBilingual = localStorage.getItem('shaheen_bilingual_receipt') === 'true';
