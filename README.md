@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/word-banner.png" alt="Distributor Management System" width="360" />
+  <img src="public/dms-logo.png" alt="Distributor Management System Logo" width="140" />
 </p>
 
 <h1 align="center">Distributor Management System (DMS)</h1>
