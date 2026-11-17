@@ -23,7 +23,7 @@ export const exportReceiptToExcel = async (data: ReceiptData) => {
 
   // 1. Generate Base64 Images Locally
   const isDesktop = typeof window !== 'undefined' && ('__TAURI_INTERNALS__' in window || '__TAURI__' in window);
-  const baseUrl = isDesktop ? 'https://shaheen-traders-pos.vercel.app' : window.location.origin;
+  const baseUrl = isDesktop ? 'https://distributormanagementsystem.vercel.app' : window.location.origin;
   const receiptUrl = `${baseUrl}/receipt/${data.id}`;
   const qrBase64 = await QRCode.toDataURL(receiptUrl, { margin: 1, width: 150 });
   
@@ -75,7 +75,7 @@ export const exportReceiptToExcel = async (data: ReceiptData) => {
   // Title
   sheet.mergeCells('A4:G4');
   const titleCell = sheet.getCell('A4');
-  titleCell.value = 'SHAHEEN WHOLESALE';
+  titleCell.value = 'DISTRIBUTOR MANAGEMENT SYSTEM';
   titleCell.font = { size: 24, bold: true };
   titleCell.alignment = { horizontal: 'center' };
 

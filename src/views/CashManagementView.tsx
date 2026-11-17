@@ -197,7 +197,7 @@ export default function CashManagementView({
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `Shaheen_Shift_${activeShift.shiftNumber}_Movements.csv`);
+    link.setAttribute('download', `DMS_Shift_${activeShift.shiftNumber}_Movements.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -630,7 +630,7 @@ export default function CashManagementView({
 
         {/* Footer Credit & Commercial Assurance */}
         <div className="text-center pt-4 pb-2 text-xs text-slate-400 dark:text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200 dark:border-zinc-800">
-          <span>Enterprise Cash Flow & Shift Reconciler • Shaheen Global Traders</span>
+          <span>Enterprise Cash Flow & Shift Reconciler • Distributor Management System</span>
           <a
             href="https://precisionqualityservices.vercel.app"
             target="_blank"

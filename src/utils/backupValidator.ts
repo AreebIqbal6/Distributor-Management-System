@@ -22,16 +22,16 @@ export const ensureBackupFolder = async (basePath: string, isSecondary: boolean 
     }
 
     // 3. Define the mandatory subfolder
-    const shaheenPath = `${cleanPath}\\SHAHEEN BACKUP`;
+    const dmsPath = `${cleanPath}\\DMS BACKUP`;
     
-    // 4. Check if SHAHEEN BACKUP exists. If not, forcefully create it.
-    const shaheenExists = await exists(shaheenPath);
-    if (!shaheenExists) {
-      console.log(`[Backup Validator] Creating missing directory: ${shaheenPath}`);
-      await mkdir(shaheenPath, { recursive: true });
+    // 4. Check if DMS BACKUP exists. If not, forcefully create it.
+    const dmsExists = await exists(dmsPath);
+    if (!dmsExists) {
+      console.log(`[Backup Validator] Creating missing directory: ${dmsPath}`);
+      await mkdir(dmsPath, { recursive: true });
     }
 
-    return shaheenPath; 
+    return dmsPath; 
   } catch (err) {
     console.error(`[Backup Validator] Critical failure creating folder at ${basePath}:`, err);
     return null; // Return null on failure so the manager knows to abort

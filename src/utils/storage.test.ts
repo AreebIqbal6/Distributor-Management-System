@@ -27,7 +27,7 @@ describe('Defensive Storage Utility (safeGetJSON & safeSetJSON)', () => {
   });
 
   it('correctly parses and returns valid JSON objects and arrays', () => {
-    const user = { id: 'u1', name: 'Shaheen Admin', role: 'admin' };
+    const user = { id: 'u1', name: 'DMS Admin', role: 'admin' };
     localStorage.setItem('shaheen_user', JSON.stringify(user));
     const result = safeGetJSON('shaheen_user', null);
     expect(result).toEqual(user);

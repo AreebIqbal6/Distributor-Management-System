@@ -127,7 +127,7 @@ export default function VersionGate() {
         </h2>
 
         <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-          This version of <strong>Shaheen Traders POS</strong> is out of date and can no longer be used. All Booker and Admin devices must run the latest version to maintain data synchronization.
+          This version of <strong>Distributor Management System</strong> is out of date and can no longer be used. All Booker and Admin devices must run the latest version to maintain data synchronization.
         </p>
 
         {/* Version Compare Badges */}

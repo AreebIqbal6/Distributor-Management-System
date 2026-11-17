@@ -33,14 +33,15 @@ const ITEMS_CONTINUATION_PAGE = 45; // Continuation pages have no header/details
 
 export default function ReportReceipt({ data, className = '', isPrintable = true }: ReportReceiptProps) {
   const isDesktop = typeof window !== 'undefined' && ('__TAURI_INTERNALS__' in window || '__TAURI__' in window);
-  const baseUrl = isDesktop ? 'https://shaheenglobaltraders.vercel.app' : window.location.origin;
+  const baseUrl = isDesktop ? 'https://distributormanagementsystem.vercel.app' : window.location.origin;
   const receiptUrl = `${baseUrl}/report/${data.id}`;
   // Use the ID directly
   const displayId = data.id;
   // For barcode, ensure the value isn't too long
   const barcodeValue = data.id;
   const storeAddress = localStorage.getItem('shaheen_address') || 'Gulberg';
-  const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+  const rawStore = localStorage.getItem('shaheen_store_name');
+  const storeName = (!rawStore || rawStore.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStore;
   const outletLocation = localStorage.getItem('shaheen_outlet_location') || 'Main Outlet';
   const logo = localStorage.getItem('shaheen_logo');
   
@@ -108,7 +109,7 @@ export default function ReportReceipt({ data, className = '', isPrintable = true
                     {logo ? (
                       <img src={logo} alt="Store Logo" className="w-[120px] h-[85px] object-contain mix-blend-multiply" />
                     ) : (
-                      <img src="/logo_transparent.png" alt="Shaheen Logo" className="w-[140px] h-[85px] object-contain mix-blend-multiply" />
+                      <img src="/logo_transparent.png" alt="Distributor Management System Logo" className="w-[140px] h-[85px] object-contain mix-blend-multiply" />
                     )}
                   </div>
                   <div className="flex flex-col items-end w-1/3 pt-1">
@@ -166,7 +167,7 @@ export default function ReportReceipt({ data, className = '', isPrintable = true
                    <span className="text-[10px] text-slate-500 font-mono mt-0.5 font-bold tracking-widest">{displayId}</span>
                  </div>
                  <div className="flex flex-col items-center justify-center w-1/3">
-                   <img src="/logo_transparent.png" alt="Shaheen Logo" className="w-16 h-16 object-contain mix-blend-multiply" />
+                   <img src="/logo_transparent.png" alt="Distributor Management System Logo" className="w-16 h-16 object-contain mix-blend-multiply" />
                  </div>
                  <div className="flex flex-col items-end w-1/3 pt-0">
                    <span className="text-[6.5px] font-bold tracking-[0.2em] text-slate-800 mb-0.5 mr-0.5">SCAN TO VERIFY</span>

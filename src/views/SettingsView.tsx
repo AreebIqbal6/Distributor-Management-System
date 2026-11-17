@@ -40,7 +40,8 @@ export default function SettingsView() {
   });
   
   const [storeName, setStoreName] = useState(() => {
-    return localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+    const n = localStorage.getItem('shaheen_store_name');
+    return (!n || n.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : n;
   });
   
   const [timezone, setTimezone] = useState(() => {
@@ -606,7 +607,7 @@ export default function SettingsView() {
             <textarea
               value={bankDetails}
               onChange={(e) => setBankDetails(e.target.value)}
-              placeholder="e.g. Meezan Bank | Shaheen Traders | IBAN: PK36MEZN0001234567890101&#10;EasyPaisa / JazzCash: 0300-1234567"
+              placeholder="e.g. Meezan Bank | Distributor Management System | IBAN: PK36MEZN0001234567890101&#10;EasyPaisa / JazzCash: 0300-1234567"
               rows={2}
               className="w-full border border-zinc-200 dark:border-zinc-700 rounded-sm px-3 py-2 focus:outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-400 transition-all text-zinc-800 dark:text-zinc-200 font-medium text-[13px] bg-white dark:bg-zinc-800"
             />
@@ -857,7 +858,7 @@ export default function SettingsView() {
             <p className="text-[14px] text-blue-900/70 dark:text-blue-200/70 mb-2 leading-relaxed max-w-3xl">
               This is the absolute path on your PC or USB drive where the system will silently and automatically export a complete backup.
               <br />
-              <span className="font-semibold text-blue-700 dark:text-blue-400">A "SHAHEEN BACKUP" folder will automatically be created inside this path.</span>
+              <span className="font-semibold text-blue-700 dark:text-blue-400">A "DMS BACKUP" folder will automatically be created inside this path.</span>
             </p>
             <div className="flex items-center gap-2">
               <input 
@@ -885,7 +886,7 @@ export default function SettingsView() {
             <p className="text-[14px] text-emerald-900/70 dark:text-emerald-200/70 mb-2 leading-relaxed max-w-3xl">
               This is an optional secondary location. If a path is provided here, the system will simultaneously save the exact same backup files.
               <br />
-              <span className="font-semibold text-emerald-700 dark:text-emerald-400">A "SHAHEEN BACKUP" folder will automatically be created inside this path.</span>
+              <span className="font-semibold text-emerald-700 dark:text-emerald-400">A "DMS BACKUP" folder will automatically be created inside this path.</span>
             </p>
             <div className="flex items-center gap-2">
               <input 

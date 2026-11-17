@@ -1,0 +1,10 @@
+feat: comprehensive system rebranding to Distributor Management System (DMS)
+
+- Replaced all visual brand assets with provided DMS LOGO and WORD BANNER
+- Generated multi-resolution assets: Web PWA (192, 512), favicon (svg, ico, 16, 32), apple-touch-icon, Android mipmaps (mdpi to xxxhdpi), iOS AppIcons, and desktop Windows .ico
+- Renamed application, document titles, OpenGraph, and PWA manifest to Distributor Management System (DMS)
+- Updated Tauri configuration (productName, window title, identifier, CLI description)
+- Updated UI views (Login screen, Register, B2B Shop, Receipt views, Thermal Z-report, Settings, Our Order)
+- Added automatic runtime migration in App.tsx converting any legacy store name to Distributor Management System
+- Updated backup folder default to DMS BACKUP
+- All 65 unit tests passing, 0 ESLint errors/warnings, clean production build

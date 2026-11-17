@@ -1,4 +1,4 @@
-# Project: Shaheen Traders B2B Wholesale & Retail POS
+# Project: Distributor Management System (DMS) - B2B Wholesale & Retail ERP
 
 ## Architecture Overview
 The system is an enterprise-grade Progressive Web Application (PWA) and Desktop POS application built with React 18, TypeScript, Vite, Tailwind CSS, Zustand, and Supabase.

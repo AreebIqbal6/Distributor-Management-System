@@ -191,7 +191,8 @@ export default function AdminPOSView() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
   
-  const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+  const rawStoreName = localStorage.getItem('shaheen_store_name');
+  const storeName = (!rawStoreName || rawStoreName.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStoreName;
   const logo = localStorage.getItem('shaheen_logo');
   
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -1707,7 +1708,8 @@ export default function AdminPOSView() {
                   onToggleTaxExempt={() => setOrderTaxExempt(!orderTaxExempt)}
                   previousBalance={customerPreviousBalance}
                   onShareWhatsApp={() => {
-                    const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+                    const rawStoreName = localStorage.getItem('shaheen_store_name');
+  const storeName = (!rawStoreName || rawStoreName.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStoreName;
                     const ntn = localStorage.getItem('shaheen_ntn') || undefined;
                     const strn = localStorage.getItem('shaheen_strn') || undefined;
                     const text = generateCustomerReceiptWhatsAppText({
@@ -1784,7 +1786,7 @@ export default function AdminPOSView() {
                {logo ? (
                  <img src={logo} alt="Logo" className="w-full h-full object-contain mix-blend-multiply" />
                ) : (
-                 <img src="/logo_transparent.png" alt="S" className="w-full h-full object-contain mix-blend-multiply" />
+                 <img src="/logo_transparent.png" alt="DMS" className="w-full h-full object-contain mix-blend-multiply" />
                )}
             </div>
             <span className="truncate text-[13px] font-semibold">{storeName}</span>
@@ -1817,7 +1819,7 @@ export default function AdminPOSView() {
                   {logo ? (
                     <img src={logo} alt="Logo" className="w-full h-full object-contain mix-blend-multiply" />
                   ) : (
-                    <img src="/logo_transparent.png" alt="S" className="w-full h-full object-contain mix-blend-multiply" />
+                    <img src="/logo_transparent.png" alt="DMS" className="w-full h-full object-contain mix-blend-multiply" />
                   )}
                 </div>
                 <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">{storeName}</span>
@@ -1920,7 +1922,7 @@ export default function AdminPOSView() {
             {logo ? (
               <img src={logo} alt="Logo" className="w-full h-full object-contain mix-blend-multiply" />
             ) : (
-              <img src="/logo_transparent.png" alt="S" className="w-full h-full object-contain mix-blend-multiply" />
+              <img src="/logo_transparent.png" alt="DMS" className="w-full h-full object-contain mix-blend-multiply" />
             )}
           </div>
           <span className="text-[14px] font-semibold text-slate-900 dark:text-slate-50 hover:text-blue-600 transition-colors">{storeName}</span>

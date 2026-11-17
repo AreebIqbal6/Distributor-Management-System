@@ -35,7 +35,8 @@ export const ShiftZReportModal: React.FC<ShiftZReportModalProps> = ({
 
   const activeShift = useMemo(() => getActiveShift(), []);
 
-  const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+  const rawStore = localStorage.getItem('shaheen_store_name');
+  const storeName = (!rawStore || rawStore.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStore;
   const storeAddress = localStorage.getItem('shaheen_address') || 'Main Wholesale Market';
   const storePhone = localStorage.getItem('shaheen_contact_number') || '+92 300 0000000';
   const storeNtn = localStorage.getItem('shaheen_ntn') || undefined;

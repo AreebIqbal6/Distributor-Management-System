@@ -67,12 +67,16 @@ export default function AuthView({ onLogin }: AuthViewProps) {
     }
   };
 
-  const [storeName, setStoreName] = useState(() => localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders');
+  const [storeName, setStoreName] = useState(() => {
+    const n = localStorage.getItem('shaheen_store_name');
+    return (!n || n.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : n;
+  });
   const [logo, setLogo] = useState(() => localStorage.getItem('shaheen_logo'));
 
   useEffect(() => {
     const handleBranding = () => {
-      setStoreName(localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders');
+      const n = localStorage.getItem('shaheen_store_name');
+      setStoreName((!n || n.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : n);
       setLogo(localStorage.getItem('shaheen_logo'));
     };
     window.addEventListener('branding_updated', handleBranding);
@@ -88,7 +92,7 @@ export default function AuthView({ onLogin }: AuthViewProps) {
           {logo ? (
             <img src={logo} alt="Logo" className="w-full h-full object-contain mix-blend-multiply" />
           ) : (
-            <img src="/logo_transparent.png" alt="Shaheen Traders" className="w-full h-full object-contain mix-blend-multiply" />
+            <img src="/logo_transparent.png" alt="Distributor Management System" className="w-full h-full object-contain mix-blend-multiply" />
           )}
         </div>
         
@@ -102,7 +106,7 @@ export default function AuthView({ onLogin }: AuthViewProps) {
             <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Admin Email</label>
             <input 
               type="email" 
-              placeholder="admin@shaheentraders.com"
+              placeholder="admin@dms.local"
               value={email}
               onChange={e => setEmail(e.target.value)}
               onPaste={e => {

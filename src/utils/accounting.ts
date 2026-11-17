@@ -1,7 +1,7 @@
 import type { UOMType } from '../types/index';
 
 /**
- * Domain-specific accounting and inventory calculation helpers for Shaheen Global Traders POS.
+ * Domain-specific accounting and inventory calculation helpers for Distributor Management System (DMS).
  * All functions are pure, deterministic, and safe against NaN, negative values, and zero division.
  */
 

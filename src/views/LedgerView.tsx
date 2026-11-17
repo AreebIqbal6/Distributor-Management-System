@@ -167,7 +167,8 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => {
-                              const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+                              const rawStore = localStorage.getItem('shaheen_store_name');
+                              const storeName = (!rawStore || rawStore.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStore;
                               const bankDetails = localStorage.getItem('shaheen_bank_details') || undefined;
                               
                               const matchingOrder = (pastOrders || []).find((o: any) => 

@@ -1,10 +1,10 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Shaheen Global Traders",
+  "productName": "Distributor Management System",
   "version": "0.5.86",
-  "identifier": "com.shaheen.pos.global",
+  "identifier": "com.distributor.management.system",
   "build": {
-    "frontendDist": "https://shaheenglobaltraders.vercel.app",
+    "frontendDist": "https://distributormanagementsystem.vercel.app",
     "devUrl": "http://localhost:5177",
     "beforeDevCommand": "npm run dev",
     "beforeBuildCommand": "npm run build"
@@ -13,7 +13,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Shaheen Traders POS",
+        "title": "Distributor Management System",
         "width": 800,
         "height": 600,
         "resizable": true,
@@ -52,8 +52,8 @@
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQwOEZCQjRCQjBDMzdERTkKUldUcGZjT3dTN3VQUUczbEdRSUNiWHlKR05nZGlUVU00d1ZmeUxBZmNzVHVmNG8zNTI2bW1NcTIK"
     },
     "cli": {
-      "description": "Shaheen Traders POS CLI",
-      "longDescription": "Launch Shaheen POS in Admin or Booker mode directly.",
+      "description": "Distributor Management System CLI",
+      "longDescription": "Launch Distributor Management System in Admin or Booker mode directly.",
       "args": [
         {
           "name": "mode",

@@ -1,6 +1,6 @@
 {
-  "project": "Shaheen Traders POS - Commercial Cash Management & Shift Close Overhaul",
-  "version": "2.1.0",
+  "project": "Distributor Management System (DMS) - Comprehensive Enterprise Rebrand",
+  "version": "3.0.0",
   "stories": [
     {
       "id": "STORY-01",
@@ -109,6 +109,19 @@
         "Export shift movements to CSV",
         "1-click reprint of archived historical shift Z-reports",
         "Clean responsive Apple HIG design, zero dead links, and Precision Quality Services branding"
+      ],
+      "passes": true
+    },
+    {
+      "id": "STORY-10",
+      "title": "Comprehensive Enterprise Rebranding to Distributor Management System (DMS)",
+      "description": "Replace every logo, word banner, store name fallback, title, icon, and receipt header with Distributor Management System and the provided DMS Logo and Word Banner across all platforms (Web, PWA, Tauri, Android, iOS, Windows).",
+      "acceptanceCriteria": [
+        "All visual assets (logo.png, logo_transparent.png, pwa icons, android mipmaps, ios app icons, icon.ico, favicon.svg) replaced with DMS LOGO.png and WORD BANNER.png",
+        "Chrome tab titles, OpenGraph, PWA manifest, and HTML headers updated to Distributor Management System",
+        "Tauri desktop product name, bundle identifier, window titles, and CLI description updated to Distributor Management System",
+        "All UI views (Login screen, Register, B2B Shop, Receipt views, Thermal Z-report, Settings, Our Order) updated with Distributor Management System",
+        "Zero regressions in unit tests (100% pass) and 0 ESLint warnings"
       ],
       "passes": true
     }

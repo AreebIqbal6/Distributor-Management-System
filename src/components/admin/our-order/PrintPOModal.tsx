@@ -41,9 +41,9 @@ export const PrintPOModal: React.FC<PrintPOModalProps> = ({ order, onClose }) =>
           {/* Slip Header */}
           <div className="border-b-2 border-slate-900 pb-4 mb-6 flex justify-between items-start">
             <div>
-              <h1 className="text-2xl font-black tracking-tight text-slate-900">SHAHEEN GLOBAL TRADERS</h1>
+              <h1 className="text-2xl font-black tracking-tight text-slate-900">DISTRIBUTOR MANAGEMENT SYSTEM</h1>
               <p className="text-xs font-semibold text-slate-600">FMCG Wholesale & General Distribution</p>
-              <p className="text-xs text-slate-500">Shaheen Market, Quetta, Pakistan • Tel: +92 81 2824567</p>
+              <p className="text-xs text-slate-500">Distribution Central Market • Tel: +92 81 2824567</p>
             </div>
             <div className="text-right">
               <span className="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded uppercase">

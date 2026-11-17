@@ -43,14 +43,15 @@ const ITEMS_CONTINUATION_PAGE = 45; // Continuation pages have no header/details
 
 export default function Receipt({ data, className = '', isPrintable = true }: ReceiptProps) {
   const isDesktop = typeof window !== 'undefined' && ('__TAURI_INTERNALS__' in window || '__TAURI__' in window);
-  const baseUrl = isDesktop ? 'https://shaheenglobaltraders.vercel.app' : window.location.origin;
+  const baseUrl = isDesktop ? 'https://distributormanagementsystem.vercel.app' : window.location.origin;
   const receiptUrl = `${baseUrl}/receipt/${data.id}`;
   // Use the order ID directly — it's already formatted as ORD-XXXXXX or B2B-XXXX
   const displayId = data.id;
   // For barcode, ensure the value isn't too long (UUIDs crash the barcode renderer)
   const barcodeValue = data.id.length > 15 ? 'ORD-' + data.id.substring(0, 6).toUpperCase() : data.id;
   const storeAddress = localStorage.getItem('shaheen_address') || 'Gulberg';
-  const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+  const rawStore = localStorage.getItem('shaheen_store_name');
+  const storeName = (!rawStore || rawStore.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStore;
   const outletLocation = localStorage.getItem('shaheen_outlet_location') || 'Main Outlet';
   const logo = localStorage.getItem('shaheen_logo');
   const ntn = localStorage.getItem('shaheen_ntn') || '';
@@ -123,7 +124,7 @@ export default function Receipt({ data, className = '', isPrintable = true }: Re
                     {logo ? (
                       <img src={logo} alt="Store Logo" className="w-[120px] h-[85px] object-contain mix-blend-multiply" />
                     ) : (
-                      <img src="/logo_transparent.png" alt="Shaheen Logo" className="w-[140px] h-[85px] object-contain mix-blend-multiply" />
+                      <img src="/logo_transparent.png" alt="Distributor Management System Logo" className="w-[140px] h-[85px] object-contain mix-blend-multiply" />
                     )}
                   </div>
                   <div className="flex flex-col items-end w-1/3 pt-1">
@@ -210,7 +211,7 @@ export default function Receipt({ data, className = '', isPrintable = true }: Re
                    <span className="text-[10px] text-slate-500 font-mono mt-0.5 font-bold tracking-widest">{displayId}</span>
                  </div>
                  <div className="flex flex-col items-center justify-center w-1/3">
-                   <img src="/logo_transparent.png" alt="Shaheen Logo" className="w-16 h-16 object-contain mix-blend-multiply" />
+                   <img src="/logo_transparent.png" alt="Distributor Management System Logo" className="w-16 h-16 object-contain mix-blend-multiply" />
                  </div>
                  <div className="flex flex-col items-end w-1/3 pt-0">
                    <span className="text-[6.5px] font-bold tracking-[0.2em] text-slate-800 mb-0.5 mr-0.5">SCAN TO VERIFY</span>

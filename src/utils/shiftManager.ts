@@ -207,7 +207,7 @@ export function calculateShiftZReport(params: {
     openedAt: shift.openedAt,
     closedAt: shift.closedAt || new Date().toISOString(),
     cashierName: shift.cashierName,
-    storeName: storeName || 'Shaheen Global Traders',
+    storeName: storeName || 'Distributor Management System',
     storeAddress: storeAddress || 'Main Wholesale Market',
     storePhone: storePhone || '+92 300 0000000',
     storeNtn: storeNtn,

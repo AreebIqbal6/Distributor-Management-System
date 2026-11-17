@@ -22,7 +22,7 @@ export const exportReportToExcel = async (data: ReportData) => {
 
   // 1. Generate Base64 Images Locally
   const isDesktop = typeof window !== 'undefined' && ('__TAURI_INTERNALS__' in window || '__TAURI__' in window);
-  const baseUrl = isDesktop ? 'https://shaheen-traders-pos.vercel.app' : window.location.origin;
+  const baseUrl = isDesktop ? 'https://distributormanagementsystem.vercel.app' : window.location.origin;
   const receiptUrl = `${baseUrl}/report/${data.id}`;
   const qrBase64 = await QRCode.toDataURL(receiptUrl, { margin: 1, width: 150 });
   

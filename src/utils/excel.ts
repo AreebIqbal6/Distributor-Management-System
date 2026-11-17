@@ -40,7 +40,7 @@ export const generateOrderExcel = async (orderId: string, cart: any[], details: 
 
     // Try fetching images over network
     const barcodeB64 = await fetchImageBase64(`https://bwipjs-api.metafloor.com/?bcid=code128&text=${orderId}&scale=3&includetext=true`);
-    const qrB64 = await fetchImageBase64(`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://shaheentraders.local/order/${orderId}`);
+    const qrB64 = await fetchImageBase64(`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://dms.local/order/${orderId}`);
     const logoB64 = await fetchImageBase64(`${window.location.origin}/logo_transparent.png`);
     
     // Rows 1-4 for images
@@ -61,7 +61,7 @@ export const generateOrderExcel = async (orderId: string, cart: any[], details: 
     }
 
     // Row 5: Title
-    const titleRow = sheet.addRow(['SHAHEEN WHOLESALE']);
+    const titleRow = sheet.addRow(['DISTRIBUTOR MANAGEMENT SYSTEM']);
     sheet.mergeCells('A5:F5');
     titleRow.height = 35;
     titleRow.getCell(1).font = { name: 'Arial', size: 24, bold: true, color: { argb: 'FF1E293B' } };

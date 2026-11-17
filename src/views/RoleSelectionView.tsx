@@ -14,8 +14,8 @@ const RoleSelectionView = () => {
     <div className="min-h-screen bg-slate-50 dark:bg-zinc-900 flex flex-col items-center justify-center p-6">
       <div className="max-w-4xl w-full">
         <div className="text-center mb-12">
-          <img src={localStorage.getItem('shaheen_store_logo') || '/logo_transparent.png'} alt="Logo" className="w-24 h-24 mx-auto mb-6 drop-shadow-md object-contain" />
-          <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-4">Welcome to Shaheen POS</h1>
+          <img src={localStorage.getItem('shaheen_store_logo') || '/logo_transparent.png'} alt="Distributor Management System Logo" className="w-24 h-24 mx-auto mb-6 drop-shadow-md object-contain" />
+          <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-4">Welcome to Distributor Management System</h1>
           <p className="text-lg text-slate-600 dark:text-zinc-400">Please configure this device by selecting its primary role.</p>
         </div>
 

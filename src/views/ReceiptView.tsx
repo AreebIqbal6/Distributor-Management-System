@@ -177,7 +177,7 @@ export default function ReceiptView() {
                    };
                    const success = await saveOrderBackup(order.id, order.items, details);
                    if (success) {
-                     toast.success('SAVED TO SHAHEEN BACKUP');
+                     toast.success('SAVED TO DMS BACKUP');
                    }
                  }
                }}

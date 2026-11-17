@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="public/logo_transparent.png" alt="Shaheen Global Traders Logo" width="160" />
+  <img src="public/word-banner.png" alt="Distributor Management System" width="360" />
 </p>
 
-<h1 align="center">Shaheen Global Traders POS</h1>
+<h1 align="center">Distributor Management System (DMS)</h1>
 
 <p align="center">
-  <strong>A modern, offline-first Point of Sale (POS) and B2B ordering system designed specifically for wholesale and retail trading. Built with performance, reliability, and ease of use in mind.</strong>
+  <strong>An enterprise-grade, offline-first Distribution Management System, B2B Order Booking, and Point of Sale (POS) platform designed specifically for wholesale, FMCG, and supply chain distribution. Built with high performance, strict local data persistence, and multi-terminal sync.</strong>
 </p>
 
 <p align="center">

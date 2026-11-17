@@ -94,12 +94,16 @@ export default function B2BLoginView({ onLoginSuccess }: { onLoginSuccess: () =>
     }
   };
 
-  const [storeName, setStoreName] = useState(() => localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders');
+  const [storeName, setStoreName] = useState(() => {
+    const n = localStorage.getItem('shaheen_store_name');
+    return (!n || n.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : n;
+  });
   const [logo, setLogo] = useState(() => localStorage.getItem('shaheen_logo'));
 
   useEffect(() => {
     const handleBranding = () => {
-      setStoreName(localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders');
+      const n = localStorage.getItem('shaheen_store_name');
+      setStoreName((!n || n.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : n);
       setLogo(localStorage.getItem('shaheen_logo'));
     };
     window.addEventListener('branding_updated', handleBranding);
@@ -128,7 +132,7 @@ export default function B2BLoginView({ onLoginSuccess }: { onLoginSuccess: () =>
           {logo ? (
             <img src={logo} alt="Logo" className="h-full w-auto object-contain mix-blend-multiply" />
           ) : (
-            <img src="/logo_transparent.png" alt="Shaheen Traders Booker Portal" className="h-full w-auto object-contain mix-blend-multiply" />
+            <img src="/logo_transparent.png" alt="Distributor Management System Booker Portal" className="h-full w-auto object-contain mix-blend-multiply" />
           )}
         </div>
         <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">

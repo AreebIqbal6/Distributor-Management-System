@@ -23,13 +23,13 @@ serve(async (req) => {
 
     // Format the phone number (Mocean typically expects numbers without the leading '+')
     const formattedPhone = phone.startsWith('+') ? phone.slice(1) : phone;
-    const textMessage = `Your Shaheen Traders verification code is: ${otp}`;
+    const textMessage = `Your Distributor Management System verification code is: ${otp}`;
 
     console.log(`Sending OTP via Mocean to ${formattedPhone}...`);
 
     // Prepare x-www-form-urlencoded body for Mocean
     const formParams = new URLSearchParams();
-    formParams.append("mocean-from", "SHAHEEN");
+    formParams.append("mocean-from", "DMS");
     formParams.append("mocean-to", formattedPhone);
     formParams.append("mocean-text", textMessage);
 

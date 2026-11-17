@@ -1,7 +1,7 @@
 {
-  "name": "Shaheen Admin",
-  "short_name": "Admin",
-  "description": "Shaheen Traders POS Admin Portal",
+  "name": "Distributor Management System Admin",
+  "short_name": "DMS Admin",
+  "description": "Distributor Management System Admin Portal",
   "theme_color": "#ffffff",
   "background_color": "#ffffff",
   "display": "standalone",

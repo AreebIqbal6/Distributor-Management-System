@@ -9,8 +9,8 @@ export async function saveSilentBackup(orderData: any) {
   const dateStr = new Date().toLocaleDateString('en-GB').replace(/\//g, '-');
   const orderId = orderData.receiptNumber || 'unknown';
   
-  // Construct path: Path/Shaheen Traders Backup/dd-mm-yyyy/Order_ID/
-  const targetDir = `${primaryPath}/Shaheen Traders Backup/${dateStr}/${orderId}`;
+  // Construct path: Path/DMS Backup/dd-mm-yyyy/Order_ID/
+  const targetDir = `${primaryPath}/DMS Backup/${dateStr}/${orderId}`;
 
   try {
     const { writeTextFile, mkdir, exists } = await import('@tauri-apps/plugin-fs');

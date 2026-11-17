@@ -69,14 +69,14 @@ export const saveOrderBackup = async (orderId: string, cart: any[], details: any
       }
 
       // Convert target to a solid string path
-      const baseValidPath = typeof primaryTarget === 'string' ? primaryTarget : `${basePath}\\SHAHEEN BACKUP`;
+      const baseValidPath = typeof primaryTarget === 'string' ? primaryTarget : `${basePath}\\DMS BACKUP`;
       const pathsToSave = [baseValidPath];
 
       // Validate Secondary Folder (Fallback logic)
       if (secondaryPath && secondaryPath.trim() !== '') {
         const secondaryTarget = await ensureBackupFolder(secondaryPath, true);
         if (secondaryTarget) {
-          const secondaryValidPath = typeof secondaryTarget === 'string' ? secondaryTarget : `${secondaryPath}\\SHAHEEN BACKUP`;
+          const secondaryValidPath = typeof secondaryTarget === 'string' ? secondaryTarget : `${secondaryPath}\\DMS BACKUP`;
           pathsToSave.push(secondaryValidPath);
         } else {
           console.warn("Secondary backup drive (USB) missing. Skipping secondary backup silently.");

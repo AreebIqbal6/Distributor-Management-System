@@ -3,7 +3,7 @@ import { hashPassword, decodePassword, verifyPassword } from './cryptoUtils';
 
 describe('Crypto & Password Logic', () => {
   it('hashes and decodes passwords correctly', async () => {
-    const raw = 'shaheen1234';
+    const raw = 'dms_admin_1234';
     const encoded = await hashPassword(raw);
     expect(encoded).not.toBe(raw);
     expect(decodePassword(encoded)).toBe(raw);

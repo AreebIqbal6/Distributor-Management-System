@@ -60,7 +60,8 @@ export default function OrderPreviewModal({
   const isSubmittingRef = useRef(false);
 
   const handleShareWhatsApp = async () => {
-    const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Global Traders';
+    const rawStore = localStorage.getItem('shaheen_store_name');
+    const storeName = (!rawStore || rawStore.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStore;
     const ntn = localStorage.getItem('shaheen_ntn') || undefined;
     const strn = localStorage.getItem('shaheen_strn') || undefined;
     const text = generateCustomerReceiptWhatsAppText({

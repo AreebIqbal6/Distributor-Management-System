@@ -115,17 +115,28 @@ export default function App() {
     const handler = () => setRemountKey(k => k + 1);
     window.addEventListener('force_remount', handler);
     
-    // Branding Sync
+    // Branding Sync & One-Time Auto-Migration
     const syncBranding = async () => {
-      let storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Traders';
-      let logo = localStorage.getItem('shaheen_store_logo') || '/logo_transparent.png';
+      let storeName = localStorage.getItem('shaheen_store_name');
+      if (!storeName || storeName.toLowerCase().includes('shaheen')) {
+        storeName = 'Distributor Management System';
+        localStorage.setItem('shaheen_store_name', storeName);
+      }
+      let logo = localStorage.getItem('shaheen_store_logo');
+      if (!logo || logo.includes('shaheen')) {
+        logo = '/logo_transparent.png';
+        localStorage.setItem('shaheen_store_logo', logo);
+      }
       
       try {
         const { data, error } = await supabase.from('settings').select('*');
         if (!error && data) {
           const cloudName = data.find(d => d.key === 'shaheen_store_name')?.value;
           const cloudLogo = data.find(d => d.key === 'shaheen_logo')?.value;
-          if (cloudName) { storeName = cloudName; localStorage.setItem('shaheen_store_name', cloudName); }
+          if (cloudName && !cloudName.toLowerCase().includes('shaheen')) { 
+            storeName = cloudName; 
+            localStorage.setItem('shaheen_store_name', cloudName); 
+          }
           if (cloudLogo) { logo = cloudLogo; localStorage.setItem('shaheen_store_logo', cloudLogo); localStorage.setItem('shaheen_logo', cloudLogo); }
         }
       } catch(e) {}
@@ -320,7 +331,8 @@ export default function App() {
 
   const location = useLocation();
   useEffect(() => {
-    const storeName = localStorage.getItem('shaheen_store_name') || 'Shaheen Traders';
+    const rawName = localStorage.getItem('shaheen_store_name');
+    const storeName = (!rawName || rawName.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawName;
     if (location.pathname.includes('/admin')) {
       document.title = `Admin Portal | ${storeName}`;
     } else if (location.pathname.includes('/booker')) {

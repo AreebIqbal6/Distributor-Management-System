@@ -44,7 +44,7 @@ export interface CustomerReceiptWhatsAppPayload {
 }
 
 export function generateCustomerReceiptWhatsAppText(payload: CustomerReceiptWhatsAppPayload): string {
-  const store = payload.storeName || 'Shaheen Global Traders';
+  const store = payload.storeName || 'Distributor Management System';
   const sym = getCurrencySymbol();
   const dateStr = payload.date ? new Date(payload.date).toLocaleDateString() : new Date().toLocaleDateString();
 
@@ -119,7 +119,7 @@ export interface LedgerStatementWhatsAppPayload {
 }
 
 export function generateLedgerStatementWhatsAppText(payload: LedgerStatementWhatsAppPayload): string {
-  const store = payload.storeName || 'Shaheen Global Traders';
+  const store = payload.storeName || 'Distributor Management System';
   const sym = getCurrencySymbol();
   const dateStr = new Date().toLocaleDateString();
 

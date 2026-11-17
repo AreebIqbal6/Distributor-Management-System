@@ -27,14 +27,14 @@ const backupMiddleware = async (req: any, res: any, next: any) => {
         
         const safeBasePath = basePath.replace(/\//g, '\\');
         let finalBasePath = safeBasePath;
-        let orderFolderPath = `${finalBasePath}\\SHAHEEN TRADERS BACKUP\\ORDER HISTORY\\${dateStr}\\${orderId}`;
+        let orderFolderPath = `${finalBasePath}\\DMS BACKUP\\ORDER HISTORY\\${dateStr}\\${orderId}`;
         
         // Ensure directory exists with fallback to Desktop
         try {
           fs.mkdirSync(orderFolderPath, { recursive: true });
         } catch (err) {
           finalBasePath = `${os.homedir()}\\Desktop`;
-          orderFolderPath = `${finalBasePath}\\SHAHEEN TRADERS BACKUP\\ORDER HISTORY\\${dateStr}\\${orderId}`;
+          orderFolderPath = `${finalBasePath}\\DMS BACKUP\\ORDER HISTORY\\${dateStr}\\${orderId}`;
           fs.mkdirSync(orderFolderPath, { recursive: true });
         }
         
@@ -98,9 +98,9 @@ export default defineConfig({
       },
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg', 'logo.png', 'logo_transparent.png'],
       manifest: {
-        name: 'Shaheen Booker',
-        short_name: 'Booker',
-        description: 'Shaheen Traders Booker Portal',
+        name: 'Distributor Management System',
+        short_name: 'DMS',
+        description: 'Distributor Management System - Enterprise Distribution & POS Portal',
         theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',

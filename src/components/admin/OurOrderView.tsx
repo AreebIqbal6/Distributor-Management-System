@@ -456,7 +456,7 @@ export default function OurOrderView({
 
     const message =
       `📦 *PURCHASE REQUISITION ORDER*\n` +
-      `🏢 *Shaheen Global Traders*\n` +
+      `🏢 *Distributor Management System*\n` +
       `📋 *PO Ref:* #${order.orderNumber}\n` +
       supplierText +
       `📅 *Date:* ${new Date(order.date).toLocaleDateString()}\n` +

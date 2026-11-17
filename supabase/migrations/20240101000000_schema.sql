@@ -1,5 +1,5 @@
 -- ==============================================================================
--- SHAHEEN TRADERS B2B ERP: SUPABASE SCHEMA & SECURE RLS ARCHITECTURE
+-- DISTRIBUTOR MANAGEMENT SYSTEM (DMS) B2B ERP: SUPABASE SCHEMA & SECURE RLS ARCHITECTURE
 -- ==============================================================================
 
 -- Enable UUID extension
