@@ -16,6 +16,12 @@
   <img src="https://img.shields.io/badge/Tauri-v2-ffc131?style=flat-square&logo=tauri&logoColor=black" alt="Tauri" />
 </p>
 
+<p align="center">
+  🌐 <strong>Live Application:</strong> <a href="https://distributormanagementsystem.vercel.app">https://distributormanagementsystem.vercel.app</a> &nbsp;•&nbsp;
+  🏢 <strong>Admin Portal:</strong> <a href="https://distributormanagementsystem.vercel.app/admin">/admin</a> &nbsp;•&nbsp;
+  📱 <strong>Booker Portal:</strong> <a href="https://distributormanagementsystem.vercel.app/booker">/booker</a>
+</p>
+
 ---
 
 ## 🚀 Features

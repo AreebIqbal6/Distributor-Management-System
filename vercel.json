@@ -1,5 +1,29 @@
 {
   "installCommand": "npm install --legacy-peer-deps",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shaheenglobaltraders.vercel.app"
+        }
+      ],
+      "destination": "https://distributormanagementsystem.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shaheen-traders-pos.vercel.app"
+        }
+      ],
+      "destination": "https://distributormanagementsystem.vercel.app/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(sw\\.js|index\\.html|admin\\.html|manifest\\.webmanifest|manifest-admin\\.json|workbox-.*\\.js)",
