@@ -18,6 +18,12 @@ dist
 dist-ssr
 *.local
 
+# Test reports, artifacts & coverage
+playwright-report/
+test-results/
+coverage/
+.agents/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

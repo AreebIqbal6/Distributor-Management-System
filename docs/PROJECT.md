@@ -1,24 +1,24 @@
-# Project: React POS Application Bug Fixes (Admin & Booker portals)
+# Project: Shaheen Traders B2B Wholesale & Retail POS
 
-## Architecture
-- **Admin POS View (`AdminPOSView.tsx`)**: The primary dashboard for admins. Manages inventory, registers cash sales, lists incoming B2B orders from bookers, and processes checkouts.
-- **Booker Shop View (`B2BShopView.tsx`)**: The mobile-friendly portal for field bookers to place orders offline/online.
-- **B2B Checkout Component (`B2BCheckout.tsx`)**: Shared or independent checkout UI utilized in the Booker portal.
-- **Order Preview Modal (`OrderPreviewModal.tsx`)**: Dialog in Admin portal displaying receipt details before dispatch and supporting export.
-- **Receipt View (`ReceiptView.tsx`)**: Page optimized for displaying and printing orders/receipts to PDF.
-- **Dispatch History (`DispatchHistory.tsx`)**: Panel to review historical transactions and print/export receipts.
+## Architecture Overview
+The system is an enterprise-grade Progressive Web Application (PWA) and Desktop POS application built with React 18, TypeScript, Vite, Tailwind CSS, Zustand, and Supabase.
 
-## Milestones
-| # | Name | Scope | Dependencies | Status |
-|---|------|-------|-------------|--------|
-| 1 | M1: Fix Automake Workflow | Ensure orders do not disappear on Automake; navigate to Register view with cart pre-filled. | None | PLANNED |
-| 2 | M2: Verification and Audit | Verify correctness via Playwright E2E tests, reviews, challenger checks, and forensic audit. | M1 | PLANNED |
+### Core Views & Modules
+- **Admin POS View (`src/views/AdminPOSView.tsx`)**: High-speed point-of-sale terminal, wholesale booking dispatch queue, customer search, automated GST/tax calculation, and multi-currency transaction engine.
+- **Booker Portal (`src/views/B2BShopView.tsx`)**: Optimized field sales portal for order bookers with offline sync, GPS tracking, live inventory stock checking, and customer selection.
+- **Ledger & Khata Portal (`src/views/LedgerView.tsx`)**: Complete dual-entry customer ledger, balance reconciliation, payment recording, and transaction audit trails.
+- **Analytics & Reporting (`src/views/DashboardView.tsx` & `src/views/ReportView.tsx`)**: Real-time sales insights, revenue analytics, profit margins, top-moving SKUs, and exportable financial summaries.
+- **Product Inventory Management (`src/views/ProductsView.tsx`)**: Centralized SKU catalog, unit-of-measure (UOM) configurations, multi-tier pricing, and low-stock alert thresholds.
+- **System Settings & Compliance (`src/views/SettingsView.tsx`)**: Multi-currency configuration (PKR, USD, AED, SAR, EUR, GBP), automated GST rates with NTN/STRN credentials, printer layout configurations, and database sync status.
+- **Thermal Receipt Engine (`src/components/Receipt.tsx` & `src/components/OrderPreviewModal.tsx`)**: 80mm continuous thermal receipt generator featuring bilingual Urdu/English headers, automated tax breakdowns, customer Khata balance, and dual signature lines.
+- **WhatsApp Automation Engine (`src/utils/whatsapp.ts`)**: Instant WhatsApp invoice dispatch, payment reminder messages, and comprehensive account statements.
+- **Multi-Currency Engine (`src/utils/currency.ts`)**: Real-time conversion, formatting, and symbol rendering supporting global enterprise operations.
 
-## Interface Contracts
-### Automake Transition
-- `handleAcceptOrder(order)` updates order state and navigates to `Register` tab.
-- Pre-fills Register cart with items (`CartItem[]`) mapping product ID, name, quantity, price, and UOM.
-
-## Code Layout
-- `src/views/AdminPOSView.tsx`: Admin panel, incoming orders list, admin checkout, register view.
-
+## Directory Structure
+- `docs/diagrams/`: High-resolution architectural diagrams (ERD, SDS architecture, DFD Levels 0-2, semantic networks, and database schemas).
+- `docs/database/`: Production SQL schemas, Row-Level Security (RLS) policies, and Booker location setup scripts.
+- `src/components/`: Reusable, modular UI components adhering to Apple Human Interface Guidelines.
+- `src/store/`: Zustand state management stores (`useCartStore`, `useInventoryStore`, `useUserStore`).
+- `src/types/`: Centralized domain models and TypeScript type definitions.
+- `src/utils/`: Pure utility functions for accounting, tax, WhatsApp messaging, currency conversion, cryptography, and storage safety.
+- `e2e/`: Automated Playwright end-to-end integration and security test suites.

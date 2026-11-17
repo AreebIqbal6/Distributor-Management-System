@@ -1,4 +1,4 @@
-import type { Order, CartItem, Booker } from '../types/index';
+import type { Order, CartItem, Booker, Shop } from '../types/index';
 import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from 'react';
 import { VirtuosoGrid } from 'react-virtuoso';
 import { playNotificationSound } from '../utils/audio';
@@ -31,6 +31,7 @@ import { PosCatalogGrid } from './pos/PosCatalogGrid';
 import { PosCartPanel } from './pos/PosCartPanel';
 import { PosCheckoutPanel } from './pos/PosCheckoutPanel';
 import { generateCustomerReceiptWhatsAppText, openWhatsAppMessage } from '../utils/whatsapp';
+import { safeGetJSON } from '../utils/storage';
 import { PosIncomingAlertDrawer } from './pos/PosIncomingAlertDrawer';
 
 import { QRCodeSVG } from 'qrcode.react';
@@ -83,9 +84,8 @@ const GlobalLiveClock = ({ mobile }: { mobile?: boolean }) => {
 
 export default function AdminPOSView() {
   const [products, setProducts] = useState<Product[]>(() => {
-    const saved = localStorage.getItem('shaheen_products');
-    const parsed = saved ? JSON.parse(saved) : [];
-    const retailPrices = JSON.parse(localStorage.getItem('shaheen_retail_prices') || '{}');
+    const parsed = safeGetJSON<Product[]>('shaheen_products', []);
+    const retailPrices = safeGetJSON<Record<string, number>>('shaheen_retail_prices', {});
     return parsed.map((p: Product) => {
       const needsNewSku = !p.sku || p.sku === p.barcode || p.sku.trim() === '';
       return {
@@ -98,31 +98,20 @@ export default function AdminPOSView() {
     });
   });
 
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem('shaheen_admin_cart') || '[]');
-    } catch { return []; }
-  });
+  const [cart, setCart] = useState<CartItem[]>(() => safeGetJSON<CartItem[]>('shaheen_admin_cart', []));
 
   useEffect(() => {
     localStorage.setItem('shaheen_admin_cart', JSON.stringify(cart));
   }, [cart]);
 
   const [pastOrders, setPastOrders] = useState<Order[]>(() => {
-    const saved = localStorage.getItem('shaheen_orders');
-    if (saved) {
-      const orders = JSON.parse(saved);
-      return orders.map((o: Order) => ({
-        ...o,
-        items: o.items.map((i: CartItem) => ({ ...i, sku: i.sku || generateSKU(i.name, i.barcode) }))
-      }));
-    }
-    return [];
+    const orders = safeGetJSON<Order[]>('shaheen_orders', []);
+    return orders.map((o: Order) => ({
+      ...o,
+      items: (o.items || []).map((i: CartItem) => ({ ...i, sku: i.sku || generateSKU(i.name, i.barcode) }))
+    }));
   });
-  const [ourOrderList, setOurOrderList] = useState<OurOrderItem[]>(() => {
-    const saved = localStorage.getItem('shaheen_our_order');
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [ourOrderList, setOurOrderList] = useState<OurOrderItem[]>(() => safeGetJSON<OurOrderItem[]>('shaheen_our_order', []));
   const [activeMenu, setActiveMenuState] = useState(() => {
     return localStorage.getItem('shaheen_admin_activeMenu') || 'Dashboard';
   });
@@ -179,18 +168,8 @@ export default function AdminPOSView() {
   
   const [showShopDropdown, setShowShopDropdown] = useState(false);
   const [shopSearch, setShopSearch] = useState('');
-  const [shops, setShops] = useState<any[]>(() => {
-    try {
-      const saved = localStorage.getItem('shaheen_shops');
-      return saved ? JSON.parse(saved) : [];
-    } catch { return []; }
-  });
-  const [bookersList, setBookersList] = useState<any[]>(() => {
-    try {
-      const saved = localStorage.getItem('shaheen_bookers');
-      return saved ? JSON.parse(saved) : [];
-    } catch { return []; }
-  });
+  const [shops, setShops] = useState<Shop[]>(() => safeGetJSON<Shop[]>('shaheen_shops', []));
+  const [bookersList, setBookersList] = useState<Booker[]>(() => safeGetJSON<Booker[]>('shaheen_bookers', []));
   const [showBookerDropdown, setShowBookerDropdown] = useState(false);
   const [bookerSearch, setBookerSearch] = useState('');
   const bookerDropdownRef = useRef<HTMLDivElement>(null);

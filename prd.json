@@ -1,74 +1,75 @@
 {
-  "project": "Shaheen Traders POS - Commercial Enterprise Feature Expansion",
-  "version": "1.0.0",
+  "project": "Shaheen Traders POS - 10/10 Code Quality & Architecture Overhaul",
+  "version": "2.0.0",
   "stories": [
     {
       "id": "STORY-01",
-      "title": "Multi-Currency Management Module",
-      "description": "Provide configurable currency symbol (Rs, $, AED, SAR, EUR, GBP) stored in settings and formatted dynamically across views.",
+      "title": "Purge Dead Mock Views & Unused Components",
+      "description": "Remove 9 obsolete, unreferenced mock views and components (SellView, StatusView, OpenCloseView, QuotesView, CustomersView, SalesHistoryView, DispatchHistory, Sidebar, ReceiptModal) that clutter the file structure.",
       "acceptanceCriteria": [
-        "src/utils/currency.ts exports getCurrencySymbol, formatCurrency, and SUPPORTED_CURRENCIES",
-        "SettingsView allows selecting active currency from supported list",
-        "Cart, POS, and Receipts format amounts using active currency symbol",
-        "Unit tests verify fallback to Rs and formatting rules"
+        "Unreferenced mock views removed from src/views/",
+        "Unused components removed from src/components/",
+        "No broken imports anywhere in src/",
+        "Linter and tests confirm zero missing dependencies"
       ],
       "passes": true
     },
     {
       "id": "STORY-02",
-      "title": "WhatsApp Customer Invoicing & Ledger Generator",
-      "description": "Create automated 1-click WhatsApp customer invoice and ledger statement dispatchers with Tauri shell and web fallback.",
+      "title": "Consolidate Documentation, Diagrams & Database Scripts",
+      "description": "Merge documentation/ into docs/diagrams/, organize SQL scripts into docs/database/, remove duplicate package.json and loose images, and update docs index.",
       "acceptanceCriteria": [
-        "src/utils/whatsapp.ts exports generateCustomerReceiptWhatsApp and generateLedgerStatementWhatsApp",
-        "Phone number sanitization handles local 03xx to international 923xx format safely",
-        "Receipt modal, Sales History, and Ledger view feature active WhatsApp buttons",
-        "Unit tests cover edge cases (missing phone, special characters in notes, zero balance)"
+        "documentation/ directory completely removed",
+        "Architecture diagrams consolidated in docs/diagrams/ with descriptive filenames",
+        "SQL setup scripts organized in docs/database/",
+        "PROJECT.md and audit reports updated"
       ],
       "passes": true
     },
     {
       "id": "STORY-03",
-      "title": "Configurable Sales Tax / GST Engine with NTN/STRN",
-      "description": "Add Tax configuration in SettingsView and calculate real-time taxes on cart checkout and receipts.",
+      "title": "Clean Test Directory & Git Hygiene",
+      "description": "Consolidate e2e tests into e2e/ directory matching playwright.config.ts, remove tests/test_output.txt, remove legacy .agents/ artifact directory, and update .gitignore.",
       "acceptanceCriteria": [
-        "SettingsView has Tax Toggle, Tax Rate %, NTN, and STRN inputs with instant persistence",
-        "AdminPOSView calculates taxAmount = (subTotal * taxRate) / 100 when tax is enabled",
-        "Cashier can toggle tax on/off per order if needed",
-        "Receipts display Tax breakdown, rate, NTN, and STRN clearly"
+        "security.spec.ts moved to e2e/security.spec.ts",
+        "Legacy tests/ folder removed",
+        "Legacy .agents/ directory purged from git",
+        ".gitignore updated with test-results and playwright-report",
+        "playwright-report removed from git tracking"
       ],
       "passes": true
     },
     {
       "id": "STORY-04",
-      "title": "Customer Khata (Credit) Balance on Receipts",
-      "description": "Display customer previous ledger balance and total outstanding balance on thermal receipts.",
+      "title": "Strict Type Safety & Domain Modeling Overhaul",
+      "description": "Expand src/types/index.ts with comprehensive domain models (Shop, Area, TaxConfig, complete Order and Product types) and replace loose 'any' casts across views and components.",
       "acceptanceCriteria": [
-        "Receipt shows previous balance and net total due when client has credit/outstanding ledger balance",
-        "Customer signature line is clearly displayed for acknowledging credit dues",
-        "Zero or negative balance does not render erroneous negative dues"
+        "src/types/index.ts exports Shop, Area, TaxConfig, CurrencyConfig, and extended Order/Product",
+        "AdminPOSView, PosCheckoutPanel, LedgerView, and SettingsView use strict typed interfaces",
+        "npm run lint passes with zero type or unused variable errors"
       ],
       "passes": true
     },
     {
       "id": "STORY-05",
-      "title": "Bilingual Urdu/English Thermal Receipt Mode",
-      "description": "Optional toggle in SettingsView to print bilingual Urdu/English labels on 80mm thermal receipts.",
+      "title": "Scalability, Robust Error Handling & Defensive Storage",
+      "description": "Harden localStorage JSON parsing with safe fallback utilities to prevent corrupt storage from breaking POS views.",
       "acceptanceCriteria": [
-        "SettingsView provides toggle for Bilingual Urdu Receipts",
-        "Receipt.tsx displays Urdu subtitles alongside English headers when enabled",
-        "Layout remains perfectly aligned on 80mm roll without text truncation"
+        "All localStorage JSON parsing uses safe try/catch helpers",
+        "Corrupted storage recovers gracefully with fallback defaults",
+        "Unit tests cover storage parsing edge cases"
       ],
       "passes": true
     },
     {
       "id": "STORY-06",
-      "title": "Mobile / Phone UI Perfection & CodeRabbit Quality Gate",
-      "description": "Verify zero mobile layout issues, touch target accessibility, and 5-lens CodeRabbit audit.",
+      "title": "Verification & Quality Gate (CodeRabbit 5-Lens Audit)",
+      "description": "Execute full test suite, linter, production build, commit, push, and verify GitHub Actions green pass.",
       "acceptanceCriteria": [
-        "All views render without horizontal overflow on 320px–414px mobile widths",
         "npm test passes 100% of unit tests",
-        "npm run lint passes with 0 errors and 0 warnings",
-        "npm run build generates clean production bundle"
+        "npm run lint reports 0 errors and 0 warnings",
+        "npm run build completes cleanly",
+        "GitHub Actions CI/CD passes 100% green"
       ],
       "passes": true
     }

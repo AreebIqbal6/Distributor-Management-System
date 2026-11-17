@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Package, Printer, ShoppingBag, User, ChevronDown, MapPin, Phone, FileText, X, MessageCircle } from 'lucide-react';
 import { getCurrencySymbol } from '../../utils/currency';
-import type { CartItem, Booker } from '../../types/index';
+import type { CartItem, Booker, Shop } from '../../types/index';
 import { formatPakistaniPhone } from '../../utils/formatPhone';
 
 interface PosCheckoutPanelProps {
@@ -13,7 +13,7 @@ interface PosCheckoutPanelProps {
   total: number;
   clientName: string;
   setClientName: (name: string) => void;
-  shops: any[];
+  shops: Shop[];
   area: string;
   setArea: (area: string) => void;
   contactNumber: string;

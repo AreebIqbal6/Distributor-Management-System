@@ -4,14 +4,8 @@ import toast from 'react-hot-toast';
 import { supabase } from '../lib/supabase';
 import { safeSupabaseInsert, safeSupabaseUpdate } from '../utils/safeSync';
 import { formatPakistaniPhone } from '../utils/formatPhone';
-
-export interface Shop {
-  id: string;
-  name: string;
-  ownerName: string;
-  contactNumber: string;
-  address: string;
-}
+import type { Shop } from '../types/index';
+export type { Shop };
 
 // Map snake_case DB row → camelCase Shop interface
 const mapRowToShop = (row: any): Shop => ({

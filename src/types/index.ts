@@ -5,10 +5,19 @@ export interface Product {
   stock: number;
   barcode: string;
   item_type?: 'Local' | 'Imported';
+  itemType?: 'Local' | 'Imported';
   sku?: string;
   pcsPerBox?: number;
   boxPerCtn?: number;
   retail_price?: number;
+  retailPrice?: number;
+  cost_price?: number;
+  costPrice?: number;
+  category?: string;
+  min_stock?: number;
+  minStock?: number;
+  created_at?: string;
+  updated_at?: string;
 }
 
 export interface CartItem extends Product {
@@ -32,6 +41,19 @@ export interface Order {
   id?: string | number;
   shopName?: string;
   phone?: string;
+  paymentMethod?: string;
+  subTotal?: number;
+  tax?: number;
+  taxAmount?: number;
+  taxRate?: number;
+  taxName?: string;
+  isTaxExempt?: boolean;
+  currency?: string;
+  currencySymbol?: string;
+  khataBalance?: number;
+  notes?: string;
+  created_at?: string;
+  synced?: boolean;
 }
 
 export type UOMType = 'Pcs' | 'Box' | 'Ctn';
@@ -112,4 +134,41 @@ export interface BookerLocation {
   lat: number;
   lng: number;
   updated_at: string;
+}
+
+export interface Shop {
+  id: string;
+  name: string;
+  ownerName?: string;
+  owner_name?: string;
+  contactNumber?: string;
+  contact_number?: string;
+  phone?: string;
+  address?: string;
+  area?: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface Area {
+  id: string;
+  name: string;
+  code?: string;
+  created_at?: string;
+}
+
+export interface TaxConfig {
+  enabled: boolean;
+  rate: number;
+  name: string;
+  ntn?: string;
+  strn?: string;
+}
+
+export interface CurrencyConfig {
+  code: string;
+  symbol: string;
+  name: string;
+  exchangeRate: number;
+  symbolPosition: 'before' | 'after';
 }
