@@ -2,7 +2,7 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "Shaheen Global Traders POS Setup"
+$form.Text = "Distributor Management System (DMS) Setup"
 $form.Size = New-Object System.Drawing.Size(400,250)
 $form.StartPosition = "CenterScreen"
 $form.FormBorderStyle = "FixedDialog"
@@ -48,10 +48,10 @@ if ($result -eq [System.Windows.Forms.DialogResult]::OK) {
     $desktopPath = [Environment]::GetFolderPath("Desktop")
     
     # Path where the MSI installs the app
-    $appPath = "C:\Program Files\Shaheen Global Traders POS\app.exe"
+    $appPath = "C:\Program Files\Distributor Management System\app.exe"
     if (-not (Test-Path $appPath)) {
         # Fallback if installed in LocalAppData
-        $appPath = "$env:LOCALAPPDATA\Shaheen Global Traders POS\app.exe"
+        $appPath = "$env:LOCALAPPDATA\Distributor Management System\app.exe"
     }
 
     if (-not (Test-Path $appPath)) {
@@ -60,7 +60,7 @@ if ($result -eq [System.Windows.Forms.DialogResult]::OK) {
     }
 
     if ($checkAdmin.Checked) {
-        $shortcut = $WshShell.CreateShortcut("$desktopPath\Shaheen Admin POS.lnk")
+        $shortcut = $WshShell.CreateShortcut("$desktopPath\DMS Admin POS.lnk")
         $shortcut.TargetPath = $appPath
         $shortcut.Arguments = "--mode admin"
         $shortcut.IconLocation = $appPath
@@ -68,7 +68,7 @@ if ($result -eq [System.Windows.Forms.DialogResult]::OK) {
     }
 
     if ($checkBooker.Checked) {
-        $shortcut = $WshShell.CreateShortcut("$desktopPath\Shaheen Booker POS.lnk")
+        $shortcut = $WshShell.CreateShortcut("$desktopPath\DMS Booker POS.lnk")
         $shortcut.TargetPath = $appPath
         $shortcut.Arguments = "--mode booker"
         $shortcut.IconLocation = $appPath

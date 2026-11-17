@@ -26,8 +26,8 @@ async fn print_receipt_tcp(printer_ip: String, payload: serde_json::Value) -> Re
 
     // Bold on
     buffer.extend_from_slice(&[0x1B, 0x45, 0x01]);
-    buffer.extend_from_slice(b"SHAHEEN TRADERS\n");
-    buffer.extend_from_slice(b"B2B Wholesale Operations\n\n");
+    buffer.extend_from_slice(b"DISTRIBUTOR MANAGEMENT SYSTEM\n");
+    buffer.extend_from_slice(b"Enterprise B2B Wholesale Distribution\n\n");
     // Bold off
     buffer.extend_from_slice(&[0x1B, 0x45, 0x00]);
 

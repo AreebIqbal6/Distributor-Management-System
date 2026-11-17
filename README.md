@@ -38,8 +38,8 @@
 
 A complete, formal software engineering specification conforming to **IEEE Std 830-1998 (SRS)** and **IEEE Std 1016-2009 (SDD/SDS)** is available in both Microsoft Word (`.docx`) and GitHub Markdown (`.md`) formats:
 
-* **IEEE Master Document (MS Word with 6 Embedded Diagrams):** [`docs/Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx`](docs/Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx)
-* **Specification (Markdown):** [`docs/Shaheen_Traders_POS_SRS_DFD_SDS_ERD_SEMANTIC_NET.md`](docs/Shaheen_Traders_POS_SRS_DFD_SDS_ERD_SEMANTIC_NET.md)
+* **IEEE Master Document (MS Word with 6 Embedded Diagrams):** [`docs/Distributor_Management_System_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx`](docs/Distributor_Management_System_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx)
+* **Specification (Markdown):** [`docs/Distributor_Management_System_SRS_DFD_SDS_ERD_SEMANTIC_NET.md`](docs/Distributor_Management_System_SRS_DFD_SDS_ERD_SEMANTIC_NET.md)
 * **Architectural Diagrams (300 DPI Vector-Rendered PNGs):**
   1. **DFD Level 0 (Context):** [`docs/diagrams/dfd_level_0.png`](docs/diagrams/dfd_level_0.png)
   2. **DFD Level 1 (Decomposition):** [`docs/diagrams/dfd_level_1.png`](docs/diagrams/dfd_level_1.png)

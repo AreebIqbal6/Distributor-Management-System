@@ -21,7 +21,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-console.log('Generating IEEE Std 830-1998 & IEEE Std 1016-2009 Standardized Specification Document for Shaheen Traders POS...');
+console.log('Generating IEEE Std 830-1998 & IEEE Std 1016-2009 Standardized Specification Document for Distributor Management System...');
 
 const DIAGRAMS_DIR = path.join(__dirname, '../docs/diagrams');
 
@@ -34,7 +34,7 @@ const createHeaderP = (text) => new Paragraph({
 
 const createFooterP = () => new Paragraph({
   children: [
-    new TextRun({ text: 'IEEE Std 830 / 1016 Compliant — Shaheen Traders POS Specification | Page ', font: FONT_PRIMARY, size: 18, color: '555555' }),
+    new TextRun({ text: 'IEEE Std 830 / 1016 Compliant — Distributor Management System Specification | Page ', font: FONT_PRIMARY, size: 18, color: '555555' }),
     new TextRun({ children: [PageNumber.CURRENT], font: FONT_PRIMARY, size: 18, color: '555555' }),
     new TextRun({ text: ' of ', font: FONT_PRIMARY, size: 18, color: '555555' }),
     new TextRun({ children: [PageNumber.TOTAL_PAGES], font: FONT_PRIMARY, size: 18, color: '555555' }),
@@ -210,7 +210,7 @@ const doc = new Document({
           new TextRun({ text: 'IEEE Std 830-1998 (SRS) & IEEE Std 1016-2009 (SDD/SDS)', font: FONT_PRIMARY, bold: true, size: 22, color: '555555' })
         ]}),
         new Paragraph({ spacing: { before: 200, after: 100 }, alignment: AlignmentType.CENTER, children: [
-          new TextRun({ text: 'SHAHEEN TRADERS POINT OF SALE (POS) & B2B DISTRIBUTION PLATFORM', font: FONT_PRIMARY, bold: true, size: 36, color: '000000' })
+          new TextRun({ text: 'DISTRIBUTOR MANAGEMENT SYSTEM (DMS) & B2B DISTRIBUTION PLATFORM', font: FONT_PRIMARY, bold: true, size: 36, color: '000000' })
         ]}),
         new Paragraph({ spacing: { before: 60, after: 400 }, alignment: AlignmentType.CENTER, children: [
           new TextRun({ text: 'Unified Technical Specification: SRS | DFD | SDD/SDS | ERD | SEMANTIC.NET', font: FONT_PRIMARY, italics: true, size: 24, color: '444444' })
@@ -221,12 +221,12 @@ const doc = new Document({
           [
             ['Standard Compliance', 'IEEE Std 830-1998 (SRS) & IEEE Std 1016-2009 (Software Design Descriptions)'],
             ['Document Identifier', 'IEEE-SRS-SDD-SGT-2026-V1.0'],
-            ['Software Product Name', 'Shaheen Global Traders POS & B2B Wholesale Distribution Platform'],
+            ['Software Product Name', 'Distributor Management System (DMS) & B2B Wholesale Distribution Platform'],
             ['Product Release Version', 'Release Version 0.5.85 (Production Multi-Role Build)'],
             ['Operating Environment', 'Windows Desktop (Tauri v2 Native Shell) & PWA Mobile Client (B2B Booker Portal)'],
             ['Cloud & Database Stack', 'Supabase Cloud (PostgreSQL 15), PostgREST, Realtime WebSockets, Row-Level Security'],
             ['Embedded Visual Models', '6 High-Resolution 300-DPI Architectural Models (DFD Level 0/1/2, SDS, ERD, SEMANTIC.NET)'],
-            ['Issuing Engineering Group', 'Shaheen Global Traders Architecture & DeepMind Agentic Engineering Unit'],
+            ['Issuing Engineering Group', 'DMS Architecture & Precision Quality Services Engineering Unit'],
             ['Approval Status', 'Formally Approved for Enterprise Deployment and Lifecycle Tracking'],
             ['Publication Date', 'October 11, 2026'],
           ],
@@ -239,10 +239,10 @@ const doc = new Document({
         ieeeH1('1. INTRODUCTION'),
         
         ieeeH2('1.1 Purpose'),
-        p('The purpose of this document is to establish the formal Software Requirements Specification (SRS) in conformance with IEEE Std 830-1998, and the Software Design Description (SDD/SDS) in conformance with IEEE Std 1016-2009, for the Shaheen Traders Point of Sale (POS) and B2B Distribution Platform (Version 0.5.85). This specification delineates both the external customer-facing operational behaviors and the low-level architectural abstractions required for development, testing, auditing, and maintenance of the complete enterprise system.'),
+        p('The purpose of this document is to establish the formal Software Requirements Specification (SRS) in conformance with IEEE Std 830-1998, and the Software Design Description (SDD/SDS) in conformance with IEEE Std 1016-2009, for the Distributor Management System (DMS) and B2B Distribution Platform (Version 0.5.86). This specification delineates both the external customer-facing operational behaviors and the low-level architectural abstractions required for development, testing, auditing, and maintenance of the complete enterprise system.'),
 
         ieeeH2('1.2 Scope of the Software Product'),
-        p('The Shaheen Traders POS platform is a hybrid desktop-and-mobile software suite designed specifically for commercial Fast-Moving Consumer Goods (FMCG) distributors, wholesale merchants, and multi-route field sales networks. The software encompasses five mission-critical functional areas:'),
+        p('The Distributor Management System platform is a hybrid desktop-and-mobile software suite designed specifically for commercial Fast-Moving Consumer Goods (FMCG) distributors, wholesale merchants, and multi-route field sales networks. The software encompasses five mission-critical functional areas:'),
         bullet('Central Warehouse POS Register', 'High-throughput counter checkout supporting barcode lookup in under 50ms, multi-rate wholesale pricing, and direct TCP/IP ESC/POS receipt generation.'),
         bullet('Field Booker B2B Ordering Portal', 'Mobile-optimized progressive web application (PWA) allowing traveling sales bookers to visit retail shops, negotiate volume orders, check live shop ledger balances, and transmit orders remotely.'),
         bullet('Automake Order Processing Engine', 'Instant queue mechanism that automatically routes pending field orders into the active POS register with a single operator action, cutting billing turnarounds from minutes to seconds.'),
@@ -266,7 +266,7 @@ const doc = new Document({
             ['ESC/POS', 'Standard proprietary printer command system developed by Epson for POS thermal receipt printers.'],
             ['RBAC', 'Role-Based Access Control; system security model restricting actions based on defined organizational roles.'],
             ['WGS84', 'World Geodetic System 1984; global datum standard used for GPS coordinate measurements.'],
-            ['Automake', 'Proprietary Shaheen POS workflow that converts a queued field order directly into an active checkout cart.'],
+            ['Automake', 'Proprietary DMS workflow that converts a queued field order directly into an active checkout cart.'],
             ['UOM', 'Unit of Measure; operational quantities including Pieces (Pcs), Packets, Boxes, and Master Cartons.'],
           ],
           [2200, 7300]
@@ -286,7 +286,7 @@ const doc = new Document({
         ieeeH1('2. OVERALL DESCRIPTION'),
 
         ieeeH2('2.1 Product Perspective'),
-        p('Shaheen Traders POS operates as an integrated hybrid system. It combines a local native client (executed via Tauri v2 on Windows desktop) with a mobile-optimized Progressive Web Application (PWA) running on booker smartphones, all backed by a cloud database hosted on Supabase Cloud:'),
+        p('Distributor Management System operates as an integrated hybrid system. It combines a local native client (executed via Tauri v2 on Windows desktop) with a mobile-optimized Progressive Web Application (PWA) running on booker smartphones, all backed by a cloud database hosted on Supabase Cloud:'),
         bullet('System Interfaces', 'Interacts with external cloud PostgreSQL 15 database over HTTPS (PostgREST) and Secure WebSockets (WSS).'),
         bullet('User Interfaces', 'Provides a dual-mode interface: a keyboard-accelerated, high-density POS interface for desktop cashiers, and an ergonomic touch-friendly portal for field bookers.'),
         bullet('Hardware Interfaces', 'Directly interfaces with 80mm ESC/POS thermal receipt printers via raw TCP sockets on port 9100 or USB serial, electronic cash drawers via RJ11 kick pulse, and USB/Bluetooth barcode scanners.'),
@@ -295,7 +295,7 @@ const doc = new Document({
         bullet('Memory and Storage Constraints', 'Client desktop memory consumption is capped below 250 MB under peak load via Tauri Rust core. Offline cache uses client IndexedDB and LocalStorage.'),
 
         ieeeH2('2.2 Product Functions Summary'),
-        p('The primary high-level functions of Shaheen Traders POS include: (1) Barcode scanning and item identification; (2) Multi-rate pricing calculation (Wholesale, Retail, Carton conversions); (3) Field booker order booking and live queue dispatch; (4) Automake one-click register pre-fill; (5) Commercial shop credit ledger management and balance tracking; (6) Field booker GPS location tracking and route auditing; (7) Hardware thermal receipt printing and cash drawer firing; and (8) FMCG vendor replenishment order generation.'),
+        p('The primary high-level functions of Distributor Management System include: (1) Barcode scanning and item identification; (2) Multi-rate pricing calculation (Wholesale, Retail, Carton conversions); (3) Field booker order booking and live queue dispatch; (4) Automake one-click register pre-fill; (5) Commercial shop credit ledger management and balance tracking; (6) Field booker GPS location tracking and route auditing; (7) Hardware thermal receipt printing and cash drawer firing; and (8) FMCG vendor replenishment order generation.'),
 
         ieeeH2('2.3 User Characteristics & Role-Based Access Control (RBAC)'),
         p('The system defines five explicit user roles enforced across UI views and database Row-Level Security:'),
@@ -353,7 +353,7 @@ const doc = new Document({
         p('In accordance with IEEE structured software engineering methods, Data Flow Diagrams model the movement, transformation, and storage of information across operational boundaries.'),
 
         ieeeH2('4.1 Context Data Flow Diagram (DFD Level 0)'),
-        p('The Level 0 Context Diagram defines the global scope of the Shaheen Traders POS platform and its boundary interactions with system administrators, field bookers, commercial shops, thermal printers, and cloud database infrastructure:'),
+        p('The Level 0 Context Diagram defines the global scope of the Distributor Management System platform and its boundary interactions with system administrators, field bookers, commercial shops, thermal printers, and cloud database infrastructure:'),
         
         ...createDiagramBlock('dfd_level_0.png', 'Figure 1: IEEE DFD Level 0 Context Model — System Global Boundary & External Interfaces', 600, 380),
 
@@ -394,7 +394,7 @@ const doc = new Document({
         ieeeH1('5. SOFTWARE DESIGN DESCRIPTION (SDS / SDD — IEEE Std 1016-2009)'),
 
         ieeeH2('5.1 Architectural Viewpoint (4-Tier Hybrid Architecture)'),
-        p('In conformance with IEEE Std 1016-2009, the architecture of Shaheen Traders POS is structured into four decoupled, resilient operational tiers:'),
+        p('In conformance with IEEE Std 1016-2009, the architecture of Distributor Management System is structured into four decoupled, resilient operational tiers:'),
 
         ...createDiagramBlock('sds_architecture.png', 'Figure 4: IEEE SDD Architecture Model — 4-Tier Hybrid Physical & Logical Topology', 600, 440),
 
@@ -488,7 +488,7 @@ const doc = new Document({
         ieeeH1('7. CONCEPTUAL ONTOLOGY & SEMANTIC NETWORK (SEMANTIC.NET)'),
 
         ieeeH2('7.1 Domain Ontology Representation'),
-        p('The Semantic Network formally models the enterprise business domain of Shaheen Traders POS as a conceptual knowledge ontology graph. In this graph, nodes represent business concepts, abstract classes, physical artifacts, and human actors, while directed labeled edges represent semantic relations, behavioral triggers, obligations, and taxonomic hierarchies:'),
+        p('The Semantic Network formally models the enterprise business domain of Distributor Management System as a conceptual knowledge ontology graph. In this graph, nodes represent business concepts, abstract classes, physical artifacts, and human actors, while directed labeled edges represent semantic relations, behavioral triggers, obligations, and taxonomic hierarchies:'),
 
         ...createDiagramBlock('semantic_net.png', 'Figure 6: IEEE Semantic Network Model — Domain Knowledge Graph & Behavioral Ontologies', 600, 419),
 
@@ -517,7 +517,7 @@ const doc = new Document({
         ),
 
         ieeeH2('7.4 Network Inference Engine & Automated Deductions'),
-        p('Through formal semantic traversal of this knowledge network, Shaheen Traders POS automatically deduces real-time business constraints:'),
+        p('Through formal semantic traversal of this knowledge network, Distributor Management System automatically deduces real-time business constraints:'),
         bullet('Inference 1: Credit Risk Evaluation', 'IF Commercial Shop -(owes)-> Receivable Balance AND Receivable Balance > Credit Limit THEN System -(flags)-> WarningNotice on Booker Order Submission.'),
         bullet('Inference 2: Automake POS Pre-fill Routing', 'IF Sales Order -(triggers)-> Automake Action AND POS Cashier -(confirms)-> Order THEN System -(executes)-> Instant Cart Populate AND Print Dispatch in under 2 seconds.'),
         bullet('Inference 3: Geo-Audit Verification', 'IF Booker -(books-for)-> Sales Order AND GPS Ping distance to Shop Geo-Coordinates > 500 meters THEN System -(flags)-> OutOfZoneBookingAudit.'),
@@ -551,17 +551,17 @@ const doc = new Document({
         bullet('[5] PostgreSQL 15 Documentation', 'The PostgreSQL Global Development Group. Declarative Row-Level Security Policies, PostgREST HTTP REST API, and Realtime Engine.'),
 
         new Paragraph({ spacing: { before: 400, after: 120 } }),
-        p('This specification concludes the formal IEEE Std 830-1998 and IEEE Std 1016-2009 Master Engineering Specification for Shaheen Traders POS Release v0.5.85. All models, requirements, schemas, and semantic structures reflect the verified production repository state.', { italics: true, color: '555555' }),
+        p('This specification concludes the formal IEEE Std 830-1998 and IEEE Std 1016-2009 Master Engineering Specification for Distributor Management System Release v0.5.85. All models, requirements, schemas, and semantic structures reflect the verified production repository state.', { italics: true, color: '555555' }),
       ],
     },
   ],
 });
 
 Packer.toBuffer(doc).then((buffer) => {
-  const primaryDocPath = path.join(__dirname, '../docs/Shaheen_Traders_POS_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx');
-  const rootDocPath = path.join(__dirname, '../Shaheen_Traders_POS_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx');
-  const ieeeDocPath = path.join(__dirname, '../docs/Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx');
-  const ieeeRootPath = path.join(__dirname, '../Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx');
+  const primaryDocPath = path.join(__dirname, '../docs/Distributor_Management_System_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx');
+  const rootDocPath = path.join(__dirname, '../Distributor_Management_System_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx');
+  const ieeeDocPath = path.join(__dirname, '../docs/Distributor_Management_System_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx');
+  const ieeeRootPath = path.join(__dirname, '../Distributor_Management_System_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx');
 
   const saveFile = (p) => {
     try {

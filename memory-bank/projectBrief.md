@@ -1,7 +1,7 @@
-# Project Brief: Shaheen Traders POS (B2B Wholesale & Retail ERP)
+# Project Brief: Distributor Management System (DMS) (B2B Wholesale & Retail ERP)
 
 ## Overview
-Shaheen Global Traders POS is an enterprise-grade, offline-first Point of Sale (POS) and B2B wholesale ordering platform built with React 19, TypeScript, Tailwind CSS v4, Zustand, Supabase (PostgreSQL), and Tauri v2 (Rust desktop shell).
+Distributor Management System (DMS) is an enterprise-grade, offline-first Point of Sale (POS) and B2B wholesale ordering platform built with React 19, TypeScript, Tailwind CSS v4, Zustand, Supabase (PostgreSQL), and Tauri v2 (Rust desktop shell).
 
 ## Target Domain
 B2B FMCG distribution, wholesale merchants, cash-and-carry stores, and multi-route field sales networks in South Asia and the Middle East.

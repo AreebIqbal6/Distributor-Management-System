@@ -14,7 +14,7 @@ const puppeteer = require('puppeteer');
   await new Promise(r => setTimeout(r, 2000));
   
   console.log("Taking screenshot...");
-  await page.screenshot({ path: '../shaheen-promo-blank/public/app-screenshot.png' });
+  await page.screenshot({ path: 'docs/app-screenshot.png' });
   
   await browser.close();
   console.log("Done!");

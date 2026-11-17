@@ -55,7 +55,7 @@ test.describe('Settings Backup and Restore', () => {
 
     // Perform UI login
     await page.goto('/admin');
-    await page.getByPlaceholder('admin@shaheentraders.com').fill('admin@shaheentraders.com');
+    await page.getByPlaceholder('admin@dms.local').fill('admin@shaheentraders.com');
     await page.getByPlaceholder('••••••••').fill('adminpassword');
     await page.getByRole('button', { name: 'Unlock Terminal' }).click();
 

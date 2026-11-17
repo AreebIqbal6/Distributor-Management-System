@@ -29,8 +29,8 @@
                     ],
     "remote":  {
                    "urls":  [
-                                "https://shaheenglobaltraders.vercel.app",
-                                "https://shaheenglobaltraders.vercel.app/*"
+                                "https://distributormanagementsystem.vercel.app",
+                                "https://distributormanagementsystem.vercel.app/*"
                             ]
                }
 }

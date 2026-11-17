@@ -65,7 +65,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: "ShaheenSecureKey2026!"
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: 'Shaheen POS ${{ github.ref_name }}'
+          releaseName: 'Distributor Management System ${{ github.ref_name }}'
           releaseBody: 'See the assets to download and install.'
           releaseDraft: false
           prerelease: false

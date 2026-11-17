@@ -1,6 +1,6 @@
 $docPaths = @(
-    "C:\Users\ESHOP\.gemini\antigravity\scratch\Shaheen-Traders-POS\docs\Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx",
-    "C:\Users\ESHOP\.gemini\antigravity\scratch\Shaheen-Traders-POS\Shaheen_Traders_POS_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx"
+    "C:\Users\ESHOP\.gemini\antigravity\scratch\Shaheen-Traders-POS\docs\Distributor_Management_System_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx",
+    "C:\Users\ESHOP\.gemini\antigravity\scratch\Shaheen-Traders-POS\Distributor_Management_System_IEEE_SRS_DFD_SDS_ERD_SEMANTIC_NET.docx"
 )
 
 $word = New-Object -ComObject Word.Application

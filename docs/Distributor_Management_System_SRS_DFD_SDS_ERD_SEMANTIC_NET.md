@@ -1,6 +1,6 @@
 # IEEE STANDARDS SPECIFICATION MASTER DOCUMENT
 ## IEEE Std 830-1998 (SRS) & IEEE Std 1016-2009 (SDD/SDS)
-# SHAHEEN TRADERS POINT OF SALE (POS) & B2B DISTRIBUTION PLATFORM
+# DISTRIBUTOR MANAGEMENT SYSTEM (DMS) & B2B DISTRIBUTION PLATFORM
 ### Unified Technical Specification: SRS | DFD | SDD/SDS | ERD | SEMANTIC.NET
 
 ---
@@ -11,12 +11,12 @@
 | :--- | :--- |
 | **Standard Compliance** | **IEEE Std 830-1998** (SRS) & **IEEE Std 1016-2009** (Software Design Descriptions) |
 | **Document Identifier** | `IEEE-SRS-SDD-SGT-2026-V1.0` |
-| **Software Product Name** | Shaheen Global Traders POS & B2B Wholesale Distribution Platform |
+| **Software Product Name** | Distributor Management System (DMS) & B2B Wholesale Distribution Platform |
 | **Product Release Version** | Release Version 0.5.85 (Production Multi-Role Build) |
 | **Operating Environment** | Windows Desktop (Tauri v2 Native Shell) & PWA Mobile Client (B2B Booker Portal) |
 | **Cloud & Database Stack** | Supabase Cloud (PostgreSQL 15), PostgREST, Realtime WebSockets, Row-Level Security |
 | **Embedded Visual Models** | 6 High-Resolution 300-DPI Architectural Models (DFD Level 0/1/2, SDS, ERD, SEMANTIC.NET) |
-| **Issuing Engineering Group**| Shaheen Global Traders Architecture & DeepMind Agentic Engineering Unit |
+| **Issuing Engineering Group**| DMS Architecture & Precision Quality Services Engineering Unit |
 | **Approval Status** | Formally Approved for Enterprise Deployment and Lifecycle Tracking |
 | **Publication Date** | October 11, 2026 |
 
@@ -25,10 +25,10 @@
 ## 1. INTRODUCTION
 
 ### 1.1 Purpose
-The purpose of this document is to establish the formal Software Requirements Specification (SRS) in conformance with **IEEE Std 830-1998**, and the Software Design Description (SDD/SDS) in conformance with **IEEE Std 1016-2009**, for the Shaheen Traders Point of Sale (POS) and B2B Distribution Platform (Version 0.5.85). This specification delineates both the external customer-facing operational behaviors and the low-level architectural abstractions required for development, testing, auditing, and maintenance of the complete enterprise system.
+The purpose of this document is to establish the formal Software Requirements Specification (SRS) in conformance with **IEEE Std 830-1998**, and the Software Design Description (SDD/SDS) in conformance with **IEEE Std 1016-2009**, for the Distributor Management System (DMS) and B2B Distribution Platform (Version 0.5.85). This specification delineates both the external customer-facing operational behaviors and the low-level architectural abstractions required for development, testing, auditing, and maintenance of the complete enterprise system.
 
 ### 1.2 Scope of the Software Product
-The Shaheen Traders POS platform is a hybrid desktop-and-mobile software suite designed specifically for commercial Fast-Moving Consumer Goods (FMCG) distributors, wholesale merchants, and multi-route field sales networks. The software encompasses five mission-critical functional areas:
+The Distributor Management System (DMS) platform is a hybrid desktop-and-mobile software suite designed specifically for commercial Fast-Moving Consumer Goods (FMCG) distributors, wholesale merchants, and multi-route field sales networks. The software encompasses five mission-critical functional areas:
 1. **Central Warehouse POS Register**: High-throughput counter checkout supporting barcode lookup in under 50ms, multi-rate wholesale pricing, and direct TCP/IP ESC/POS receipt generation.
 2. **Field Booker B2B Ordering Portal**: Mobile-optimized progressive web application (PWA) allowing traveling sales bookers to visit retail shops, negotiate volume orders, check live shop ledger balances, and transmit orders remotely.
 3. **Automake Order Processing Engine**: Instant queue mechanism that automatically routes pending field orders into the active POS register with a single operator action, cutting billing turnarounds from minutes to seconds.
@@ -51,7 +51,7 @@ The Shaheen Traders POS platform is a hybrid desktop-and-mobile software suite d
 | **ESC/POS** | Standard proprietary printer command system developed by Epson for POS thermal receipt printers. |
 | **RBAC** | Role-Based Access Control; system security model restricting actions based on defined organizational roles. |
 | **WGS84** | World Geodetic System 1984; global datum standard used for GPS coordinate measurements. |
-| **Automake** | Proprietary Shaheen POS workflow that converts a queued field order directly into an active checkout cart. |
+| **Automake** | Proprietary DMS workflow that converts a queued field order directly into an active checkout cart. |
 | **UOM** | Unit of Measure; operational quantities including Pieces (Pcs), Packets, Boxes, and Master Cartons. |
 
 ### 1.4 References
@@ -69,7 +69,7 @@ The remainder of this specification document is organized according to IEEE guid
 ## 2. OVERALL DESCRIPTION
 
 ### 2.1 Product Perspective
-Shaheen Traders POS operates as an integrated hybrid system. It combines a local native client (executed via Tauri v2 on Windows desktop) with a mobile-optimized Progressive Web Application (PWA) running on booker smartphones, all backed by a cloud database hosted on Supabase Cloud:
+Distributor Management System operates as an integrated hybrid system. It combines a local native client (executed via Tauri v2 on Windows desktop) with a mobile-optimized Progressive Web Application (PWA) running on booker smartphones, all backed by a cloud database hosted on Supabase Cloud:
 * **System Interfaces**: Interacts with external cloud PostgreSQL 15 database over HTTPS (PostgREST) and Secure WebSockets (WSS).
 * **User Interfaces**: Provides a dual-mode interface: a keyboard-accelerated, high-density POS interface for desktop cashiers, and an ergonomic touch-friendly portal for field bookers.
 * **Hardware Interfaces**: Directly interfaces with 80mm ESC/POS thermal receipt printers via raw TCP sockets on port 9100 or USB serial, electronic cash drawers via RJ11 kick pulse, and USB/Bluetooth barcode scanners.
@@ -78,7 +78,7 @@ Shaheen Traders POS operates as an integrated hybrid system. It combines a local
 * **Memory and Storage Constraints**: Client desktop memory consumption is capped below 250 MB under peak load via Tauri Rust core. Offline cache uses client IndexedDB and LocalStorage.
 
 ### 2.2 Product Functions Summary
-The primary high-level functions of Shaheen Traders POS include:
+The primary high-level functions of Distributor Management System include:
 1. Barcode scanning and item identification.
 2. Multi-rate pricing calculation (Wholesale, Retail, Carton conversions).
 3. Field booker order booking and live queue dispatch.
@@ -139,7 +139,7 @@ It is assumed that the central warehouse POS terminal has local network connecti
 ## 4. SYSTEM DATA FLOW ARCHITECTURE (DFD LEVEL 0, 1, 2)
 
 ### 4.1 Context Data Flow Diagram (DFD Level 0)
-The Level 0 Context Diagram defines the global scope of the Shaheen Traders POS platform and its boundary interactions with external entities:
+The Level 0 Context Diagram defines the global scope of the Distributor Management System (DMS) platform and its boundary interactions with external entities:
 
 ![Figure 1: IEEE DFD Level 0 Context Model](diagrams/dfd_level_0.png)
 
@@ -178,7 +178,7 @@ The Level 2 DFD provides granular inspection of the high-velocity pipeline conne
 ## 5. SOFTWARE DESIGN DESCRIPTION (SDS / SDD — IEEE Std 1016-2009)
 
 ### 5.1 Architectural Viewpoint (4-Tier Hybrid Architecture)
-In conformance with IEEE Std 1016-2009, the architecture of Shaheen Traders POS is structured into four decoupled, resilient operational tiers:
+In conformance with IEEE Std 1016-2009, the architecture of Distributor Management System is structured into four decoupled, resilient operational tiers:
 
 ![Figure 4: IEEE SDD Architecture Model](diagrams/sds_architecture.png)
 
@@ -250,7 +250,7 @@ The database follows third normal form (3NF) relational architecture with strict
 ## 7. CONCEPTUAL ONTOLOGY & SEMANTIC NETWORK (SEMANTIC.NET)
 
 ### 7.1 Domain Ontology Representation
-The Semantic Network formally models the enterprise business domain of Shaheen Traders POS as a conceptual knowledge ontology graph:
+The Semantic Network formally models the enterprise business domain of Distributor Management System as a conceptual knowledge ontology graph:
 
 ![Figure 6: IEEE Semantic Network Model](diagrams/semantic_net.png)
 
@@ -299,4 +299,4 @@ In accordance with **IEEE Std 830-1998 §3.8**, the following matrix establishes
 * **[5] PostgreSQL 15 Documentation**: The PostgreSQL Global Development Group. *Declarative Row-Level Security Policies, PostgREST HTTP REST API, and Realtime Engine*.
 
 ---
-*Official IEEE Std 830-1998 & IEEE Std 1016-2009 Master Engineering Specification approved for Shaheen Traders POS Release v0.5.85.*
+*Official IEEE Std 830-1998 & IEEE Std 1016-2009 Master Engineering Specification approved for Distributor Management System Release v0.5.85.*

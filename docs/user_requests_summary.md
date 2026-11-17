@@ -1,4 +1,4 @@
-1. FIND AND OPEN THE SHAHEEN TRADERS POS SYSTEM FROM THE SYSTEM
+1. FIND AND OPEN THE DISTRIBUTOR MANAGEMENT SYSTEM SYSTEM FROM THE SYSTEM
 
 2. understand all the code and then do this:
 
@@ -6,7 +6,7 @@ Ek change ye keh booker ke paas shops show ho rhi hon instead of manually typing
 
 There should be a time-saving option that makes sure that all the items u need from all the orders are list down in the orders section, like if there are 25 orders in the orders section, there should be a list of all the items that are there in those orders, all items are written as  for an example "sunsilk shampoo black 3x" if there are three orders ordering the same thing to save time pulling things from the inventory
 
-Logo upgraded to "Shaheen Global Traders" and there should be an option to change the logo or name, every single fuckin where in the app from one place i.e the admin. 
+Logo upgraded to "Distributor Management System" and there should be an option to change the logo or name, every single fuckin where in the app from one place i.e the admin. 
 
 
 And i need these changes EVERY WHERE
@@ -17,14 +17,14 @@ Ek change ye keh booker ke paas shops show ho rhi hon instead of manually typing
 
 There should be a time-saving option that makes sure that all the items u need from all the orders are list down in the orders section, like if there are 25 orders in the orders section, there should be a list of all the items that are there in those orders, all items are written as  for an example "sunsilk shampoo black 3x" if there are three orders ordering the same thing to save time pulling things from the inventory
 
-Logo upgraded to "Shaheen Global Traders" and there should be an option to change the logo or name, every single fuckin where in the app from one place i.e the admin. 
+Logo upgraded to "Distributor Management System" and there should be an option to change the logo or name, every single fuckin where in the app from one place i.e the admin. 
 
 
 And i need these changes EVERY WHERE
 
-4. the client might wanna add some stuff later on, so i want u to create a .exe so good that it receives and asks to update when i trigger an update from here, the data in the app never loses and no reinstallation needed. and u can find the logo in the folders, change the text only in the logo to "Shaheen Global Traders" and everything from the app icon to literally everything should be updated with these changes and that should happen everytime they change the icon or the name. also i want to make sure that each and every bug that they might face can be fixed from home. make sure that all changes are deployed live, the links are https://shaheen-traders-pos.vercel.app/booker and https://shaheen-traders-pos.vercel.app/admin. the github is https://github.com/AreebIqbal6/Shaheen-Traders-POS
+4. the client might wanna add some stuff later on, so i want u to create a .exe so good that it receives and asks to update when i trigger an update from here, the data in the app never loses and no reinstallation needed. and u can find the logo in the folders, change the text only in the logo to "Distributor Management System" and everything from the app icon to literally everything should be updated with these changes and that should happen everytime they change the icon or the name. also i want to make sure that each and every bug that they might face can be fixed from home. make sure that all changes are deployed live, the links are https://shaheen-traders-pos.vercel.app/booker and https://shaheen-traders-pos.vercel.app/admin. the github is https://github.com/AreebIqbal6/Shaheen-Traders-POS
 
-5. the client might wanna add some stuff later on, so i want u to create a .exe so good that it receives and asks to update when i trigger an update from here, the data in the app never loses and no reinstallation needed. and u can find the logo in the folders, change the text only in the logo to "Shaheen Global Traders" and everything from the app icon to literally everything should be updated with these changes and that should happen everytime they change the icon or the name. also i want to make sure that each and every bug that they might face can be fixed from home. make sure that all changes are deployed live, the links are https://shaheen-traders-pos.vercel.app/booker and https://shaheen-traders-pos.vercel.app/admin. the github is https://github.com/AreebIqbal6/Shaheen-Traders-POS
+5. the client might wanna add some stuff later on, so i want u to create a .exe so good that it receives and asks to update when i trigger an update from here, the data in the app never loses and no reinstallation needed. and u can find the logo in the folders, change the text only in the logo to "Distributor Management System" and everything from the app icon to literally everything should be updated with these changes and that should happen everytime they change the icon or the name. also i want to make sure that each and every bug that they might face can be fixed from home. make sure that all changes are deployed live, the links are https://shaheen-traders-pos.vercel.app/booker and https://shaheen-traders-pos.vercel.app/admin. the github is https://github.com/AreebIqbal6/Shaheen-Traders-POS
 
 6. AND FUCKIN MAKE SURE THAT THE SYNC ALL BUTTON WORKS FOR LITERALLY EVERYTHING THERE IS IN THIS SYSTEM, SAME FOR THE DELETE ALL BUTTONS, IT SHOULD AUTOMATICALLY DELETE INVENTORY EVERYWHERE, PROPERLY AND PERFECTLY. ALSO, I COMPLETED AND ORDER ON PHONE TODAY, IT DIDN'T SAVE IT AUTOMATICALLY LOCALLY TO MY LAPTOP'S DECIDED PATH WHEN MY LAPTOP TURNED ON, IT SHOULD WORK. THERE IS AN EXISTING LOGO ALREADY THAT IS THERE, U JUST NEED TO EDIT IT. ACTUALLY, MY PREVIOUS ANTIGRAVITY CHAT FOR THIS APP WAS BROKEN SO I NEED U TO GRAB THE HISTORY FROM MY PREVIOUS "AMMAR'S POS" CHAT TOO IF U CAN DO IT TO CLEARLY UNDERSTAND WHERE I AND YOU STAND. FIND ITTTT. ALSO THAT THE TOASTS ARE STAYING IN FOR TOO LONG AND THERE IS NO WAY TO REMOVE THEM, MAKE SURE THERE IS A CROSS BUTTON THAT WORKS FOR EVERY TOAST THERE IS IN THIS SYSTEM.
 

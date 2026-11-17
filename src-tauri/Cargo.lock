@@ -3697,7 +3697,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "shaheen-pos"
+name = "distributor-management-system"
 version = "0.5.68"
 dependencies = [
  "log",

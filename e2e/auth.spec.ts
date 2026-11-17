@@ -39,7 +39,7 @@ test.describe('B2B Auth Flows', () => {
     await page.getByRole('button', { name: 'Sign In Securely' }).click();
 
     // Verify successful login
-    await expect(page.getByRole('heading', { name: 'Shaheen Wholesale' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Distributor Management System' })).toBeVisible();
 
     // Check localStorage items
     const activeBooker = await page.evaluate(() => localStorage.getItem('shaheen_active_booker'));
@@ -87,7 +87,7 @@ test.describe('B2B Auth Flows', () => {
     await page.getByRole('button', { name: 'Sign In Securely' }).click();
 
     // Verify successful login
-    await expect(page.getByRole('heading', { name: 'Shaheen Wholesale' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Distributor Management System' })).toBeVisible();
 
     // Check localStorage items
     const activeBooker = await page.evaluate(() => localStorage.getItem('shaheen_active_booker'));
@@ -179,6 +179,6 @@ test.describe('B2B Auth Flows', () => {
     // If session isolation is working, it should NOT automatically authenticate B2B shop.
     // It should present the B2B Booker Portal login page.
     await expect(page.getByRole('heading', { name: 'Booker Portal' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Shaheen Wholesale' })).not.toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Distributor Management System' })).not.toBeVisible();
   });
 });

@@ -23,7 +23,7 @@ async function createUsers() {
 
   // 1. Create Admin
   const { data: adminData, error: adminError } = await supabase.auth.signUp({
-    email: 'admin@shaheentraders.com',
+    email: 'admin@dms.local',
     password: 'Password123!',
     options: {
       data: {
@@ -40,7 +40,7 @@ async function createUsers() {
 
   // 2. Create Booker (Generic)
   const { data: bookerData, error: bookerError } = await supabase.auth.signUp({
-    email: 'booker@shaheentraders.com',
+    email: 'booker@dms.local',
     password: 'Password123!',
     options: {
       data: {

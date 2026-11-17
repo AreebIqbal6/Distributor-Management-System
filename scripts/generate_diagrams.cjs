@@ -7,7 +7,7 @@ if (!fs.existsSync(DIAGRAMS_DIR)) {
   fs.mkdirSync(DIAGRAMS_DIR, { recursive: true });
 }
 
-console.log('Rendering vectorized architectural diagrams for Shaheen Traders POS specification document...');
+console.log('Rendering vectorized architectural diagrams for Distributor Management System (DMS) specification document...');
 
 const svgHeader = (width, height) => `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" style="background-color: #FAFAF7; font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
@@ -64,14 +64,14 @@ const generateDFDLevel0 = () => {
   svg += `
     <rect x="30" y="24" width="1140" height="60" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
     <text x="50" y="60" font-size="20" font-weight="bold" fill="#B45309">Data Flow Diagram (DFD Level 0) — Context Boundary Model</text>
-    <text x="1150" y="60" font-size="13" font-weight="600" fill="#64748B" text-anchor="end">System: Shaheen Global Traders POS Platform (v0.5.85)</text>
+    <text x="1150" y="60" font-size="13" font-weight="600" fill="#64748B" text-anchor="end">System: Distributor Management System Platform (v0.5.86)</text>
 
     <!-- Central Process 0.0 -->
     <circle cx="600" cy="420" r="140" fill="url(#amberGrad)" stroke="#B45309" stroke-width="4" filter="url(#shadow)"/>
     <circle cx="600" cy="420" r="125" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
     <text x="600" y="375" font-size="13" font-weight="bold" fill="#B45309" text-anchor="middle" letter-spacing="1">PROCESS 0.0</text>
-    <text x="600" y="410" font-size="21" font-weight="800" fill="#1E293B" text-anchor="middle">SHAHEEN TRADERS</text>
-    <text x="600" y="435" font-size="16" font-weight="700" fill="#475569" text-anchor="middle">POS &amp; B2B CORE</text>
+    <text x="600" y="410" font-size="17" font-weight="800" fill="#1E293B" text-anchor="middle">DISTRIBUTOR MANAGEMENT</text>
+    <text x="600" y="435" font-size="15" font-weight="700" fill="#475569" text-anchor="middle">SYSTEM (DMS) CORE</text>
     <text x="600" y="470" font-size="11.5" font-weight="600" fill="#94A3B8" text-anchor="middle">Wholesale &amp; Retail Field Distribution</text>
   `;
 
@@ -390,7 +390,7 @@ const generateERDDiagram = () => {
 
   svg += `
     <rect x="30" y="20" width="1340" height="55" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
-    <text x="50" y="55" font-size="20" font-weight="bold" fill="#B45309">Entity-Relationship Diagram (ERD) — Shaheen Relational Model (3NF)</text>
+    <text x="50" y="55" font-size="20" font-weight="bold" fill="#B45309">Entity-Relationship Diagram (ERD) — DMS Relational Model (3NF)</text>
     <text x="1350" y="55" font-size="13" font-weight="600" fill="#64748B" text-anchor="end">Supabase PostgreSQL 15 Relational Entities &amp; Foreign Keys</text>
   `;
 
@@ -533,7 +533,7 @@ const generateSemanticNet = () => {
   `;
 
   const nodes = [
-    { id: 'SYS', label: 'Shaheen POS System', sub: 'Root Enterprise Platform', cx: 630, cy: 120, rx: 115, ry: 38, fill: '#FEF3C7', stroke: '#D97706' },
+    { id: 'SYS', label: 'DMS Enterprise Core', sub: 'Root Platform', cx: 630, cy: 120, rx: 115, ry: 38, fill: '#FEF3C7', stroke: '#D97706' },
     { id: 'USER', label: 'System User', sub: 'Authenticated Employee', cx: 240, cy: 220, rx: 90, ry: 35, fill: '#EFF6FF', stroke: '#3B82F6' },
     { id: 'ADMIN', label: 'Store Administrator', sub: 'Role: Admin / Superuser', cx: 100, cy: 370, rx: 80, ry: 32, fill: '#EFF6FF', stroke: '#1E40AF' },
     { id: 'BOOKER', label: 'Field Sales Booker', sub: 'Role: Mobile Agent', cx: 280, cy: 370, rx: 85, ry: 32, fill: '#EFF6FF', stroke: '#2563EB' },
@@ -605,4 +605,4 @@ generateERDDiagram();
 console.log('Generating Diagram 6/6: SEMANTIC.NET Ontology Graph...');
 generateSemanticNet();
 
-console.log('All 6 vectorized diagram images successfully generated in docs/diagrams/ for Shaheen Traders POS');
+console.log('All 6 vectorized diagram images successfully generated in docs/diagrams/ for Distributor Management System');
