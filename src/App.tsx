@@ -16,6 +16,7 @@ import { supabase } from './lib/supabase';
 import { saveOrderBackup } from './utils/exportManager';
 import { CURRENT_APP_VERSION } from './utils/versionEnforcer';
 import { updateDynamicBrandAndIcons } from './utils/dynamicBrandUpdater';
+import { autoGenerateMissingReports } from './utils/reportGenerator';
 
 
 
@@ -102,9 +103,8 @@ const RootRedirect = () => {
   return null;
 };
 
-import { autoGenerateMissingReports } from './utils/reportGenerator';
-
 export default function App() {
+  const location = useLocation();
   const [remountKey, setRemountKey] = React.useState(0);
   
   React.useEffect(() => {
@@ -332,23 +332,6 @@ export default function App() {
       document.removeEventListener('visibilitychange', handleWake);
     };
   }, []);
-
-  const location = useLocation();
-  useEffect(() => {
-    const rawName = localStorage.getItem('shaheen_store_name');
-    const storeName = (!rawName || rawName.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawName;
-    if (location.pathname.includes('/admin')) {
-      document.title = `Admin Portal | ${storeName}`;
-    } else if (location.pathname.includes('/booker')) {
-      document.title = `Booker Portal | ${storeName}`;
-    } else if (location.pathname.includes('/receipt')) {
-      document.title = `Order Receipt | ${storeName}`;
-    } else if (location.pathname.includes('/report')) {
-      document.title = `Report | ${storeName}`;
-    } else {
-      document.title = storeName;
-    }
-  }, [location]);
 
   return (
     <>
