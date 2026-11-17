@@ -1,0 +1,12 @@
+feat: quick petty cash expense logging and shift close thermal z-report module
+
+- Implemented QuickExpenseModal for fast operational expense vouchers and float-in logging
+- Pre-configured standard commercial categories (Tea, Fuel, Supplies, Advance, Owner Withdrawal)
+- Added live till balance warning when petty expense exceeds cash in drawer
+- Implemented ShiftZReportModal with blind till count audit and variance calculation
+- Designed 80mm continuous thermal POS receipt layout (ThermalZReport) with Urdu/English headers
+- Added reactive event synchronization (shaheen_shift_updated) for real-time drawer balance
+- Integrated Shift Z-Report and Quick Expense triggers into POS Register catalog header
+- Upgraded CashManagementView with active movements log, CSV export, and historical Z-report reprint
+- Added 7 unit tests in shiftManager.test.ts (65/65 unit tests passing)
+- Maintained 10/10 code quality with 0 ESLint warnings and clean production build

@@ -1,6 +1,6 @@
 {
-  "project": "Shaheen Traders POS - 10/10 Code Quality & Architecture Overhaul",
-  "version": "2.0.0",
+  "project": "Shaheen Traders POS - Commercial Cash Management & Shift Close Overhaul",
+  "version": "2.1.0",
   "stories": [
     {
       "id": "STORY-01",
@@ -70,6 +70,45 @@
         "npm run lint reports 0 errors and 0 warnings",
         "npm run build completes cleanly",
         "GitHub Actions CI/CD passes 100% green"
+      ],
+      "passes": true
+    },
+    {
+      "id": "STORY-07",
+      "title": "Quick Petty Cash / Float Logging Module",
+      "description": "Implement instant modal accessible directly from Register catalog header and Cash Management with standard operational expense categories, live till balance warning, and real-time reactive sync.",
+      "acceptanceCriteria": [
+        "QuickExpenseModal supports EXPENSE (Cash Out) and FLOAT_IN (Add Float)",
+        "Pre-configured standard categories (Tea/Refreshments, Fuel/Delivery, Shop Supplies, Supplier Spot Cash, Owner Withdrawal, Other)",
+        "Live warning banner appears when expense exceeds cash in till",
+        "Real-time DOM event (shaheen_shift_updated) synchronizes live drawer balance across Register and Cash Management",
+        "100% pass on shiftManager unit tests"
+      ],
+      "passes": true
+    },
+    {
+      "id": "STORY-08",
+      "title": "Shift Close & 80mm Continuous Thermal Z-Report Module",
+      "description": "Implement end-of-shift closing with blind cash count audit, deterministic variance calculation, multi-stream financial breakdown, dual signatures, and continuous 80mm thermal receipt printing.",
+      "acceptanceCriteria": [
+        "ShiftZReportModal computes blind count variance (Exact Match, Surplus, Shortage)",
+        "ThermalZReport component formatted for 80mm thermal receipt printers with bilingual Urdu/English headers",
+        "Itemized breakdown of Cash Sales, Credit (Khata) Sales, Bank/Digital Transfers, Khata Collections, Float, and Petty Expenses",
+        "Direct thermal printing trigger via window.print()",
+        "Historical shift archiving with permanent reprint capability"
+      ],
+      "passes": true
+    },
+    {
+      "id": "STORY-09",
+      "title": "Unified Cash Management & Shift Audit Reconciler View",
+      "description": "Refactor CashManagementView to integrate with shiftManager engine, active shift movements table with CSV export, and historical closed shifts audit log with 1-click Z-report reprinting.",
+      "acceptanceCriteria": [
+        "CashManagementView and Register share exact same active shift session and movements",
+        "Search and filter across cash movements and closed shift history",
+        "Export shift movements to CSV",
+        "1-click reprint of archived historical shift Z-reports",
+        "Clean responsive Apple HIG design, zero dead links, and Precision Quality Services branding"
       ],
       "passes": true
     }

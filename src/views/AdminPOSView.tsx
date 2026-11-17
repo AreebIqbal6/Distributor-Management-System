@@ -1,9 +1,9 @@
-import type { Order, CartItem, Booker, Shop } from '../types/index';
+import type { Order, CartItem, Booker, Shop, LedgerPayment } from '../types/index';
 import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from 'react';
 import { VirtuosoGrid } from 'react-virtuoso';
 import { playNotificationSound } from '../utils/audio';
 import { saveSilentBackup } from '../utils/silentBackup';
-import { LayoutDashboard, ShoppingBag, Package, Settings, Search, Trash2, Printer, ScanBarcode, BarChart3, Bell, X, AlertTriangle, FileText, User, Building, Moon, Sun, Grid, ShoppingCart, CreditCard, MapPin, LogOut, ClipboardList, Menu, Users, ChevronDown, Phone, Map as MapIcon, PieChart, BookOpen, Clock, Download, Smartphone } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, Package, Settings, Search, Trash2, Printer, ScanBarcode, BarChart3, Bell, X, AlertTriangle, FileText, User, Building, Moon, Sun, Grid, ShoppingCart, CreditCard, MapPin, LogOut, ClipboardList, Menu, Users, ChevronDown, Phone, Map as MapIcon, PieChart, BookOpen, Clock, Download, Smartphone, Wallet } from 'lucide-react';
 import { fetchAllProducts } from '../utils/fetchAllProducts';
 import { safeSupabaseUpsert, safeSupabaseInsert } from '../utils/safeSync';
 import { generateUUID } from '../utils/uuid';
@@ -25,6 +25,8 @@ const DashboardView = lazy(() => import('./DashboardView'));
 const CancelledOrdersView = lazy(() => import('./CancelledOrdersView'));
 const LedgerView = lazy(() => import('./LedgerView'));
 const CashManagementView = lazy(() => import('./CashManagementView'));
+const QuickExpenseModal = lazy(() => import('../components/QuickExpenseModal'));
+const ShiftZReportModal = lazy(() => import('../components/ShiftZReportModal'));
 import OurOrderView from '../components/admin/OurOrderView';
 import IncomingOrdersView from '../components/admin/IncomingOrdersView';
 import { PosCatalogGrid } from './pos/PosCatalogGrid';
@@ -32,6 +34,7 @@ import { PosCartPanel } from './pos/PosCartPanel';
 import { PosCheckoutPanel } from './pos/PosCheckoutPanel';
 import { generateCustomerReceiptWhatsAppText, openWhatsAppMessage } from '../utils/whatsapp';
 import { safeGetJSON } from '../utils/storage';
+import { getActiveShift, calculateShiftZReport, SHIFT_EVENT } from '../utils/shiftManager';
 import { PosIncomingAlertDrawer } from './pos/PosIncomingAlertDrawer';
 
 import { QRCodeSVG } from 'qrcode.react';
@@ -1545,6 +1548,27 @@ export default function AdminPOSView() {
   const retailPricesDict = useMemo(() => JSON.parse(localStorage.getItem('shaheen_retail_prices') || '{}'), []);
   const hasCriticalStock = useMemo(() => products.some(p => p.stock <= (minStockDict[p.id] ?? 5)), [products, minStockDict]);
 
+  const [isQuickExpenseOpen, setIsQuickExpenseOpen] = useState(false);
+  const [isShiftZReportOpen, setIsShiftZReportOpen] = useState(false);
+  const [shiftTick, setShiftTick] = useState(0);
+
+  useEffect(() => {
+    const handleShiftEvent = () => setShiftTick((t) => t + 1);
+    window.addEventListener(SHIFT_EVENT, handleShiftEvent);
+    return () => window.removeEventListener(SHIFT_EVENT, handleShiftEvent);
+  }, []);
+
+  const currentDrawerBalance = useMemo(() => {
+    const activeShift = getActiveShift(bookerName);
+    const ledgerPayments = safeGetJSON<LedgerPayment[]>('shaheen_ledger_payments', []);
+    const report = calculateShiftZReport({
+      shift: activeShift,
+      orders: pastOrders,
+      ledgerPayments,
+    });
+    return report.expectedCashInDrawer;
+  }, [pastOrders, bookerName, shiftTick]);
+
   const sidebarItems = [
     { name: 'Register', icon: <LayoutDashboard size={22} /> },
     { name: 'Dashboard', icon: <PieChart size={22} /> },
@@ -1552,6 +1576,7 @@ export default function AdminPOSView() {
     { name: 'Bookers & Shops', icon: <Users size={22} /> },
     { name: 'Our Order', icon: <ClipboardList size={22} /> },
     { name: 'Ledger', icon: <BookOpen size={22} /> },
+    { name: 'Cash Management', icon: <Wallet size={22} /> },
   ];
 
   const unhandledOutOfStockItems = useMemo(() => cart.filter(item => {
@@ -1577,6 +1602,8 @@ export default function AdminPOSView() {
         return <DashboardView pastOrders={pastOrders} products={products} onRestoreOrder={handleRestoreOrder} />;
       case 'Ledger':
         return <LedgerView pastOrders={pastOrders} />;
+      case 'Cash Management':
+        return <CashManagementView orders={pastOrders} ledgerPayments={safeGetJSON<LedgerPayment[]>('shaheen_ledger_payments', [])} />;
       case 'Trackers':
         return <TrackersView />;
       case 'Inventory':
@@ -1641,6 +1668,9 @@ export default function AdminPOSView() {
                   onOpenCamera={() => setIsCameraOpen(true)}
                   hiddenScannerRef={hiddenScannerRef}
                   handleScan={handleScan}
+                  onOpenQuickExpense={() => setIsQuickExpenseOpen(true)}
+                  onOpenShiftZReport={() => setIsShiftZReportOpen(true)}
+                  currentDrawerBalance={currentDrawerBalance}
                 />
               </div>
 
@@ -2131,6 +2161,33 @@ export default function AdminPOSView() {
             taxName={receiptOrderDetails.taxName}
             createdAt={receiptOrderDetails.created_at || receiptOrderDetails.createdAt || receiptOrderDetails.date}
           />
+        )}
+
+        {/* Quick Petty Cash / Float Modal */}
+        {isQuickExpenseOpen && (
+          <Suspense fallback={null}>
+            <QuickExpenseModal
+              isOpen={isQuickExpenseOpen}
+              onClose={() => setIsQuickExpenseOpen(false)}
+              currentDrawerBalance={currentDrawerBalance}
+              cashierName={bookerName || 'Cashier'}
+            />
+          </Suspense>
+        )}
+
+        {/* Shift Close & Thermal Z-Report Modal */}
+        {isShiftZReportOpen && (
+          <Suspense fallback={null}>
+            <ShiftZReportModal
+              isOpen={isShiftZReportOpen}
+              onClose={() => setIsShiftZReportOpen(false)}
+              orders={pastOrders}
+              ledgerPayments={safeGetJSON<LedgerPayment[]>('shaheen_ledger_payments', [])}
+              onShiftClosed={() => {
+                setIsShiftZReportOpen(false);
+              }}
+            />
+          </Suspense>
         )}
       </div>
     </>

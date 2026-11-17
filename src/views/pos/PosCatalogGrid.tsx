@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react';
 import { VirtuosoGrid } from 'react-virtuoso';
-import { Search, ScanBarcode } from 'lucide-react';
+import { Search, ScanBarcode, Minus, Receipt, Wallet } from 'lucide-react';
 import type { Product } from '../../types/index';
 import FitText from '../../components/FitText';
 import { useDebounce } from '../../hooks/useDebounce';
+import { formatCurrency, getCurrencySymbol } from '../../utils/currency';
 
 interface PosCatalogGridProps {
   products: Product[];
@@ -17,6 +18,9 @@ interface PosCatalogGridProps {
   onOpenCamera: () => void;
   hiddenScannerRef: React.RefObject<HTMLInputElement | null>;
   handleScan: (val: string) => void;
+  onOpenQuickExpense?: () => void;
+  onOpenShiftZReport?: () => void;
+  currentDrawerBalance?: number;
 }
 
 export const PosCatalogGrid: React.FC<PosCatalogGridProps> = ({
@@ -30,9 +34,13 @@ export const PosCatalogGrid: React.FC<PosCatalogGridProps> = ({
   isScannerFocused,
   onOpenCamera,
   hiddenScannerRef,
-  handleScan
+  handleScan,
+  onOpenQuickExpense,
+  onOpenShiftZReport,
+  currentDrawerBalance,
 }) => {
   const debouncedSearchQuery = useDebounce(registerSearchQuery, 150);
+  const sym = getCurrencySymbol();
 
   const filteredProducts = useMemo(() => {
     let result = products;
@@ -57,7 +65,40 @@ export const PosCatalogGrid: React.FC<PosCatalogGridProps> = ({
   return (
     <div className="flex-1 flex flex-col h-full overflow-hidden relative">
       <div className="flex flex-col shrink-0 p-4 md:px-6 md:pt-6 md:pb-2 gap-3 md:gap-4">
-        <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-50 tracking-tight">Register</h1>
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-50 tracking-tight">Register</h1>
+          
+          <div className="flex items-center gap-2">
+            {currentDrawerBalance !== undefined && (
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shadow-xs">
+                <Wallet size={13} className="text-blue-500" />
+                <span>Till: {formatCurrency(currentDrawerBalance, sym)}</span>
+              </span>
+            )}
+            {onOpenQuickExpense && (
+              <button
+                type="button"
+                onClick={onOpenQuickExpense}
+                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800 transition active:scale-95 shadow-xs"
+                title="Record Petty Cash Outflow (Tea, Fuel, Maintenance)"
+              >
+                <Minus size={13} />
+                <span>Expense</span>
+              </button>
+            )}
+            {onOpenShiftZReport && (
+              <button
+                type="button"
+                onClick={onOpenShiftZReport}
+                className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 dark:hover:bg-indigo-900/50 border border-indigo-200 dark:border-indigo-800 transition active:scale-95 shadow-xs"
+                title="Daily Shift Close & 80mm Z-Report"
+              >
+                <Receipt size={13} />
+                <span>Z-Report</span>
+              </button>
+            )}
+          </div>
+        </div>
 
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 md:gap-4 w-full">
           <div className="flex bg-white dark:bg-zinc-900/60 backdrop-blur-md p-1 rounded-sm border border-slate-200 dark:border-zinc-800/50 shadow-sm shrink-0 gap-1">

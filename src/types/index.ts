@@ -172,3 +172,57 @@ export interface CurrencyConfig {
   exchangeRate: number;
   symbolPosition: 'before' | 'after';
 }
+
+export interface CashMovement {
+  id: string;
+  shiftId: string;
+  type: 'FLOAT_IN' | 'EXPENSE_OUT' | 'OPENING_FLOAT';
+  category: string;
+  amount: number;
+  note: string;
+  timestamp: string;
+  cashier: string;
+}
+
+export interface ShiftSession {
+  id: string;
+  shiftNumber: number;
+  openedAt: string;
+  closedAt?: string;
+  status: 'OPEN' | 'CLOSED';
+  cashierName: string;
+  openingFloat: number;
+  openingNotes?: string;
+  movements: CashMovement[];
+  countedCash?: number;
+  variance?: number;
+  managerNotes?: string;
+}
+
+export interface ShiftZReportData {
+  shiftId: string;
+  shiftNumber: number;
+  openedAt: string;
+  closedAt: string;
+  cashierName: string;
+  storeName: string;
+  storeAddress?: string;
+  storePhone?: string;
+  storeNtn?: string;
+  storeStrn?: string;
+  currencySymbol: string;
+  openingFloat: number;
+  totalOrdersCount: number;
+  cashSalesAmount: number;
+  creditSalesAmount: number;
+  bankSalesAmount: number;
+  khataCollectedAmount: number;
+  floatInAmount: number;
+  expensesTotal: number;
+  expensesBreakdown: { category: string; amount: number }[];
+  expectedCashInDrawer: number;
+  countedCash: number;
+  variance: number;
+  managerNotes?: string;
+}
+
