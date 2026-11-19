@@ -96,7 +96,20 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true
       },
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg', 'logo.png', 'logo_transparent.png'],
+      includeAssets: [
+        'favicon.ico',
+        'favicon.svg',
+        'favicon-16x16.png',
+        'favicon-32x32.png',
+        'favicon-48x48.png',
+        'apple-touch-icon.png',
+        'pwa-192x192.png',
+        'pwa-512x512.png',
+        'pwa-maskable-512x512.png',
+        'logo.png',
+        'logo_transparent.png',
+        'dms-logo.png'
+      ],
       manifest: {
         name: 'Distributor Management System',
         short_name: 'DMS',
@@ -105,21 +118,22 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
         start_url: '/?mode=booker',
-        id: '/?mode=booker&v=0.5.87',
+        id: '/?mode=booker&v=0.5.90',
         icons: [
           {
-            src: 'pwa-192x192.png?v=0.5.87',
+            src: 'pwa-192x192.png?v=0.5.90',
             sizes: '192x192',
-            type: 'image/png'
+            type: 'image/png',
+            purpose: 'any'
           },
           {
-            src: 'pwa-512x512.png?v=0.5.87',
+            src: 'pwa-512x512.png?v=0.5.90',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any'
           },
           {
-            src: 'pwa-512x512.png?v=0.5.87',
+            src: 'pwa-maskable-512x512.png?v=0.5.90',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable'
