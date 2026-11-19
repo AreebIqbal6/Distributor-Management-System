@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Truck, Plus, CheckCircle2, AlertTriangle, Printer, Search, Calendar, DollarSign, Package, User, MapPin, X, ArrowRight, ShieldCheck, ChevronDown } from 'lucide-react';
+import { Truck, Plus, CheckCircle2, AlertTriangle, Printer, Search, Calendar, DollarSign, Package, User, MapPin, X, ArrowRight, ShieldCheck, ChevronDown, Check } from 'lucide-react';
 import type { Order, Product, VanTripSheet } from '../../types';
 import { getCurrencySymbol } from '../../utils/currency';
 import { safeGetJSON } from '../../utils/storage';
+import { supabase } from '../../lib/supabase';
 import toast from 'react-hot-toast';
 
 interface VanSalesTripViewProps {
@@ -12,36 +13,37 @@ interface VanSalesTripViewProps {
 
 export const VAN_TRIPS_STORAGE_KEY = 'dms_van_trip_sheets';
 
-export const DEFAULT_VAN_TRIPS: VanTripSheet[] = [
-  {
-    id: 'trip-101',
-    tripNumber: 'TRIP-2026-001',
-    date: new Date().toISOString(),
-    vanNumber: 'KHI-8291 (Shehzore Van 1)',
-    driverName: 'Rashid Khan',
-    routeArea: 'Saddar & Bohri Bazaar',
-    loadedItems: [
-      { productId: 'prod-1', productName: 'Mango Juice 250ml', quantityLoaded: 30, uom: 'Ctn' },
-      { productId: 'prod-2', productName: 'Baker Biscuit Packs', quantityLoaded: 25, uom: 'Ctn' }
-    ],
-    assignedOrders: ['ORD-101', 'ORD-102'],
-    returnedItems: [
-      { productId: 'prod-1', productName: 'Mango Juice 250ml', quantityReturned: 2, uom: 'Ctn' },
-      { productId: 'prod-2', productName: 'Baker Biscuit Packs', quantityReturned: 1, uom: 'Ctn' }
-    ],
-    cashCollected: 48500,
-    fuelExpenses: 1500,
-    status: 'RECONCILED',
-    notes: 'Morning run completed. 3 cartons returned intact to warehouse shelf A-2.',
-    created_at: new Date().toISOString()
-  }
-];
+export const DEFAULT_VAN_TRIPS: VanTripSheet[] = [];
 
 export default function VanSalesTripView({ pastOrders, products }: VanSalesTripViewProps) {
   const sym = getCurrencySymbol();
   const [trips, setTrips] = useState<VanTripSheet[]>(() => {
-    return safeGetJSON<VanTripSheet[]>(VAN_TRIPS_STORAGE_KEY, DEFAULT_VAN_TRIPS);
+    return safeGetJSON<VanTripSheet[]>(VAN_TRIPS_STORAGE_KEY, []);
   });
+
+  const [isLoadingCloud, setIsLoadingCloud] = useState(false);
+
+  // Fetch van trips strictly from Supabase cloud database on mount
+  useEffect(() => {
+    async function loadCloudTrips() {
+      setIsLoadingCloud(true);
+      try {
+        const { data, error } = await supabase.from('settings').select('*').eq('key', VAN_TRIPS_STORAGE_KEY).single();
+        if (!error && data?.value) {
+          const parsed = typeof data.value === 'string' ? JSON.parse(data.value) : data.value;
+          if (Array.isArray(parsed)) {
+            setTrips(parsed);
+            localStorage.setItem(VAN_TRIPS_STORAGE_KEY, JSON.stringify(parsed));
+          }
+        }
+      } catch (err) {
+        console.warn('Using local cache for van trips:', err);
+      } finally {
+        setIsLoadingCloud(false);
+      }
+    }
+    loadCloudTrips();
+  }, []);
 
   const [isCreatingTrip, setIsCreatingTrip] = useState(false);
   const [reconcilingTrip, setReconcilingTrip] = useState<VanTripSheet | null>(null);
@@ -59,9 +61,18 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
   const [reconcileReturnedItems, setReconcileReturnedItems] = useState<Record<string, number>>({});
   const [reconcileNotes, setReconcileNotes] = useState<string>('');
 
-  const saveTrips = (updated: VanTripSheet[]) => {
+  const saveTrips = async (updated: VanTripSheet[]) => {
     setTrips(updated);
     localStorage.setItem(VAN_TRIPS_STORAGE_KEY, JSON.stringify(updated));
+    try {
+      await supabase.from('settings').upsert({
+        key: VAN_TRIPS_STORAGE_KEY,
+        value: JSON.stringify(updated),
+        updated_at: new Date().toISOString()
+      });
+    } catch (err) {
+      console.error('Failed to sync van trips to Supabase:', err);
+    }
   };
 
   // Pending dispatched / unfulfilled orders suitable for loading
@@ -197,7 +208,7 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-sm">
         <div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Truck className="text-blue-600 dark:text-blue-400" size={24} />
+            <Truck className="text-indigo-600 dark:text-indigo-400" size={24} />
             Van & Delivery Sales Trips
           </h2>
           <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
@@ -207,7 +218,7 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
 
         <button
           onClick={() => setIsCreatingTrip(true)}
-          className="px-4 py-2 text-xs font-bold rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2 shadow-sm transition-all"
+          className="px-4 py-2 text-xs font-semibold rounded bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-2 shadow-sm transition-all"
         >
           <Plus size={15} /> Create Van Trip / Gate Pass
         </button>
@@ -215,15 +226,15 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
 
       {/* Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-sm">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm">
           <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Vans on Route</div>
-          <div className="text-2xl font-black text-blue-600 dark:text-blue-400 mt-1">
+          <div className="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">
             {activeDispatchedCount} Vans Dispatched
           </div>
           <div className="text-[11px] text-slate-400 mt-1">Currently making route deliveries</div>
         </div>
 
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-sm">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm">
           <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Recorded Trips</div>
           <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">
             {totalTripsCount} Trips
@@ -231,17 +242,31 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
           <div className="text-[11px] text-slate-400 mt-1">All-time fleet deliveries</div>
         </div>
 
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-sm">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-4 shadow-sm">
           <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Gate Pass Audit Status</div>
-          <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1.5">
-            <ShieldCheck size={22} /> 100% Reconciled
+          <div className={`text-2xl font-black mt-1 flex items-center gap-1.5 ${
+            totalTripsCount === 0 
+              ? 'text-slate-600 dark:text-zinc-400' 
+              : activeDispatchedCount === 0 
+              ? 'text-emerald-600 dark:text-emerald-400' 
+              : 'text-amber-600 dark:text-amber-400'
+          }`}>
+            <ShieldCheck size={22} /> {
+              totalTripsCount === 0 
+                ? 'Ready for Dispatch' 
+                : activeDispatchedCount === 0 
+                ? '100% Reconciled' 
+                : `${trips.filter(t => t.status === 'RECONCILED').length}/${totalTripsCount} Reconciled`
+            }
           </div>
-          <div className="text-[11px] text-slate-400 mt-1">Stock & cash handover matched</div>
+          <div className="text-[11px] text-slate-400 mt-1">
+            {totalTripsCount === 0 ? 'No open van dispatches' : 'Stock & cash handover audit'}
+          </div>
         </div>
       </div>
 
       {/* Trips List */}
-      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-slate-50/50 dark:bg-zinc-950/50">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Truck size={17} className="text-slate-500" />
@@ -253,9 +278,9 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
         <div className="divide-y divide-slate-100 dark:divide-zinc-800">
           {trips.length === 0 ? (
             <div className="text-center py-12 text-slate-400">
-              <Truck size={36} className="mx-auto mb-2 opacity-40" />
-              <p className="text-sm font-medium">No Van Trips Recorded</p>
-              <p className="text-xs">Create your first van loading sheet to track delivery dispatch.</p>
+              <Truck size={36} className="mx-auto mb-2 opacity-30 text-slate-400" />
+              <p className="text-sm font-medium text-slate-700 dark:text-zinc-200">No Van Delivery Trips Recorded</p>
+              <p className="text-xs text-slate-500 mt-1">Click &ldquo;+ Create Van Trip / Gate Pass&rdquo; to load inventory and assign orders to a delivery van.</p>
             </div>
           ) : (
             trips.map(trip => (
@@ -326,9 +351,9 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleOpenReconcile(trip)}
-                        className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                        className={`px-3 py-1.5 text-xs font-semibold rounded transition-all ${
                           trip.status === 'DISPATCHED'
-                            ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
+                            ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm'
                             : 'bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200'
                         }`}
                       >
@@ -462,7 +487,7 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm"
+                  className="px-5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded shadow-sm transition-colors"
                 >
                   Generate Gate Pass & Dispatch
                 </button>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Tag, Plus, Trash2, CheckCircle2, XCircle, Sparkles, X, Gift, Percent, DollarSign, Calendar } from 'lucide-react';
 import type { Product, TradeScheme } from '../../types';
-import { getTradeSchemes, saveTradeSchemes } from '../../utils/schemeEngine';
+import { getTradeSchemes, saveTradeSchemesToCloud, fetchTradeSchemesFromCloud } from '../../utils/schemeEngine';
 import toast from 'react-hot-toast';
 
 interface TradeSchemeModalProps {
@@ -27,26 +27,29 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
   useEffect(() => {
     if (isOpen) {
       setSchemes(getTradeSchemes());
+      fetchTradeSchemesFromCloud().then(cloudSchemes => {
+        setSchemes(cloudSchemes);
+      });
     }
   }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const handleToggleActive = (id: string) => {
+  const handleToggleActive = async (id: string) => {
     const updated = schemes.map(s => s.id === id ? { ...s, isActive: !s.isActive } : s);
     setSchemes(updated);
-    saveTradeSchemes(updated);
-    toast.success('Scheme status updated');
+    await saveTradeSchemesToCloud(updated);
+    toast.success('Scheme status updated in cloud database');
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     const updated = schemes.filter(s => s.id !== id);
     setSchemes(updated);
-    saveTradeSchemes(updated);
-    toast.success('Scheme removed');
+    await saveTradeSchemesToCloud(updated);
+    toast.success('Scheme removed from cloud database');
   };
 
-  const handleAddScheme = (e: React.FormEvent) => {
+  const handleAddScheme = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
       toast.error('Please enter scheme name');
@@ -76,8 +79,8 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
 
     const updated = [newScheme, ...schemes];
     setSchemes(updated);
-    saveTradeSchemes(updated);
-    toast.success(`Scheme "${newScheme.name}" activated!`);
+    await saveTradeSchemesToCloud(updated);
+    toast.success(`Scheme "${newScheme.name}" saved to database!`);
 
     // Reset Form
     setName('');
@@ -122,11 +125,11 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
         {/* Action Bar */}
         <div className="px-6 py-3 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between bg-slate-50 dark:bg-zinc-900">
           <div className="text-xs font-semibold text-slate-600 dark:text-zinc-300">
-            Active Schemes: <span className="text-blue-600 dark:text-blue-400">{schemes.filter(s => s.isActive).length}</span> of {schemes.length}
+            Active Schemes: <span className="text-indigo-600 dark:text-indigo-400">{schemes.filter(s => s.isActive).length}</span> of {schemes.length}
           </div>
           <button
             onClick={() => setIsAdding(!isAdding)}
-            className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1.5 shadow-sm transition-all"
+            className="px-3.5 py-1.5 text-xs font-semibold rounded bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-1.5 shadow-sm transition-all"
           >
             <Plus size={14} />
             {isAdding ? 'Close Form' : 'Create New Scheme'}
@@ -137,9 +140,9 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
         <div className="flex-1 overflow-y-auto p-6 space-y-4">
           {/* Add Scheme Form */}
           {isAdding && (
-            <form onSubmit={handleAddScheme} className="bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900/50 rounded-xl p-4 space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-blue-100 dark:border-blue-900/40">
-                <span className="text-xs font-bold text-blue-900 dark:text-blue-300 flex items-center gap-1.5">
+            <form onSubmit={handleAddScheme} className="bg-indigo-50/40 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-900/50 rounded-lg p-4 space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-indigo-100 dark:border-indigo-900/40">
+                <span className="text-xs font-bold text-indigo-900 dark:text-indigo-300 flex items-center gap-1.5">
                   <Sparkles size={14} /> New Promotional Trade Offer
                 </span>
                 <span className="text-[11px] text-slate-500">Auto-applies at checkout</span>
@@ -262,7 +265,7 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-sm"
+                  className="px-4 py-1.5 text-xs font-semibold rounded bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors"
                 >
                   Save & Activate Scheme
                 </button>

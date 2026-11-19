@@ -1,46 +1,20 @@
 import type { CartItem, Product, TradeScheme } from '../types';
+import { supabase } from '../lib/supabase';
 
 export const SCHEMES_STORAGE_KEY = 'dms_trade_schemes';
 
-export const DEFAULT_TRADE_SCHEMES: TradeScheme[] = [
-  {
-    id: 'scheme-fmcg-12-1',
-    name: 'Wholesale Baker / Confectionery 12+1 Deal',
-    type: 'BUY_X_GET_Y_FREE',
-    productId: 'all-confectionery',
-    productName: 'All Confectionery & Biscuits',
-    buyQuantity: 12,
-    freeQuantity: 1,
-    isActive: true,
-    notes: 'Buy 12 cartons, get 1 carton bonus stock free',
-    created_at: new Date().toISOString()
-  },
-  {
-    id: 'scheme-bulk-slab-5pct',
-    name: 'Bulk Fleet Volume Slab (50+ Ctns)',
-    type: 'VOLUME_SLAB',
-    productId: 'all-products',
-    productName: 'Bulk Volume Tier',
-    buyQuantity: 50,
-    minQuantity: 50,
-    discountPercent: 5,
-    isActive: true,
-    notes: 'Flat 5% trade discount on orders exceeding 50 units/cartons',
-    created_at: new Date().toISOString()
-  }
-];
+export const DEFAULT_TRADE_SCHEMES: TradeScheme[] = [];
 
 export function getTradeSchemes(): TradeScheme[] {
   try {
     const raw = localStorage.getItem(SCHEMES_STORAGE_KEY);
     if (!raw) {
-      localStorage.setItem(SCHEMES_STORAGE_KEY, JSON.stringify(DEFAULT_TRADE_SCHEMES));
-      return DEFAULT_TRADE_SCHEMES;
+      return [];
     }
     return JSON.parse(raw);
   } catch (e) {
     console.error('Failed to parse trade schemes:', e);
-    return DEFAULT_TRADE_SCHEMES;
+    return [];
   }
 }
 
@@ -49,7 +23,36 @@ export function saveTradeSchemes(schemes: TradeScheme[]): void {
     localStorage.setItem(SCHEMES_STORAGE_KEY, JSON.stringify(schemes));
     window.dispatchEvent(new CustomEvent('trade_schemes_updated', { detail: schemes }));
   } catch (e) {
-    console.error('Failed to save trade schemes:', e);
+    console.error('Failed to save trade schemes to localStorage:', e);
+  }
+}
+
+export async function fetchTradeSchemesFromCloud(): Promise<TradeScheme[]> {
+  try {
+    const { data, error } = await supabase.from('settings').select('*').eq('key', SCHEMES_STORAGE_KEY).single();
+    if (!error && data?.value) {
+      const parsed = typeof data.value === 'string' ? JSON.parse(data.value) : data.value;
+      if (Array.isArray(parsed)) {
+        localStorage.setItem(SCHEMES_STORAGE_KEY, JSON.stringify(parsed));
+        return parsed;
+      }
+    }
+  } catch (err) {
+    console.warn('Could not fetch trade schemes from cloud (using local cache):', err);
+  }
+  return getTradeSchemes();
+}
+
+export async function saveTradeSchemesToCloud(schemes: TradeScheme[]): Promise<void> {
+  saveTradeSchemes(schemes);
+  try {
+    await supabase.from('settings').upsert({
+      key: SCHEMES_STORAGE_KEY,
+      value: JSON.stringify(schemes),
+      updated_at: new Date().toISOString()
+    });
+  } catch (err) {
+    console.error('Failed to sync trade schemes to cloud database:', err);
   }
 }
 

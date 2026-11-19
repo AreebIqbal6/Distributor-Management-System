@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Target, Award, TrendingUp, DollarSign, Calendar, Edit3, Save, CheckCircle2, AlertCircle, Plus, User } from 'lucide-react';
 import type { Booker, Order, BookerTargetRecord } from '../../types';
 import { safeGetJSON } from '../../utils/storage';
+import { supabase } from '../../lib/supabase';
 import toast from 'react-hot-toast';
 
 interface SalesmanTargetsViewProps {
@@ -20,6 +21,25 @@ export default function SalesmanTargetsView({ bookers }: SalesmanTargetsViewProp
   const [targets, setTargets] = useState<Record<string, BookerTargetRecord>>(() => {
     return safeGetJSON<Record<string, BookerTargetRecord>>(TARGETS_STORAGE_KEY, {});
   });
+
+  // Fetch targets from Supabase cloud database
+  useEffect(() => {
+    async function loadCloudTargets() {
+      try {
+        const { data, error } = await supabase.from('settings').select('*').eq('key', TARGETS_STORAGE_KEY).single();
+        if (!error && data?.value) {
+          const parsed = typeof data.value === 'string' ? JSON.parse(data.value) : data.value;
+          if (parsed && typeof parsed === 'object') {
+            setTargets(parsed);
+            localStorage.setItem(TARGETS_STORAGE_KEY, JSON.stringify(parsed));
+          }
+        }
+      } catch (err) {
+        console.warn('Using local cache for salesman targets:', err);
+      }
+    }
+    loadCloudTargets();
+  }, []);
 
   const [editingBookerId, setEditingBookerId] = useState<string | null>(null);
   const [editTargetAmount, setEditTargetAmount] = useState<number>(300000);
@@ -91,7 +111,7 @@ export default function SalesmanTargetsView({ bookers }: SalesmanTargetsViewProp
     }).sort((a, b) => b.achievedRevenue - a.achievedRevenue);
   }, [bookers, allOrders, selectedMonth, targets]);
 
-  const handleSaveTarget = (bookerKey: string, bookerName: string) => {
+  const handleSaveTarget = async (bookerKey: string, bookerName: string) => {
     const key = `${bookerKey}_${selectedMonth}`;
     const newRecord: BookerTargetRecord = {
       id: `target-${key}`,
@@ -108,7 +128,17 @@ export default function SalesmanTargetsView({ bookers }: SalesmanTargetsViewProp
     setTargets(updated);
     localStorage.setItem(TARGETS_STORAGE_KEY, JSON.stringify(updated));
     setEditingBookerId(null);
-    toast.success(`Target updated for ${bookerName}`);
+    toast.success(`Target updated for ${bookerName} and saved to database!`);
+
+    try {
+      await supabase.from('settings').upsert({
+        key: TARGETS_STORAGE_KEY,
+        value: JSON.stringify(updated),
+        updated_at: new Date().toISOString()
+      });
+    } catch (err) {
+      console.error('Failed to sync targets to Supabase:', err);
+    }
   };
 
   const totalTarget = performanceData.reduce((acc, p) => acc + p.targetRecord.targetAmount, 0);
@@ -184,7 +214,7 @@ export default function SalesmanTargetsView({ bookers }: SalesmanTargetsViewProp
       </div>
 
       {/* Leaderboard Table / Cards */}
-      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-slate-50/50 dark:bg-zinc-950/50">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Award className="text-amber-500" size={18} />
@@ -194,7 +224,14 @@ export default function SalesmanTargetsView({ bookers }: SalesmanTargetsViewProp
         </div>
 
         <div className="divide-y divide-slate-100 dark:divide-zinc-800">
-          {performanceData.map((item, index) => {
+          {performanceData.length === 0 ? (
+            <div className="text-center py-12 text-slate-400">
+              <User size={36} className="mx-auto mb-2 opacity-30 text-slate-400" />
+              <p className="text-sm font-semibold text-slate-700 dark:text-zinc-200">No Sales Bookers Registered</p>
+              <p className="text-xs text-slate-500 mt-1">Add bookers in the Bookers & Shops tab to configure monthly target quotas and commission tiers.</p>
+            </div>
+          ) : (
+            performanceData.map((item, index) => {
             const isEditing = editingBookerId === (item.booker.id || item.booker.name);
             const isTopRank = index === 0 && item.achievedRevenue > 0;
 
@@ -343,7 +380,7 @@ export default function SalesmanTargetsView({ bookers }: SalesmanTargetsViewProp
                       <button
                         type="button"
                         onClick={() => handleSaveTarget(item.booker.id || item.booker.name, item.booker.name)}
-                        className="px-4 py-1 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm"
+                        className="px-4 py-1 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded shadow-sm transition-colors"
                       >
                         Save Target
                       </button>
@@ -352,7 +389,7 @@ export default function SalesmanTargetsView({ bookers }: SalesmanTargetsViewProp
                 )}
               </div>
             );
-          })}
+          }))}
         </div>
       </div>
     </div>

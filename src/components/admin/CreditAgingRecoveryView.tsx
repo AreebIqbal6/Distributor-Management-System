@@ -198,10 +198,10 @@ export default function CreditAgingRecoveryView({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-sm">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-5 shadow-sm">
         <div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Clock className="text-blue-600 dark:text-blue-400" size={24} />
+            <Clock className="text-indigo-600 dark:text-indigo-400" size={24} />
             Credit Recovery & Aging Analysis Sheet
           </h2>
           <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
@@ -212,7 +212,7 @@ export default function CreditAgingRecoveryView({
         <div className="flex items-center gap-2">
           <button
             onClick={handlePrintRunSheet}
-            className="px-4 py-2 text-xs font-bold rounded-xl bg-slate-900 dark:bg-zinc-100 text-white dark:text-slate-900 hover:bg-slate-800 flex items-center gap-2 shadow-sm transition-all"
+            className="px-4 py-2 text-xs font-semibold rounded bg-slate-900 dark:bg-zinc-100 text-white dark:text-slate-900 hover:bg-slate-800 flex items-center gap-2 shadow-sm transition-all"
           >
             <Printer size={15} /> Print Route Recovery Sheet
           </button>
@@ -323,7 +323,7 @@ export default function CreditAgingRecoveryView({
       </div>
 
       {/* Recovery Sheet Table */}
-      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
@@ -427,7 +427,7 @@ export default function CreditAgingRecoveryView({
       {/* Quick Collect Payment Modal */}
       {collectShopName && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg w-full max-w-md p-6 shadow-2xl space-y-4">
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <DollarSign className="text-emerald-600" size={20} />
               Record Credit Recovery

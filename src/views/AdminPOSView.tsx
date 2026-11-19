@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspens
 import { VirtuosoGrid } from 'react-virtuoso';
 import { playNotificationSound } from '../utils/audio';
 import { saveSilentBackup } from '../utils/silentBackup';
-import { LayoutDashboard, ShoppingBag, Package, Settings, Search, Trash2, Printer, ScanBarcode, BarChart3, Bell, X, AlertTriangle, FileText, User, Building, Moon, Sun, Grid, ShoppingCart, CreditCard, MapPin, LogOut, ClipboardList, Menu, Users, ChevronDown, Phone, Map as MapIcon, PieChart, BookOpen, Clock, Download, Smartphone, Wallet, Truck, Gift } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, Package, Settings, Search, Trash2, Printer, ScanBarcode, BarChart3, Bell, X, AlertTriangle, FileText, User, Building, Moon, Sun, Grid, ShoppingCart, CreditCard, MapPin, LogOut, ClipboardList, Menu, Users, ChevronDown, Phone, Map as MapIcon, PieChart, BookOpen, Clock, Download, Smartphone, Wallet, Truck } from 'lucide-react';
 import { fetchAllProducts } from '../utils/fetchAllProducts';
 import { safeSupabaseUpsert, safeSupabaseInsert } from '../utils/safeSync';
 import { generateUUID } from '../utils/uuid';
@@ -28,7 +28,6 @@ const CashManagementView = lazy(() => import('./CashManagementView'));
 const QuickExpenseModal = lazy(() => import('../components/QuickExpenseModal'));
 const ShiftZReportModal = lazy(() => import('../components/ShiftZReportModal'));
 const VanSalesTripView = lazy(() => import('../components/admin/VanSalesTripView'));
-const TradeSchemeModal = lazy(() => import('../components/admin/TradeSchemeModal'));
 import OurOrderView from '../components/admin/OurOrderView';
 import IncomingOrdersView from '../components/admin/IncomingOrdersView';
 import { PosCatalogGrid } from './pos/PosCatalogGrid';
@@ -1579,7 +1578,6 @@ export default function AdminPOSView() {
     { name: 'Inventory', icon: <Package size={22} />, hasAlert: hasCriticalStock },
     { name: 'Bookers & Shops', icon: <Users size={22} /> },
     { name: 'Van Trips', icon: <Truck size={22} /> },
-    { name: 'Trade Schemes', icon: <Gift size={22} /> },
     { name: 'Our Order', icon: <ClipboardList size={22} /> },
     { name: 'Ledger', icon: <BookOpen size={22} /> },
     { name: 'Cash Management', icon: <Wallet size={22} /> },
@@ -1618,8 +1616,6 @@ export default function AdminPOSView() {
         return <BookersView />;
       case 'Van Trips':
         return <VanSalesTripView pastOrders={pastOrders} products={products} />;
-      case 'Trade Schemes':
-        return <TradeSchemeModal isOpen={true} onClose={() => setActiveMenu('Register')} products={products} />;
       case 'Our Order':
         return (
           <OurOrderView 

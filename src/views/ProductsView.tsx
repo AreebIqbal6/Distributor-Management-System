@@ -1,6 +1,6 @@
 import type { Product } from '../types/index';
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, Plus, Edit2, Trash2, X, AlertTriangle, Upload, Loader2, ScanLine } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, X, AlertTriangle, Upload, Loader2, ScanLine, Gift } from 'lucide-react';
 import CameraScanner from '../components/CameraScanner';
 import toast from 'react-hot-toast';
 import * as XLSX from 'xlsx';
@@ -11,6 +11,7 @@ import FitText from '../components/FitText';
 import { generateUUID } from '../utils/uuid';
 import { useDebounce } from '../hooks/useDebounce';
 import { ProductFormModal } from '../components/products/ProductFormModal';
+import TradeSchemeModal from '../components/admin/TradeSchemeModal';
 
 
 
@@ -55,6 +56,7 @@ export default function ProductsView({ products = [], setProducts }: ProductsVie
   const [searchQuery, setSearchQuery] = useState('');
   const [currentFilter, setCurrentFilter] = useState<'all' | 'critical' | 'low' | 'local' | 'imported'>('all');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isTradeSchemeModalOpen, setIsTradeSchemeModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isLoadingApi, setIsLoadingApi] = useState(false);
   const [isScannerActive, setIsScannerActive] = useState(false);
@@ -641,6 +643,14 @@ export default function ProductsView({ products = [], setProducts }: ProductsVie
             </button>
 
             <button 
+              onClick={() => setIsTradeSchemeModalOpen(true)}
+              className="flex-1 sm:flex-none bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-sm text-slate-700 dark:text-slate-200 px-3 md:px-4 py-1.5 h-[36px] rounded-lg font-semibold hover:border-indigo-600 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all flex items-center justify-center gap-2 text-[13px] whitespace-nowrap"
+              title="Configure Buy X Get Y Free, Volume Slabs, and Trade Discounts"
+            >
+              <Gift size={16} className="shrink-0 text-amber-500" /> Trade Schemes
+            </button>
+
+            <button 
               onClick={() => handleOpenModal()}
               className="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 text-white px-3 md:px-4 py-1.5 h-[36px] rounded-lg font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 text-[13px] whitespace-nowrap border-t border-slate-300 dark:border-slate-600"
             >
@@ -849,6 +859,12 @@ export default function ProductsView({ products = [], setProducts }: ProductsVie
         setIsScannerActive={setIsScannerActive}
         fetchProductDetails={fetchProductDetails}
         onSave={handleSave}
+      />
+
+      <TradeSchemeModal
+        isOpen={isTradeSchemeModalOpen}
+        onClose={() => setIsTradeSchemeModalOpen(false)}
+        products={products}
       />
     </div>
   );
