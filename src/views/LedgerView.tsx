@@ -1,8 +1,9 @@
 import type { LedgerPayment } from '../types/index';
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Search, Plus, Trash2, ArrowUpRight, ArrowDownRight, Printer, MessageCircle } from 'lucide-react';
+import { BookOpen, Search, Plus, Trash2, ArrowUpRight, ArrowDownRight, Printer, MessageCircle, Clock } from 'lucide-react';
 import { getCurrencySymbol } from '../utils/currency';
 import { generateLedgerStatementWhatsAppText, openWhatsAppMessage } from '../utils/whatsapp';
+import CreditAgingRecoveryView from '../components/admin/CreditAgingRecoveryView';
 import toast from 'react-hot-toast';
 
 
@@ -13,6 +14,7 @@ interface LedgerViewProps {
 
 export default function LedgerView({ pastOrders }: LedgerViewProps) {
   const sym = getCurrencySymbol();
+  const [ledgerTab, setLedgerTab] = useState<'accounts' | 'aging'>('accounts');
   const [payments, setPayments] = useState<LedgerPayment[]>([]);
   const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -40,6 +42,19 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
     localStorage.setItem('shaheen_ledger_payments', JSON.stringify(updated));
     setIsModalOpen(false);
     toast.success('Payment recorded');
+  };
+
+  const handleRecordRecoveryPayment = (clientName: string, amount: number, notes: string) => {
+    const newPayment: LedgerPayment = {
+      id: Date.now().toString(),
+      clientName,
+      amount,
+      date: new Date().toISOString(),
+      notes: notes || 'Credit Recovery Collection'
+    };
+    const updated = [newPayment, ...payments];
+    setPayments(updated);
+    localStorage.setItem('shaheen_ledger_payments', JSON.stringify(updated));
   };
 
   const handleDelete = (id: string) => {
@@ -125,8 +140,32 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
           </div>
         </div>
 
-        {/* Overview Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 shrink-0">
+        {/* Navigation Tabs */}
+        <div className="flex border-b border-slate-200 dark:border-zinc-800 mb-8 shrink-0">
+          <button 
+            onClick={() => setLedgerTab('accounts')}
+            className={`px-6 py-3 font-bold text-sm transition-colors border-b-2 ${ledgerTab === 'accounts' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
+          >
+            Khata & Client Accounts
+          </button>
+          <button 
+            onClick={() => setLedgerTab('aging')}
+            className={`px-6 py-3 font-bold text-sm transition-colors border-b-2 ${ledgerTab === 'aging' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
+          >
+            💳 Credit Recovery & Aging Analysis
+          </button>
+        </div>
+
+        {ledgerTab === 'aging' ? (
+          <CreditAgingRecoveryView
+            pastOrders={pastOrders}
+            payments={payments}
+            onRecordPayment={handleRecordRecoveryPayment}
+          />
+        ) : (
+          <>
+            {/* Overview Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 shrink-0">
           <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800/50 p-5 rounded-2xl flex items-center justify-between">
             <div>
               <p className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-1">Total Outstanding</p>
@@ -264,6 +303,8 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
               </table>
            </div>
         </div>
+          </>
+        )}
 
       </div>
 

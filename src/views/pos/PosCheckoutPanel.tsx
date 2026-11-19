@@ -1,8 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Package, Printer, ShoppingBag, User, ChevronDown, MapPin, Phone, FileText, X, MessageCircle } from 'lucide-react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { Package, Printer, ShoppingBag, User, ChevronDown, MapPin, Phone, FileText, X, MessageCircle, Gift } from 'lucide-react';
 import { getCurrencySymbol } from '../../utils/currency';
 import type { CartItem, Booker, Shop } from '../../types/index';
 import { formatPakistaniPhone } from '../../utils/formatPhone';
+import { evaluateCartSchemes } from '../../utils/schemeEngine';
 
 interface PosCheckoutPanelProps {
   isCheckoutSuccess: boolean;
@@ -64,6 +65,7 @@ export const PosCheckoutPanel: React.FC<PosCheckoutPanelProps> = ({
   onShareWhatsApp
 }) => {
   const sym = getCurrencySymbol();
+  const schemeEval = useMemo(() => evaluateCartSchemes(cart), [cart]);
   const [showShopDropdown, setShowShopDropdown] = useState(false);
   const [showBookerDropdown, setShowBookerDropdown] = useState(false);
   const [isCustomPayment, setIsCustomPayment] = useState(false);
@@ -138,6 +140,20 @@ export const PosCheckoutPanel: React.FC<PosCheckoutPanelProps> = ({
                 {sym} {subTotal.toFixed(2)}
               </span>
             </div>
+
+            {schemeEval.appliedSchemes.length > 0 && (
+              <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-md p-2 flex flex-col gap-1 my-1">
+                <div className="flex items-center justify-between text-xs font-bold text-amber-800 dark:text-amber-300">
+                  <span className="flex items-center gap-1.5"><Gift size={13} /> Active Wholesale Scheme</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-extrabold">- {sym} {schemeEval.totalSavings.toFixed(2)}</span>
+                </div>
+                {schemeEval.appliedSchemes.map((s, idx) => (
+                  <div key={idx} className="text-[11px] text-amber-700 dark:text-amber-400 font-medium">
+                    • {s.description}
+                  </div>
+                ))}
+              </div>
+            )}
             {taxEnabled && tax > 0 && !orderTaxExempt && (
               <div className="flex justify-between items-center text-slate-500 dark:text-slate-400 text-xs">
                 <span className="flex items-center gap-1.5">

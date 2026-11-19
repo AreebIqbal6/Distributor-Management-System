@@ -10,13 +10,14 @@ import TrackingMap from '../components/TrackingMap';
 import B2BShopView from './B2BShopView';
 import ShopsManagement from '../components/ShopsManagement';
 import AreasManagement from '../components/AreasManagement';
+import SalesmanTargetsView from '../components/admin/SalesmanTargetsView';
 import { formatPakistaniPhone } from '../utils/formatPhone';
 import { broadcastCloudRevocation, purgeBookerSession } from '../utils/authSecurity';
 
 
 
 export default function BookersView() {
-  const [activeTab, setActiveTab] = useState<'bookers' | 'shops' | 'areas'>('bookers');
+  const [activeTab, setActiveTab] = useState<'bookers' | 'shops' | 'areas' | 'targets'>('bookers');
   const [bookers, setBookers] = useState<Booker[]>(() => {
     const saved = localStorage.getItem('shaheen_bookers');
     return saved ? JSON.parse(saved) : [];
@@ -413,12 +414,20 @@ export default function BookersView() {
           >
             Area Management
           </button>
+          <button 
+            onClick={() => setActiveTab('targets')}
+            className={`px-6 py-3 font-bold text-sm transition-colors border-b-2 ${activeTab === 'targets' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
+          >
+            🎯 Salesman Targets & KPIs
+          </button>
         </div>
 
         {activeTab === 'shops' ? (
           <ShopsManagement />
         ) : activeTab === 'areas' ? (
           <AreasManagement />
+        ) : activeTab === 'targets' ? (
+          <SalesmanTargetsView bookers={bookers} />
         ) : (
           <>
             <div className="flex justify-between items-center mb-8">

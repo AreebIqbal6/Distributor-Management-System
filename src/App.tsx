@@ -8,6 +8,7 @@ const ReceiptView = React.lazy(() => import('./views/ReceiptView'));
 const ReportView = React.lazy(() => import('./views/ReportView'));
 const NotFoundView = React.lazy(() => import('./views/NotFoundView'));
 const ReportAuthWrapper = React.lazy(() => import('./components/ReportAuthWrapper'));
+const CommercialLandingView = React.lazy(() => import('./views/CommercialLandingView'));
 import OfflineIndicator from './components/OfflineIndicator';
 import VersionGate from './components/VersionGate';
 import { Toaster, ToastBar, toast } from 'react-hot-toast';
@@ -372,6 +373,10 @@ export default function App() {
       <React.Suspense fallback={<div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-zinc-950"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>}>
         <Routes>
           <Route path="/" element={<RootRedirect />} />
+          <Route path="/landing" element={<CommercialLandingView />} />
+          <Route path="/custom-software" element={<CommercialLandingView />} />
+          <Route path="/solutions" element={<CommercialLandingView />} />
+          <Route path="/pricing" element={<CommercialLandingView />} />
           <Route path="/select-role" element={<RoleSelectionView />} />
           <Route path="/admin/*" element={<AdminPOSView key={`admin-${remountKey}`} />} />
           <Route path="/booker" element={<B2BAuthWrapper><B2BShopView /></B2BAuthWrapper>} />

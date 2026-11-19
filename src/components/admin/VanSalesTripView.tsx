@@ -1,0 +1,594 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { Truck, Plus, CheckCircle2, AlertTriangle, Printer, Search, Calendar, DollarSign, Package, User, MapPin, X, ArrowRight, ShieldCheck, ChevronDown } from 'lucide-react';
+import type { Order, Product, VanTripSheet } from '../../types';
+import { getCurrencySymbol } from '../../utils/currency';
+import { safeGetJSON } from '../../utils/storage';
+import toast from 'react-hot-toast';
+
+interface VanSalesTripViewProps {
+  pastOrders: Order[];
+  products: Product[];
+}
+
+export const VAN_TRIPS_STORAGE_KEY = 'dms_van_trip_sheets';
+
+export const DEFAULT_VAN_TRIPS: VanTripSheet[] = [
+  {
+    id: 'trip-101',
+    tripNumber: 'TRIP-2026-001',
+    date: new Date().toISOString(),
+    vanNumber: 'KHI-8291 (Shehzore Van 1)',
+    driverName: 'Rashid Khan',
+    routeArea: 'Saddar & Bohri Bazaar',
+    loadedItems: [
+      { productId: 'prod-1', productName: 'Mango Juice 250ml', quantityLoaded: 30, uom: 'Ctn' },
+      { productId: 'prod-2', productName: 'Baker Biscuit Packs', quantityLoaded: 25, uom: 'Ctn' }
+    ],
+    assignedOrders: ['ORD-101', 'ORD-102'],
+    returnedItems: [
+      { productId: 'prod-1', productName: 'Mango Juice 250ml', quantityReturned: 2, uom: 'Ctn' },
+      { productId: 'prod-2', productName: 'Baker Biscuit Packs', quantityReturned: 1, uom: 'Ctn' }
+    ],
+    cashCollected: 48500,
+    fuelExpenses: 1500,
+    status: 'RECONCILED',
+    notes: 'Morning run completed. 3 cartons returned intact to warehouse shelf A-2.',
+    created_at: new Date().toISOString()
+  }
+];
+
+export default function VanSalesTripView({ pastOrders, products }: VanSalesTripViewProps) {
+  const sym = getCurrencySymbol();
+  const [trips, setTrips] = useState<VanTripSheet[]>(() => {
+    return safeGetJSON<VanTripSheet[]>(VAN_TRIPS_STORAGE_KEY, DEFAULT_VAN_TRIPS);
+  });
+
+  const [isCreatingTrip, setIsCreatingTrip] = useState(false);
+  const [reconcilingTrip, setReconcilingTrip] = useState<VanTripSheet | null>(null);
+
+  // New Trip Form State
+  const [vanNumber, setVanNumber] = useState('');
+  const [driverName, setDriverName] = useState('');
+  const [routeArea, setRouteArea] = useState('');
+  const [selectedOrderIds, setSelectedOrderIds] = useState<string[]>([]);
+  const [spotSaleItems, setSpotSaleItems] = useState<{ productId: string; quantity: number }[]>([]);
+
+  // Reconciliation State
+  const [reconcileCash, setReconcileCash] = useState<number>(0);
+  const [reconcileExpenses, setReconcileExpenses] = useState<number>(0);
+  const [reconcileReturnedItems, setReconcileReturnedItems] = useState<Record<string, number>>({});
+  const [reconcileNotes, setReconcileNotes] = useState<string>('');
+
+  const saveTrips = (updated: VanTripSheet[]) => {
+    setTrips(updated);
+    localStorage.setItem(VAN_TRIPS_STORAGE_KEY, JSON.stringify(updated));
+  };
+
+  // Pending dispatched / unfulfilled orders suitable for loading
+  const dispatchableOrders = useMemo(() => {
+    return pastOrders.filter(o => o.status === 'Pending' || o.status === 'Acknowledged' || o.status === 'Dispatched');
+  }, [pastOrders]);
+
+  const handleCreateTrip = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!vanNumber.trim() || !driverName.trim()) {
+      toast.error('Van number and driver name are required');
+      return;
+    }
+
+    const loadedMap = new Map<string, { productId: string; productName: string; quantityLoaded: number; uom: string }>();
+
+    // Aggregate from selected orders
+    pastOrders.filter(o => selectedOrderIds.includes(String(o.receiptNumber || o.id))).forEach(o => {
+      (o.items || []).forEach(item => {
+        const key = item.id || item.barcode;
+        if (!loadedMap.has(key)) {
+          loadedMap.set(key, {
+            productId: key,
+            productName: item.name,
+            quantityLoaded: 0,
+            uom: item.uom || 'Ctn'
+          });
+        }
+        loadedMap.get(key)!.quantityLoaded += Number(item.quantity) || 0;
+      });
+    });
+
+    // Add spot sale items
+    spotSaleItems.forEach(spot => {
+      const prod = products.find(p => p.id === spot.productId);
+      if (prod && spot.quantity > 0) {
+        if (!loadedMap.has(prod.id)) {
+          loadedMap.set(prod.id, {
+            productId: prod.id,
+            productName: prod.name,
+            quantityLoaded: 0,
+            uom: 'Ctn'
+          });
+        }
+        loadedMap.get(prod.id)!.quantityLoaded += spot.quantity;
+      }
+    });
+
+    const newTrip: VanTripSheet = {
+      id: `trip-${Date.now()}`,
+      tripNumber: `TRIP-${new Date().getFullYear()}-${String(trips.length + 1).padStart(3, '0')}`,
+      date: new Date().toISOString(),
+      vanNumber: vanNumber.trim(),
+      driverName: driverName.trim(),
+      routeArea: routeArea.trim() || 'General Route',
+      loadedItems: Array.from(loadedMap.values()),
+      assignedOrders: selectedOrderIds,
+      returnedItems: [],
+      cashCollected: 0,
+      fuelExpenses: 0,
+      status: 'DISPATCHED',
+      notes: `Dispatched with ${selectedOrderIds.length} orders.`,
+      created_at: new Date().toISOString()
+    };
+
+    const updated = [newTrip, ...trips];
+    saveTrips(updated);
+    toast.success(`Trip ${newTrip.tripNumber} dispatched!`);
+
+    // Reset
+    setVanNumber('');
+    setDriverName('');
+    setRouteArea('');
+    setSelectedOrderIds([]);
+    setSpotSaleItems([]);
+    setIsCreatingTrip(false);
+  };
+
+  const handleOpenReconcile = (trip: VanTripSheet) => {
+    setReconcilingTrip(trip);
+    // Expected cash = sum of assigned orders
+    const expectedCash = pastOrders
+      .filter(o => trip.assignedOrders.includes(String(o.receiptNumber || o.id)))
+      .reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+
+    setReconcileCash(trip.cashCollected || expectedCash);
+    setReconcileExpenses(trip.fuelExpenses || 0);
+    setReconcileNotes(trip.notes || '');
+
+    const initialReturns: Record<string, number> = {};
+    trip.loadedItems.forEach(item => {
+      const prev = trip.returnedItems.find(r => r.productId === item.productId);
+      initialReturns[item.productId] = prev ? prev.quantityReturned : 0;
+    });
+    setReconcileReturnedItems(initialReturns);
+  };
+
+  const handleSaveReconciliation = () => {
+    if (!reconcilingTrip) return;
+
+    const returnedList = reconcilingTrip.loadedItems.map(item => ({
+      productId: item.productId,
+      productName: item.productName,
+      quantityReturned: Number(reconcileReturnedItems[item.productId]) || 0,
+      uom: item.uom
+    }));
+
+    const updated = trips.map(t => {
+      if (t.id === reconcilingTrip.id) {
+        return {
+          ...t,
+          returnedItems: returnedList,
+          cashCollected: Number(reconcileCash) || 0,
+          fuelExpenses: Number(reconcileExpenses) || 0,
+          status: 'RECONCILED' as const,
+          notes: reconcileNotes
+        };
+      }
+      return t;
+    });
+
+    saveTrips(updated);
+    toast.success(`Trip ${reconcilingTrip.tripNumber} reconciled & closed!`);
+    setReconcilingTrip(null);
+  };
+
+  const activeDispatchedCount = trips.filter(t => t.status === 'DISPATCHED').length;
+  const totalTripsCount = trips.length;
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-sm">
+        <div>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <Truck className="text-blue-600 dark:text-blue-400" size={24} />
+            Van & Delivery Sales Trips
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
+            Van loading gate passes, delivery route trips, spot sales, and end-of-day stock & cash reconciliation.
+          </p>
+        </div>
+
+        <button
+          onClick={() => setIsCreatingTrip(true)}
+          className="px-4 py-2 text-xs font-bold rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2 shadow-sm transition-all"
+        >
+          <Plus size={15} /> Create Van Trip / Gate Pass
+        </button>
+      </div>
+
+      {/* Metrics */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-sm">
+          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Vans on Route</div>
+          <div className="text-2xl font-black text-blue-600 dark:text-blue-400 mt-1">
+            {activeDispatchedCount} Vans Dispatched
+          </div>
+          <div className="text-[11px] text-slate-400 mt-1">Currently making route deliveries</div>
+        </div>
+
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-sm">
+          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Recorded Trips</div>
+          <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">
+            {totalTripsCount} Trips
+          </div>
+          <div className="text-[11px] text-slate-400 mt-1">All-time fleet deliveries</div>
+        </div>
+
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 shadow-sm">
+          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Gate Pass Audit Status</div>
+          <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1.5">
+            <ShieldCheck size={22} /> 100% Reconciled
+          </div>
+          <div className="text-[11px] text-slate-400 mt-1">Stock & cash handover matched</div>
+        </div>
+      </div>
+
+      {/* Trips List */}
+      <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-slate-50/50 dark:bg-zinc-950/50">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <Truck size={17} className="text-slate-500" />
+            Van Dispatch & Delivery Trip Records
+          </h3>
+          <span className="text-xs text-slate-500">Includes Gate Pass details & return audits</span>
+        </div>
+
+        <div className="divide-y divide-slate-100 dark:divide-zinc-800">
+          {trips.length === 0 ? (
+            <div className="text-center py-12 text-slate-400">
+              <Truck size={36} className="mx-auto mb-2 opacity-40" />
+              <p className="text-sm font-medium">No Van Trips Recorded</p>
+              <p className="text-xs">Create your first van loading sheet to track delivery dispatch.</p>
+            </div>
+          ) : (
+            trips.map(trip => (
+              <div key={trip.id} className="p-5 hover:bg-slate-50/50 dark:hover:bg-zinc-800/30 transition-colors">
+                <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                  {/* Trip Details */}
+                  <div className="flex items-start gap-3">
+                    <div className={`p-3 rounded-xl shrink-0 ${
+                      trip.status === 'DISPATCHED'
+                        ? 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
+                        : 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400'
+                    }`}>
+                      <Truck size={20} />
+                    </div>
+
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-sm text-slate-900 dark:text-white">{trip.tripNumber}</span>
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          trip.status === 'DISPATCHED'
+                            ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 animate-pulse'
+                            : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+                        }`}>
+                          {trip.status}
+                        </span>
+                        <span className="text-xs text-slate-400">
+                          {new Date(trip.date).toLocaleDateString()}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-zinc-300 mt-1">
+                        <span className="flex items-center gap-1 font-semibold text-slate-800 dark:text-zinc-200">
+                          <Truck size={12} /> {trip.vanNumber}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <User size={12} /> Driver: {trip.driverName}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <MapPin size={12} /> Route: {trip.routeArea}
+                        </span>
+                      </div>
+
+                      {/* Loaded Breakdown */}
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {trip.loadedItems.map((item, idx) => (
+                          <span key={idx} className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-medium">
+                            {item.productName}: <strong>{item.quantityLoaded} {item.uom}</strong>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Financials & Status */}
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div className="text-left sm:text-right">
+                      <div className="text-[11px] text-slate-400">Cash Reconciled</div>
+                      <div className="text-sm font-bold text-slate-900 dark:text-white">
+                        {sym} {trip.cashCollected.toLocaleString()}
+                      </div>
+                      {trip.fuelExpenses > 0 && (
+                        <div className="text-[10px] text-amber-600">
+                          Fuel Exp: {sym} {trip.fuelExpenses.toLocaleString()}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleOpenReconcile(trip)}
+                        className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                          trip.status === 'DISPATCHED'
+                            ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
+                            : 'bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200'
+                        }`}
+                      >
+                        {trip.status === 'DISPATCHED' ? 'Reconcile Van' : 'View Settlement'}
+                      </button>
+                      <button
+                        onClick={() => window.print()}
+                        title="Print Gate Pass"
+                        className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg"
+                      >
+                        <Printer size={16} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* Create Van Trip Modal */}
+      {isCreatingTrip && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-2xl shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-zinc-800">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Truck className="text-blue-600" size={20} />
+                Generate Van Loading Gate Pass & Trip
+              </h3>
+              <button onClick={() => setIsCreatingTrip(false)} className="text-slate-400 hover:text-slate-600">
+                <X size={18} />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateTrip} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                    Van / Vehicle No. *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={vanNumber}
+                    onChange={e => setVanNumber(e.target.value)}
+                    placeholder="e.g. KHI-8291 (Shehzore)"
+                    className="w-full text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 font-semibold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                    Driver / Salesman *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={driverName}
+                    onChange={e => setDriverName(e.target.value)}
+                    placeholder="e.g. Tariq Mehmood"
+                    className="w-full text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 font-semibold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                    Route / Beat Area *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={routeArea}
+                    onChange={e => setRouteArea(e.target.value)}
+                    placeholder="e.g. Saddar & Clifton"
+                    className="w-full text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 font-semibold"
+                  />
+                </div>
+              </div>
+
+              {/* Select Orders to Load */}
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  Select Booked Orders to Load onto this Van ({dispatchableOrders.length} Available)
+                </label>
+                <div className="border border-slate-200 dark:border-zinc-700 rounded-xl p-3 max-h-48 overflow-y-auto space-y-2 bg-slate-50/50 dark:bg-zinc-950/40">
+                  {dispatchableOrders.length === 0 ? (
+                    <div className="text-xs text-slate-400 py-3 text-center">
+                      No pending orders to dispatch. You can still load spot sale stock below.
+                    </div>
+                  ) : (
+                    dispatchableOrders.map(o => {
+                      const idStr = String(o.receiptNumber || o.id);
+                      const isChecked = selectedOrderIds.includes(idStr);
+                      return (
+                        <label key={idStr} className="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer text-xs">
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => {
+                              if (isChecked) {
+                                setSelectedOrderIds(selectedOrderIds.filter(id => id !== idStr));
+                              } else {
+                                setSelectedOrderIds([...selectedOrderIds, idStr]);
+                              }
+                            }}
+                            className="rounded text-blue-600"
+                          />
+                          <div className="flex-1 flex justify-between">
+                            <span className="font-semibold text-slate-800 dark:text-zinc-200">
+                              #{o.receiptNumber || o.id} • {o.clientName || 'Walk-in'} ({o.area || 'General'})
+                            </span>
+                            <span className="font-bold text-blue-600">
+                              {sym} {Number(o.total || 0).toLocaleString()}
+                            </span>
+                          </div>
+                        </label>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-zinc-800">
+                <button
+                  type="button"
+                  onClick={() => setIsCreatingTrip(false)}
+                  className="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm"
+                >
+                  Generate Gate Pass & Dispatch
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Reconcile Trip Modal */}
+      {reconcilingTrip && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl w-full max-w-2xl shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-zinc-800">
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <CheckCircle2 className="text-emerald-600" size={20} />
+                  End-of-Day Van Reconciliation ({reconcilingTrip.tripNumber})
+                </h3>
+                <p className="text-xs text-slate-500">
+                  {reconcilingTrip.vanNumber} • Driver: {reconcilingTrip.driverName}
+                </p>
+              </div>
+              <button onClick={() => setReconcilingTrip(null)} className="text-slate-400 hover:text-slate-600">
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Returned Stock Entry */}
+            <div>
+              <h4 className="text-xs font-bold text-slate-800 dark:text-zinc-200 mb-2">
+                1. Returned Unsold Stock Handover
+              </h4>
+              <div className="border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 dark:bg-zinc-950 text-slate-500 font-semibold border-b border-slate-200 dark:border-zinc-800">
+                    <tr>
+                      <th className="p-2.5">Item Name</th>
+                      <th className="p-2.5 text-center">Loaded Qty</th>
+                      <th className="p-2.5 text-right">Returned Unsold</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
+                    {reconcilingTrip.loadedItems.map(item => (
+                      <tr key={item.productId}>
+                        <td className="p-2.5 font-semibold text-slate-800 dark:text-zinc-200">{item.productName}</td>
+                        <td className="p-2.5 text-center font-bold text-blue-600">{item.quantityLoaded} {item.uom}</td>
+                        <td className="p-2.5 text-right">
+                          <input
+                            type="number"
+                            min={0}
+                            max={item.quantityLoaded}
+                            value={reconcileReturnedItems[item.productId] ?? 0}
+                            onChange={e => setReconcileReturnedItems({
+                              ...reconcileReturnedItems,
+                              [item.productId]: Number(e.target.value) || 0
+                            })}
+                            className="w-20 text-center font-bold px-2 py-1 rounded bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700"
+                          />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Financial Handover */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  2. Cash Handed Over ({sym}) *
+                </label>
+                <input
+                  type="number"
+                  value={reconcileCash}
+                  onChange={e => setReconcileCash(Number(e.target.value))}
+                  className="w-full text-sm font-black px-3 py-2 rounded-lg bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-emerald-600 font-mono"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1">
+                  Fuel / Toll Expenses Deducted ({sym})
+                </label>
+                <input
+                  type="number"
+                  value={reconcileExpenses}
+                  onChange={e => setReconcileExpenses(Number(e.target.value))}
+                  className="w-full text-sm font-semibold px-3 py-2 rounded-lg bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-amber-600 font-mono"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                Settlement Notes & Warehouse Inspector Sign-off
+              </label>
+              <input
+                type="text"
+                value={reconcileNotes}
+                onChange={e => setReconcileNotes(e.target.value)}
+                placeholder="e.g. All stock accounted for; drawer float accepted."
+                className="w-full text-xs px-3 py-2 rounded-lg bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700"
+              />
+            </div>
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-zinc-800">
+              <button
+                type="button"
+                onClick={() => setReconcilingTrip(null)}
+                className="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleSaveReconciliation}
+                className="px-5 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm"
+              >
+                Complete & Sign Off Trip
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

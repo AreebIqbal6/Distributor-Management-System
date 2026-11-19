@@ -1,7 +1,7 @@
 {
   "name": "distributor-management-system",
   "private": true,
-  "version": "0.5.87",
+  "version": "0.5.88",
   "type": "module",
   "main": "main.cjs",
   "scripts": {

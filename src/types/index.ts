@@ -226,3 +226,80 @@ export interface ShiftZReportData {
   managerNotes?: string;
 }
 
+export interface TradeScheme {
+  id: string;
+  name: string;
+  type: 'BUY_X_GET_Y_FREE' | 'VOLUME_SLAB' | 'TRADE_DISCOUNT';
+  productId: string;
+  productName?: string;
+  buyQuantity: number;
+  freeQuantity?: number;
+  freeProductId?: string;
+  freeProductName?: string;
+  discountPercent?: number;
+  discountAmount?: number;
+  minQuantity?: number;
+  startDate?: string;
+  endDate?: string;
+  isActive: boolean;
+  notes?: string;
+  created_at?: string;
+}
+
+export interface BookerTargetRecord {
+  id: string;
+  bookerId: string;
+  bookerName: string;
+  month: string; // YYYY-MM
+  targetAmount: number;
+  targetVolumeCartons?: number;
+  commissionRate: number; // percentage, e.g. 2.5%
+  bonusAmount?: number;
+  notes?: string;
+  created_at?: string;
+}
+
+export interface AgingCreditBucket {
+  shopId: string;
+  shopName: string;
+  ownerName?: string;
+  phone?: string;
+  area: string;
+  totalBalance: number;
+  current0_30: number;
+  aging31_60: number;
+  aging61_90: number;
+  overdue90Plus: number;
+  lastPaymentDate?: string;
+  lastOrderDate?: string;
+  status: 'CURRENT' | 'ATTENTION' | 'OVERDUE' | 'CRITICAL';
+}
+
+export interface VanTripSheet {
+  id: string;
+  tripNumber: string;
+  date: string;
+  vanNumber: string;
+  driverName: string;
+  routeArea: string;
+  loadedItems: {
+    productId: string;
+    productName: string;
+    quantityLoaded: number;
+    uom: string;
+  }[];
+  assignedOrders: string[];
+  returnedItems: {
+    productId: string;
+    productName: string;
+    quantityReturned: number;
+    uom: string;
+  }[];
+  cashCollected: number;
+  fuelExpenses: number;
+  status: 'PREPARING' | 'DISPATCHED' | 'RECONCILED' | 'CLOSED';
+  notes?: string;
+  created_at?: string;
+}
+
+

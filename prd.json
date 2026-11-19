@@ -1,128 +1,56 @@
 {
-  "project": "Distributor Management System (DMS) - Comprehensive Enterprise Rebrand",
-  "version": "3.0.0",
-  "stories": [
+  "project": "Distributor Management System (DMS)",
+  "goal": "Implement missing professional wholesale features, deploy new version, and autonomously launch GTM sales engine to sell custom software in USD and PKR (min target >10,000 PKR).",
+  "version": "0.5.88",
+  "developer": "Precision Quality Services",
+  "developer_url": "https://precisionqualityservices.vercel.app",
+  "tasks": [
     {
-      "id": "STORY-01",
-      "title": "Purge Dead Mock Views & Unused Components",
-      "description": "Remove 9 obsolete, unreferenced mock views and components (SellView, StatusView, OpenCloseView, QuotesView, CustomersView, SalesHistoryView, DispatchHistory, Sidebar, ReceiptModal) that clutter the file structure.",
-      "acceptanceCriteria": [
-        "Unreferenced mock views removed from src/views/",
-        "Unused components removed from src/components/",
-        "No broken imports anywhere in src/",
-        "Linter and tests confirm zero missing dependencies"
-      ],
+      "id": "TASK-01",
+      "title": "Module 07: Trade Schemes & Promotional Discounts Engine",
+      "description": "Implement Buy X Get Y Free, Volume Slabs, and Trade Discount rules in DMS Admin with automatic cart/checkout recognition.",
       "passes": true
     },
     {
-      "id": "STORY-02",
-      "title": "Consolidate Documentation, Diagrams & Database Scripts",
-      "description": "Merge documentation/ into docs/diagrams/, organize SQL scripts into docs/database/, remove duplicate package.json and loose images, and update docs index.",
-      "acceptanceCriteria": [
-        "documentation/ directory completely removed",
-        "Architecture diagrams consolidated in docs/diagrams/ with descriptive filenames",
-        "SQL setup scripts organized in docs/database/",
-        "PROJECT.md and audit reports updated"
-      ],
+      "id": "TASK-02",
+      "title": "Module 10: Salesman / Booker Targets & Incentive KPI Leaderboard",
+      "description": "Implement target setting (PKR/Cartons), live progress bars, run-rate calculations, and commission tiers in BookersView.",
       "passes": true
     },
     {
-      "id": "STORY-03",
-      "title": "Clean Test Directory & Git Hygiene",
-      "description": "Consolidate e2e tests into e2e/ directory matching playwright.config.ts, remove tests/test_output.txt, remove legacy .agents/ artifact directory, and update .gitignore.",
-      "acceptanceCriteria": [
-        "security.spec.ts moved to e2e/security.spec.ts",
-        "Legacy tests/ folder removed",
-        "Legacy .agents/ directory purged from git",
-        ".gitignore updated with test-results and playwright-report",
-        "playwright-report removed from git tracking"
-      ],
+      "id": "TASK-03",
+      "title": "Module 09: Credit Recovery & Aging Analysis Sheet",
+      "description": "Implement 0-30, 31-60, 61-90, 90+ days aging buckets and route recovery run-sheet export in LedgerView.",
       "passes": true
     },
     {
-      "id": "STORY-04",
-      "title": "Strict Type Safety & Domain Modeling Overhaul",
-      "description": "Expand src/types/index.ts with comprehensive domain models (Shop, Area, TaxConfig, complete Order and Product types) and replace loose 'any' casts across views and components.",
-      "acceptanceCriteria": [
-        "src/types/index.ts exports Shop, Area, TaxConfig, CurrencyConfig, and extended Order/Product",
-        "AdminPOSView, PosCheckoutPanel, LedgerView, and SettingsView use strict typed interfaces",
-        "npm run lint passes with zero type or unused variable errors"
-      ],
+      "id": "TASK-04",
+      "title": "Module 02: Van & Delivery Sales Trip Sheet & Reconciliation",
+      "description": "Implement Van stock loading gate pass, trip dispatch sheet, and end-of-day stock & cash reconciliation.",
       "passes": true
     },
     {
-      "id": "STORY-05",
-      "title": "Scalability, Robust Error Handling & Defensive Storage",
-      "description": "Harden localStorage JSON parsing with safe fallback utilities to prevent corrupt storage from breaking POS views.",
-      "acceptanceCriteria": [
-        "All localStorage JSON parsing uses safe try/catch helpers",
-        "Corrupted storage recovers gracefully with fallback defaults",
-        "Unit tests cover storage parsing edge cases"
-      ],
+      "id": "TASK-05",
+      "title": "Custom Software Storefront & Interactive Showcase Landing Page",
+      "description": "Build high-converting CommercialLandingView with custom software positioning, 12 modules, interactive ROI calculator, and WhatsApp/inquiry routing.",
       "passes": true
     },
     {
-      "id": "STORY-06",
-      "title": "Verification & Quality Gate (CodeRabbit 5-Lens Audit)",
-      "description": "Execute full test suite, linter, production build, commit, push, and verify GitHub Actions green pass.",
-      "acceptanceCriteria": [
-        "npm test passes 100% of unit tests",
-        "npm run lint reports 0 errors and 0 warnings",
-        "npm run build completes cleanly",
-        "GitHub Actions CI/CD passes 100% green"
-      ],
+      "id": "TASK-06",
+      "title": "Autonomous B2B GTM Sales Engine & CRM Pipeline (USD & PKR)",
+      "description": "Build scripts/gtm engine with leads CRM, personalized outreach generator, objection handler, proposal creator, and autonomous sales orchestrator.",
       "passes": true
     },
     {
-      "id": "STORY-07",
-      "title": "Quick Petty Cash / Float Logging Module",
-      "description": "Implement instant modal accessible directly from Register catalog header and Cash Management with standard operational expense categories, live till balance warning, and real-time reactive sync.",
-      "acceptanceCriteria": [
-        "QuickExpenseModal supports EXPENSE (Cash Out) and FLOAT_IN (Add Float)",
-        "Pre-configured standard categories (Tea/Refreshments, Fuel/Delivery, Shop Supplies, Supplier Spot Cash, Owner Withdrawal, Other)",
-        "Live warning banner appears when expense exceeds cash in till",
-        "Real-time DOM event (shaheen_shift_updated) synchronizes live drawer balance across Register and Cash Management",
-        "100% pass on shiftManager unit tests"
-      ],
+      "id": "TASK-07",
+      "title": "CodeRabbit Quality Gate & Automated Test Verification",
+      "description": "Perform 5-lens CodeRabbit review, run unit tests, and verify production build.",
       "passes": true
     },
     {
-      "id": "STORY-08",
-      "title": "Shift Close & 80mm Continuous Thermal Z-Report Module",
-      "description": "Implement end-of-shift closing with blind cash count audit, deterministic variance calculation, multi-stream financial breakdown, dual signatures, and continuous 80mm thermal receipt printing.",
-      "acceptanceCriteria": [
-        "ShiftZReportModal computes blind count variance (Exact Match, Surplus, Shortage)",
-        "ThermalZReport component formatted for 80mm thermal receipt printers with bilingual Urdu/English headers",
-        "Itemized breakdown of Cash Sales, Credit (Khata) Sales, Bank/Digital Transfers, Khata Collections, Float, and Petty Expenses",
-        "Direct thermal printing trigger via window.print()",
-        "Historical shift archiving with permanent reprint capability"
-      ],
-      "passes": true
-    },
-    {
-      "id": "STORY-09",
-      "title": "Unified Cash Management & Shift Audit Reconciler View",
-      "description": "Refactor CashManagementView to integrate with shiftManager engine, active shift movements table with CSV export, and historical closed shifts audit log with 1-click Z-report reprinting.",
-      "acceptanceCriteria": [
-        "CashManagementView and Register share exact same active shift session and movements",
-        "Search and filter across cash movements and closed shift history",
-        "Export shift movements to CSV",
-        "1-click reprint of archived historical shift Z-reports",
-        "Clean responsive Apple HIG design, zero dead links, and Precision Quality Services branding"
-      ],
-      "passes": true
-    },
-    {
-      "id": "STORY-10",
-      "title": "Comprehensive Enterprise Rebranding to Distributor Management System (DMS)",
-      "description": "Replace every logo, word banner, store name fallback, title, icon, and receipt header with Distributor Management System and the provided DMS Logo and Word Banner across all platforms (Web, PWA, Tauri, Android, iOS, Windows).",
-      "acceptanceCriteria": [
-        "All visual assets (logo.png, logo_transparent.png, pwa icons, android mipmaps, ios app icons, icon.ico, favicon.svg) replaced with DMS LOGO.png and WORD BANNER.png",
-        "Chrome tab titles, OpenGraph, PWA manifest, and HTML headers updated to Distributor Management System",
-        "Tauri desktop product name, bundle identifier, window titles, and CLI description updated to Distributor Management System",
-        "All UI views (Login screen, Register, B2B Shop, Receipt views, Thermal Z-report, Settings, Our Order) updated with Distributor Management System",
-        "Zero regressions in unit tests (100% pass) and 0 ESLint warnings"
-      ],
+      "id": "TASK-08",
+      "title": "Version Bump, Git Commit, Push & Vercel Production Deployment",
+      "description": "Bump version, create atomic commit, push to remote repository, and verify live deployment.",
       "passes": true
     }
   ]
