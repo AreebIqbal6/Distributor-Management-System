@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import ReportReceipt from '../components/ReportReceipt';
 import type { ReportData } from '../components/ReportReceipt';
 import { Loader2, Printer, ChevronLeft } from 'lucide-react';
+import LogoLoader from '../components/LogoLoader';
 
 export default function ReportView() {
   const { reportId } = useParams<{ reportId: string }>();
@@ -141,10 +142,7 @@ export default function ReportView() {
   if (loading) {
     return (
       <div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-[#0a0a0c]">
-        <div className="flex flex-col items-center gap-4 text-indigo-600 dark:text-indigo-400">
-          <Loader2 className="animate-spin" size={32} />
-          <p className="font-semibold">Compiling Report Data...</p>
-        </div>
+        <LogoLoader size="md" text="Compiling Report Data..." />
       </div>
     );
   }

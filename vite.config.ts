@@ -109,10 +109,10 @@ export default defineConfig({
         'logo.png',
         'logo_transparent.png',
         'dms-logo.png',
-        'intro_pc.mp4',
-        'intro_mobile.mp4',
-        'intro_pc.webm',
-        'intro_mobile.webm'
+        'logo_loader.webp',
+        'logo_loader.webm',
+        'logo_reveal_transparent_horizontal.webm',
+        'logo_reveal_transparent_vertical.webm'
       ],
       manifest: {
         name: 'Distributor Management System',

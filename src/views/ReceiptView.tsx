@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 import { saveOrderBackup } from '../utils/exportManager';
 import toast from 'react-hot-toast';
 import { generateSKU } from './ProductsView';
+import LogoLoader from '../components/LogoLoader';
 
 export default function ReceiptView() {
   const { orderId } = useParams<{ orderId: string }>();
@@ -125,8 +126,8 @@ export default function ReceiptView() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-100 flex items-center justify-center">
-         <div className="animate-pulse w-10 h-10 bg-slate-900 rounded-full"></div>
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0a0a0c] flex items-center justify-center">
+        <LogoLoader size="md" text="Loading receipt..." />
       </div>
     );
   }

@@ -5,6 +5,7 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { MapPin, User, Clock } from 'lucide-react';
+import LogoLoader from '../components/LogoLoader';
 
 // Fix leaflet default icons issue in react
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -109,8 +110,8 @@ export default function TrackersView() {
       
       <div className="flex-1 relative bg-slate-200 dark:bg-zinc-800" style={{ zIndex: 0 }}>
         {loading && locations.length === 0 ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/50 dark:bg-zinc-900/50 z-[1000] backdrop-blur-sm">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+          <div className="absolute inset-0 flex items-center justify-center bg-white/60 dark:bg-zinc-900/60 z-[1000] backdrop-blur-sm">
+            <LogoLoader size="md" text="Loading active bookers..." />
           </div>
         ) : null}
 

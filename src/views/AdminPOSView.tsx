@@ -9,6 +9,7 @@ import { safeSupabaseUpsert, safeSupabaseInsert } from '../utils/safeSync';
 import { generateUUID } from '../utils/uuid';
 import { useDebounce } from '../hooks/useDebounce';
 import { usePageTitle } from '../hooks/usePageTitle';
+import LogoLoader from '../components/LogoLoader';
 
 const ProductsView = lazy(() => import('./ProductsView'));
 import type { Product } from './ProductsView';
@@ -2063,7 +2064,7 @@ export default function AdminPOSView() {
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col overflow-hidden bg-white dark:bg-[#0a0a0c] relative min-w-0 max-w-full">
 
-        <Suspense fallback={<div className="flex h-full items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>}>
+        <Suspense fallback={<div className="flex h-full items-center justify-center py-20"><LogoLoader size="md" text="Loading view..." /></div>}>
           {renderContent()}
         </Suspense>
       </main>
