@@ -18,3 +18,4 @@
 - [x] Task 7: Verified mobile responsiveness across all viewports (320px–414px mobile widths, bottom navigation, modals, and checkout drawer).
 - [x] Task 8: Comprehensive unit test suites created (`currency.test.ts` with 6 tests, `whatsapp.test.ts` with 3 tests).
 - [x] Task 9: CodeRabbit 5-lens pre-completion quality review passed (`npm test` 50/50, `npm run lint` clean, `npm run build` green).
+- [x] Task 10: Standardized Backdrop Click-to-Close across all modal windows and dialog overlays with inner event propagation isolation (`stopPropagation`). Clean build and 68/68 Vitest tests passing. Bumped to v0.5.90.
