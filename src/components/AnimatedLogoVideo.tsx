@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export interface AnimatedLogoVideoProps {
   mode?: 'loader' | 'hero' | 'splash';
@@ -7,7 +7,6 @@ export interface AnimatedLogoVideoProps {
   label?: string;
   onComplete?: () => void;
   loop?: boolean;
-  autoPlay?: boolean;
   interactive?: boolean;
 }
 
@@ -17,11 +16,8 @@ export default function AnimatedLogoVideo({
   className = '',
   label,
   onComplete,
-  loop,
-  autoPlay = true,
   interactive = true,
 }: AnimatedLogoVideoProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isMobile, setIsMobile] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.innerWidth < 768 || window.innerHeight > window.innerWidth;
@@ -30,8 +26,7 @@ export default function AnimatedLogoVideo({
 
   useEffect(() => {
     const checkOrientation = () => {
-      const mobile = window.innerWidth < 768 || window.innerHeight > window.innerWidth;
-      setIsMobile(mobile);
+      setIsMobile(window.innerWidth < 768 || window.innerHeight > window.innerWidth);
     };
 
     window.addEventListener('resize', checkOrientation);
@@ -42,51 +37,32 @@ export default function AnimatedLogoVideo({
     };
   }, []);
 
-  // Size mapping for transparent loader and hero
+  // Standard responsive sizing scale (1:1 aspect ratio):
+  // xs: 32px (micro status)
+  // sm: 48px (compact cards / table loaders)
+  // md: 80px (modals, section loaders)
+  // lg: 120px (auth hero cards)
+  // xl: 144px–192px (desktop full-page portal loader & session verifier)
   const sizeClasses: Record<string, string> = {
     xs: 'w-8 h-8',
     sm: 'w-12 h-12',
     md: 'w-20 h-20',
-    lg: 'w-28 h-28',
-    xl: 'w-36 h-36',
+    lg: 'w-28 h-28 sm:w-32 sm:h-32',
+    xl: 'w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44',
   };
-  const sizeClass = sizeClasses[size] || sizeClasses.md;
+
+  const hasCustomSize = className.includes('w-') || className.includes('h-');
+  const sizeClass = hasCustomSize ? '' : (sizeClasses[size] || sizeClasses.md);
 
   // Handle splash completion
-  const handleEnded = () => {
-    if (mode === 'splash') {
-      setIsFadingOut(true);
-      setTimeout(() => {
-        onComplete?.();
-      }, 400);
-    }
-  };
-
   const handleSkip = () => {
     if (mode === 'splash') {
       setIsFadingOut(true);
       setTimeout(() => {
         onComplete?.();
-      }, 250);
+      }, 300);
     }
   };
-
-  // Replay on click/touch for hero mode
-  const handleHeroClick = () => {
-    if (interactive && videoRef.current) {
-      videoRef.current.currentTime = 0;
-      videoRef.current.play().catch(() => {});
-    }
-  };
-
-  // Ensure playback starts smoothly
-  const handleLoadedData = () => {
-    if (autoPlay && videoRef.current) {
-      videoRef.current.play().catch(() => {});
-    }
-  };
-
-  const shouldLoop = loop !== undefined ? loop : mode === 'loader';
 
   // 1. FULLSCREEN INTRO SPLASH MODE
   if (mode === 'splash') {
@@ -104,15 +80,15 @@ export default function AnimatedLogoVideo({
       >
         <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
           <video
-            ref={videoRef}
-            key={`splash-${splashWebm}`}
             autoPlay
             muted
             playsInline
             loop={false}
             preload="auto"
-            onEnded={handleEnded}
-            onLoadedData={handleLoadedData}
+            onEnded={() => {
+              setIsFadingOut(true);
+              setTimeout(() => onComplete?.(), 400);
+            }}
             onError={handleSkip}
             className="w-full h-full object-contain pointer-events-none"
           >
@@ -121,12 +97,11 @@ export default function AnimatedLogoVideo({
             <img
               src="/logo_loader.webp"
               alt="Distributor Management System"
-              className="w-48 h-48 object-contain"
+              className="w-48 h-48 sm:w-64 sm:h-64 object-contain"
             />
           </video>
         </div>
 
-        {/* Minimalist skip pill */}
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -140,31 +115,33 @@ export default function AnimatedLogoVideo({
     );
   }
 
-  // 2. TRANSPARENT CIRCLE-SPINNER REPLACEMENT (LOADER MODE)
+  // 2. TRANSPARENT COME-AND-GO ANIMATED LOADER
+  // Calibrated 1.5s loop (Come -> Hold -> Go) matching the exact rhythm of loading.
+  // 100% true alpha transparency, visible from frame 0 with zero blank canvas.
   if (mode === 'loader') {
     return (
       <div className={`flex flex-col items-center justify-center ${className}`}>
         <div className={`relative ${sizeClass} flex items-center justify-center select-none`}>
-          <video
-            ref={videoRef}
-            autoPlay
-            muted
-            playsInline
-            loop={shouldLoop}
-            preload="auto"
-            onLoadedData={handleLoadedData}
-            className="w-full h-full object-contain pointer-events-none"
-          >
-            <source src="/logo_loader.webm" type="video/webm" />
+          {/* Ambient emerald & navy breathing glow backdrop */}
+          <div
+            className="absolute inset-0 rounded-full bg-emerald-500/15 dark:bg-emerald-400/20 blur-xl pointer-events-none animate-pulse"
+            style={{ animationDuration: '1.5s' }}
+          />
+
+          {/* Active 100% Transparent Calibrated Come-and-Go Animated Emblem */}
+          <picture className="relative z-10 w-full h-full flex items-center justify-center">
+            <source srcSet="/logo_loader.webp" type="image/webp" />
             <img
               src="/logo_loader.webp"
-              alt="Loading..."
-              className="w-full h-full object-contain pointer-events-none drop-shadow-sm"
+              alt="Distributor Management System"
+              className="w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_8px_20px_rgba(16,185,129,0.22)]"
+              loading="eager"
+              decoding="sync"
             />
-          </video>
+          </picture>
         </div>
         {label && (
-          <p className="mt-3 text-xs sm:text-sm font-medium tracking-tight text-slate-500 dark:text-zinc-400 text-center animate-pulse">
+          <p className="mt-4 text-xs sm:text-sm font-semibold tracking-wide text-slate-700 dark:text-zinc-200 text-center animate-pulse">
             {label}
           </p>
         )}
@@ -175,29 +152,24 @@ export default function AnimatedLogoVideo({
   // 3. HERO EMBLEM MODE (Used in Auth / Booker Login / Role Selection cards)
   return (
     <div
-      onClick={handleHeroClick}
-      title={interactive ? 'Click to replay animation' : undefined}
+      title={interactive ? 'Distributor Management System' : undefined}
       className={`relative ${sizeClass} flex items-center justify-center transition-transform duration-300 ${
         interactive ? 'cursor-pointer hover:scale-105 active:scale-95' : ''
       } ${className}`}
     >
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        playsInline
-        loop={shouldLoop}
-        preload="auto"
-        onLoadedData={handleLoadedData}
-        className="w-full h-full object-contain pointer-events-none"
-      >
-        <source src="/logo_loader.webm" type="video/webm" />
+      <div
+        className="absolute inset-0 rounded-full bg-emerald-500/10 dark:bg-emerald-400/15 blur-lg pointer-events-none"
+      />
+      <picture className="relative z-10 w-full h-full flex items-center justify-center">
+        <source srcSet="/logo_loader.webp" type="image/webp" />
         <img
           src="/logo_loader.webp"
-          alt="DMS Logo"
-          className="w-full h-full object-contain pointer-events-none"
+          alt="Distributor Management System Logo"
+          className="w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_4px_12px_rgba(16,185,129,0.20)]"
+          loading="eager"
+          decoding="sync"
         />
-      </video>
+      </picture>
     </div>
   );
 }

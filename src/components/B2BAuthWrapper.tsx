@@ -230,7 +230,7 @@ export default function B2BAuthWrapper({ children }: { children: React.ReactNode
   if (isLoading) {
     return (
       <div className="flex h-[100dvh] items-center justify-center bg-slate-50 dark:bg-slate-900 flex-col gap-4">
-        <AnimatedLogoVideo mode="loader" label="Verifying session..." />
+        <AnimatedLogoVideo mode="loader" size="xl" label="Verifying session..." />
         {loadingTooLong && (
           <button 
             onClick={() => window.location.reload()} 

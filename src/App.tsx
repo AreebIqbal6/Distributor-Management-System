@@ -385,7 +385,7 @@ export default function App() {
         )}
       </Toaster>
       <OfflineIndicator />
-      <React.Suspense fallback={<div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-zinc-950"><AnimatedLogoVideo mode="loader" label="Loading portal..." /></div>}>
+      <React.Suspense fallback={<div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-zinc-950"><AnimatedLogoVideo mode="loader" size="xl" label="Loading portal..." /></div>}>
         <Routes>
           <Route path="/" element={<RootRedirect />} />
           <Route path="/select-role" element={<RoleSelectionView />} />
