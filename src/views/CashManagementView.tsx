@@ -645,8 +645,14 @@ export default function CashManagementView({
 
       {/* MODAL 1: Opening Float Configuration Modal */}
       {isOpeningFloatModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4">
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          onClick={() => setIsOpeningFloatModalOpen(false)}
+        >
+          <div 
+            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-zinc-800">
               <h3 className="text-lg font-bold flex items-center gap-2">
                 <DollarSign size={18} className="text-blue-500" />
@@ -745,8 +751,14 @@ export default function CashManagementView({
 
       {/* MODAL 4: Historical Shift Z-Report Reprint Preview Modal */}
       {reprintZReportData && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm print:p-0 print:bg-white">
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl max-w-md w-full shadow-2xl flex flex-col max-h-[92vh] overflow-hidden print:max-h-none print:border-none print:shadow-none print:w-auto">
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm print:p-0 print:bg-white"
+          onClick={() => setReprintZReportData(null)}
+        >
+          <div 
+            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl max-w-md w-full shadow-2xl flex flex-col max-h-[92vh] overflow-hidden print:max-h-none print:border-none print:shadow-none print:w-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="px-5 py-3 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between print:hidden">
               <div className="flex items-center gap-2">
                 <Receipt size={16} className="text-indigo-600" />

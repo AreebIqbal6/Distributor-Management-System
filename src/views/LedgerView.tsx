@@ -310,8 +310,14 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
 
       {/* Payment Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#111113] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-200 dark:border-zinc-800">
+        <div 
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
+          onClick={() => setIsModalOpen(false)}
+        >
+          <div 
+            className="bg-white dark:bg-[#111113] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-200 dark:border-zinc-800"
+            onClick={(e) => e.stopPropagation()}
+          >
              <div className="px-6 py-4 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center">
                 <h3 className="font-bold text-lg text-slate-900 dark:text-slate-50">Log Received Payment</h3>
                 <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors">✕</button>

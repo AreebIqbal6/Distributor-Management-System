@@ -426,8 +426,18 @@ export default function CreditAgingRecoveryView({
 
       {/* Quick Collect Payment Modal */}
       {collectShopName && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg w-full max-w-md p-6 shadow-2xl space-y-4">
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={() => {
+            setCollectShopName(null);
+            setCollectAmount(0);
+            setCollectNotes('');
+          }}
+        >
+          <div 
+            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg w-full max-w-md p-6 shadow-2xl space-y-4"
+            onClick={e => e.stopPropagation()}
+          >
             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <DollarSign className="text-emerald-600" size={20} />
               Record Credit Recovery

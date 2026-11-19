@@ -687,8 +687,14 @@ export default function BookersView() {
       
       {/* Tracking Modal */}
       {trackingBooker && createPortal(
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#0a0a0c] border border-slate-200 dark:border-zinc-800 rounded-lg shadow-2xl w-full max-w-4xl h-[80vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+          onClick={() => setTrackingBooker(null)}
+        >
+          <div 
+            className="bg-white dark:bg-[#0a0a0c] border border-slate-200 dark:border-zinc-800 rounded-lg shadow-2xl w-full max-w-4xl h-[80vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="p-4 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center bg-slate-50 dark:bg-[#121214]">
               <div>
                 <h3 className="font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
