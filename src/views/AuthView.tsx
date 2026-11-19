@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Shield, Lock, Eye, EyeOff } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import toast from 'react-hot-toast';
+import AnimatedLogoVideo from '../components/AnimatedLogoVideo';
 
 interface AuthViewProps {
   onLogin: (bookerName?: string) => void;
@@ -91,13 +92,9 @@ export default function AuthView({ onLogin }: AuthViewProps) {
     <div className="fixed inset-0 bg-slate-50 dark:bg-[#0a0a0c] flex items-center justify-center font-sans">
       <div className="bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200 dark:border-zinc-800/50 rounded-lg shadow-sm p-10 w-[440px] max-w-[90%] flex flex-col items-center">
         
-        {/* Logo */}
-        <div className="w-28 h-28 mb-4 transform hover:scale-105 transition-transform duration-300 rounded-xl overflow-hidden">
-          {logo ? (
-            <img src={logo} alt="Logo" className="w-full h-full object-contain mix-blend-multiply" />
-          ) : (
-            <img src="/logo_transparent.png" alt="Distributor Management System" className="w-full h-full object-contain mix-blend-multiply" />
-          )}
+        {/* Animated Video Logo Hero */}
+        <div className="mb-4">
+          <AnimatedLogoVideo mode="hero" className="w-28 h-28" />
         </div>
         
         <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-slate-50 mb-1">{storeName}</h1>

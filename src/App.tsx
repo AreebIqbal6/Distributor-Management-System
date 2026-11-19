@@ -17,6 +17,7 @@ import { saveOrderBackup } from './utils/exportManager';
 import { CURRENT_APP_VERSION } from './utils/versionEnforcer';
 import { updateDynamicBrandAndIcons } from './utils/dynamicBrandUpdater';
 import { autoGenerateMissingReports } from './utils/reportGenerator';
+import AnimatedLogoVideo from './components/AnimatedLogoVideo';
 
 
 
@@ -106,6 +107,20 @@ const RootRedirect = () => {
 export default function App() {
   const location = useLocation();
   const [remountKey, setRemountKey] = React.useState(0);
+  const [showSplash, setShowSplash] = React.useState(() => {
+    try {
+      return !sessionStorage.getItem('dms_intro_shown');
+    } catch {
+      return false;
+    }
+  });
+
+  const handleSplashComplete = () => {
+    try {
+      sessionStorage.setItem('dms_intro_shown', 'true');
+    } catch {}
+    setShowSplash(false);
+  };
   
   React.useEffect(() => {
     // Generate missing monthly and bi-yearly reports in the background
@@ -335,6 +350,7 @@ export default function App() {
 
   return (
     <>
+      {showSplash && <AnimatedLogoVideo mode="splash" onComplete={handleSplashComplete} />}
       <VersionGate />
       <Toaster 
         position="top-center" 
@@ -369,7 +385,7 @@ export default function App() {
         )}
       </Toaster>
       <OfflineIndicator />
-      <React.Suspense fallback={<div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-zinc-950"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>}>
+      <React.Suspense fallback={<div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-zinc-950"><AnimatedLogoVideo mode="loader" label="Loading portal..." /></div>}>
         <Routes>
           <Route path="/" element={<RootRedirect />} />
           <Route path="/select-role" element={<RoleSelectionView />} />

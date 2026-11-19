@@ -3,6 +3,7 @@ import B2BLoginView from '../views/B2BLoginView';
 import { supabase } from '../lib/supabase';
 import toast from 'react-hot-toast';
 import { purgeBookerSession, setupCrossTabSecurityListener } from '../utils/authSecurity';
+import AnimatedLogoVideo from './AnimatedLogoVideo';
 
 export default function B2BAuthWrapper({ children }: { children: React.ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -229,7 +230,7 @@ export default function B2BAuthWrapper({ children }: { children: React.ReactNode
   if (isLoading) {
     return (
       <div className="flex h-[100dvh] items-center justify-center bg-slate-50 dark:bg-slate-900 flex-col gap-4">
-        <div className="w-8 h-8 rounded-full border-2 border-slate-300 border-t-slate-900 dark:border-slate-700 dark:border-t-slate-50 animate-spin"></div>
+        <AnimatedLogoVideo mode="loader" label="Verifying session..." />
         {loadingTooLong && (
           <button 
             onClick={() => window.location.reload()} 

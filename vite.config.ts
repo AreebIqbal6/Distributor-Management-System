@@ -108,7 +108,11 @@ export default defineConfig({
         'pwa-maskable-512x512.png',
         'logo.png',
         'logo_transparent.png',
-        'dms-logo.png'
+        'dms-logo.png',
+        'intro_pc.mp4',
+        'intro_mobile.mp4',
+        'intro_pc.webm',
+        'intro_mobile.webm'
       ],
       manifest: {
         name: 'Distributor Management System',
