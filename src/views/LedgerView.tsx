@@ -108,15 +108,15 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
   const totalReceivables = clientsList.reduce((acc, c) => acc + c.balance, 0);
 
   return (
-    <div className="flex flex-col h-full bg-slate-50 dark:bg-[#0a0a0c] overflow-y-auto">
-      <div className="p-8">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 shrink-0">
+    <div className="flex flex-col h-full bg-slate-50 dark:bg-[#0a0a0c] overflow-y-auto overflow-x-hidden max-w-full">
+      <div className="p-4 sm:p-6 md:p-8 max-w-full">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 md:mb-8 shrink-0">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
-              <BookOpen size={28} className="text-blue-600" />
+            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 flex items-center gap-2">
+              <BookOpen size={28} className="text-blue-600 shrink-0" />
               Ledger / Khata
             </h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-1 font-medium">Manage client balances and payments</p>
+            <p className="text-slate-500 dark:text-slate-400 mt-1 font-medium text-sm">Manage client balances and payments</p>
           </div>
           
           <div className="flex items-center gap-3 w-full md:w-auto">
@@ -141,16 +141,16 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex border-b border-slate-200 dark:border-zinc-800 mb-8 shrink-0">
+        <div className="flex border-b border-slate-200 dark:border-zinc-800 mb-6 md:mb-8 shrink-0 overflow-x-auto no-scrollbar scroll-smooth flex-nowrap w-full">
           <button 
             onClick={() => setLedgerTab('accounts')}
-            className={`px-6 py-3 font-bold text-sm transition-colors border-b-2 ${ledgerTab === 'accounts' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
+            className={`px-4 sm:px-6 py-3 font-bold text-sm transition-colors border-b-2 shrink-0 whitespace-nowrap ${ledgerTab === 'accounts' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
           >
             Khata & Client Accounts
           </button>
           <button 
             onClick={() => setLedgerTab('aging')}
-            className={`px-6 py-3 font-bold text-sm transition-colors border-b-2 ${ledgerTab === 'aging' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
+            className={`px-4 sm:px-6 py-3 font-bold text-sm transition-colors border-b-2 shrink-0 whitespace-nowrap ${ledgerTab === 'aging' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
           >
             💳 Credit Recovery & Aging Analysis
           </button>

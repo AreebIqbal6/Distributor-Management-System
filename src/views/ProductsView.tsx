@@ -551,7 +551,7 @@ export default function ProductsView({ products = [], setProducts }: ProductsVie
   return (
     <div className="h-full flex flex-col relative bg-slate-50 dark:bg-[#0a0a0c] p-4 md:p-8 overflow-x-hidden">
       
-      <div className="grid grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4 mb-6">
         <div className="col-span-1 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200 dark:border-zinc-800/50 shadow-sm rounded-xl p-3 md:p-4 flex flex-col justify-between h-full min-h-[90px]">
           <span className="text-[11px] md:text-[12px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Total Products</span>
           <span className="text-lg lg:text-2xl font-bold text-slate-900 dark:text-slate-50 mt-1">{totalProducts}</span>
@@ -565,14 +565,14 @@ export default function ProductsView({ products = [], setProducts }: ProductsVie
           <span className="text-[11px] md:text-[12px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Low Stock</span>
           <span className="text-lg lg:text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">{lowStock}</span>
         </div>
-        <div className="col-span-3 lg:col-span-2 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200 dark:border-zinc-800/50 shadow-sm rounded-xl p-3 md:p-4 flex flex-col justify-between h-full min-h-[90px]">
+        <div className="col-span-1 sm:col-span-3 lg:col-span-2 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200 dark:border-zinc-800/50 shadow-sm rounded-xl p-3 md:p-4 flex flex-col justify-between h-full min-h-[90px]">
           <span className="text-[11px] md:text-[12px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Inventory Value</span>
           <span className="text-xl lg:text-2xl xl:text-3xl font-bold text-slate-900 dark:text-slate-50 whitespace-nowrap mt-1">{formatLakhs(inventoryValue)}</span>
         </div>
       </div>
 
       <div className="mb-4 flex flex-col lg:flex-row lg:justify-between items-start lg:items-center gap-4 flex-wrap w-full">
-        <div className="flex bg-white dark:bg-zinc-900/60 backdrop-blur-md p-1 rounded-lg border border-slate-200 dark:border-zinc-800/50 w-full lg:w-auto shadow-inner gap-1 overflow-x-auto custom-scrollbar">
+        <div className="flex bg-white dark:bg-zinc-900/60 backdrop-blur-md p-1 rounded-lg border border-slate-200 dark:border-zinc-800/50 w-full lg:w-auto shadow-inner gap-1 overflow-x-auto no-scrollbar shrink-0">
           <button 
             onClick={() => setCurrentFilter('all')}
             className={`flex-1 md:flex-none px-1 sm:px-4 py-1.5 rounded-md text-[11px] sm:text-[13px] font-medium whitespace-nowrap transition-all ${currentFilter === 'all' ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 shadow-sm border border-slate-800 dark:border-slate-100' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-50 hover:bg-slate-100 dark:hover:bg-slate-700'}`}
@@ -634,7 +634,7 @@ export default function ProductsView({ products = [], setProducts }: ProductsVie
             ref={fileInputRef}
             onChange={handleFileUpload}
           />
-          <div className="flex gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
             <button 
               onClick={() => fileInputRef.current?.click()}
               className="flex-1 sm:flex-none bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200 dark:border-zinc-800/50 shadow-sm text-slate-700 dark:text-slate-200 px-3 md:px-4 py-1.5 h-[36px] rounded-lg font-semibold hover:brightness-110 transition-all flex items-center justify-center gap-2 text-[13px] whitespace-nowrap"

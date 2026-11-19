@@ -198,21 +198,21 @@ export default function CreditAgingRecoveryView({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-5 shadow-sm">
-        <div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Clock className="text-indigo-600 dark:text-indigo-400" size={24} />
-            Credit Recovery & Aging Analysis Sheet
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-4 sm:p-5 shadow-sm w-full min-w-0">
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
+            <Clock className="text-indigo-600 dark:text-indigo-400 shrink-0" size={24} />
+            <span>Credit Recovery & Aging</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
             Automated 30/60/90+ days aging buckets, bad debt risk analysis, and Route Recovery run sheets.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <button
             onClick={handlePrintRunSheet}
-            className="px-4 py-2 text-xs font-semibold rounded bg-slate-900 dark:bg-zinc-100 text-white dark:text-slate-900 hover:bg-slate-800 flex items-center gap-2 shadow-sm transition-all"
+            className="w-full sm:w-auto justify-center px-4 py-2 text-xs font-semibold rounded bg-slate-900 dark:bg-zinc-100 text-white dark:text-slate-900 hover:bg-slate-800 flex items-center gap-2 shadow-sm transition-all shrink-0"
           >
             <Printer size={15} /> Print Route Recovery Sheet
           </button>
@@ -276,7 +276,7 @@ export default function CreditAgingRecoveryView({
 
         <div
           onClick={() => setSelectedAgingFilter(selectedAgingFilter === '90_PLUS' ? 'ALL' : '90_PLUS')}
-          className={`cursor-pointer border rounded-xl p-4 transition-all shadow-sm ${
+          className={`cursor-pointer border rounded-xl p-4 transition-all shadow-sm col-span-2 sm:col-span-1 ${
             selectedAgingFilter === '90_PLUS'
               ? 'bg-red-50 dark:bg-red-950/40 border-red-400 dark:border-red-700 ring-2 ring-red-500/20'
               : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 hover:border-red-300'

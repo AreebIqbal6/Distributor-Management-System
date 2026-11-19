@@ -205,11 +205,11 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 shadow-sm">
-        <div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Truck className="text-indigo-600 dark:text-indigo-400" size={24} />
-            Van & Delivery Sales Trips
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-sm max-w-full min-w-0">
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap">
+            <Truck className="text-indigo-600 dark:text-indigo-400 shrink-0" size={24} />
+            <span>Van & Delivery Sales Trips</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
             Van loading gate passes, delivery route trips, spot sales, and end-of-day stock & cash reconciliation.
@@ -218,7 +218,7 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
 
         <button
           onClick={() => setIsCreatingTrip(true)}
-          className="px-4 py-2 text-xs font-semibold rounded bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-2 shadow-sm transition-all"
+          className="w-full md:w-auto justify-center px-4 py-2 text-xs font-semibold rounded bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-2 shadow-sm transition-all shrink-0"
         >
           <Plus size={15} /> Create Van Trip / Gate Pass
         </button>
@@ -267,10 +267,10 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
 
       {/* Trips List */}
       <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-slate-50/50 dark:bg-zinc-950/50">
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 bg-slate-50/50 dark:bg-zinc-950/50">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Truck size={17} className="text-slate-500" />
-            Van Dispatch & Delivery Trip Records
+            <Truck size={17} className="text-slate-500 shrink-0" />
+            <span>Van Dispatch & Delivery Trip Records</span>
           </h3>
           <span className="text-xs text-slate-500">Includes Gate Pass details & return audits</span>
         </div>
@@ -284,10 +284,10 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
             </div>
           ) : (
             trips.map(trip => (
-              <div key={trip.id} className="p-5 hover:bg-slate-50/50 dark:hover:bg-zinc-800/30 transition-colors">
+              <div key={trip.id} className="p-4 sm:p-5 hover:bg-slate-50/50 dark:hover:bg-zinc-800/30 transition-colors">
                 <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                   {/* Trip Details */}
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
                     <div className={`p-3 rounded-xl shrink-0 ${
                       trip.status === 'DISPATCHED'
                         ? 'bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400'
@@ -296,8 +296,8 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
                       <Truck size={20} />
                     </div>
 
-                    <div>
-                      <div className="flex items-center gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 flex-wrap min-w-0">
                         <span className="font-bold text-sm text-slate-900 dark:text-white">{trip.tripNumber}</span>
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                           trip.status === 'DISPATCHED'
@@ -382,15 +382,15 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
           onClick={() => setIsCreatingTrip(false)}
         >
           <div 
-            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg w-full max-w-2xl shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg w-full max-w-2xl shadow-2xl p-4 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto"
             onClick={e => e.stopPropagation()}
           >
-            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-zinc-800">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Truck className="text-blue-600" size={20} />
-                Generate Van Loading Gate Pass & Trip
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-zinc-800 gap-3">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap min-w-0 flex-1">
+                <Truck className="text-blue-600 shrink-0" size={20} />
+                <span>Generate Van Loading Gate Pass & Trip</span>
               </h3>
-              <button onClick={() => setIsCreatingTrip(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setIsCreatingTrip(false)} className="text-slate-400 hover:text-slate-600 shrink-0 p-1">
                 <X size={18} />
               </button>
             </div>
@@ -510,20 +510,20 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
           onClick={() => setReconcilingTrip(null)}
         >
           <div 
-            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg w-full max-w-2xl shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg w-full max-w-2xl shadow-2xl p-4 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto"
             onClick={e => e.stopPropagation()}
           >
-            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-zinc-800">
-              <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <CheckCircle2 className="text-emerald-600" size={20} />
-                  End-of-Day Van Reconciliation ({reconcilingTrip.tripNumber})
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-zinc-800 gap-3">
+              <div className="min-w-0 flex-1">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap min-w-0">
+                  <CheckCircle2 className="text-emerald-600 shrink-0" size={20} />
+                  <span>End-of-Day Van Reconciliation ({reconcilingTrip.tripNumber})</span>
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 truncate mt-0.5">
                   {reconcilingTrip.vanNumber} • Driver: {reconcilingTrip.driverName}
                 </p>
               </div>
-              <button onClick={() => setReconcilingTrip(null)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setReconcilingTrip(null)} className="text-slate-400 hover:text-slate-600 shrink-0 p-1">
                 <X size={18} />
               </button>
             </div>
@@ -533,7 +533,7 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
               <h4 className="text-xs font-bold text-slate-800 dark:text-zinc-200 mb-2">
                 1. Returned Unsold Stock Handover
               </h4>
-              <div className="border border-slate-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+              <div className="border border-slate-200 dark:border-zinc-800 rounded-xl overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 dark:bg-zinc-950 text-slate-500 font-semibold border-b border-slate-200 dark:border-zinc-800">
                     <tr>

@@ -103,26 +103,26 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-slate-50/50 dark:bg-zinc-950/50">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-sm">
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-slate-50/50 dark:bg-zinc-950/50 gap-3">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-sm shrink-0">
               <Gift size={20} />
             </div>
-            <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                Trade Schemes & Promotional Deals
-                <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
+            <div className="min-w-0 flex-1">
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 flex-wrap min-w-0">
+                <span>Trade Schemes & Deals</span>
+                <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 shrink-0">
                   Wholesale Engine
                 </span>
               </h2>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
-                Configure Buy X Get Y Free, Volume Slabs, and Trade Discounts for POS & Booker App
+              <p className="text-xs text-slate-500 dark:text-zinc-400 truncate">
+                Buy X Get Y Free, Volume Slabs, & Trade Discounts
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
+            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-lg transition-colors shrink-0"
           >
             <X size={18} />
           </button>
@@ -297,8 +297,8 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
                       : 'bg-slate-50 dark:bg-zinc-900/50 border-slate-200/50 dark:border-zinc-800/50 opacity-60'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
                       <div className={`p-2.5 rounded-xl shrink-0 ${
                         scheme.type === 'BUY_X_GET_Y_FREE'
                           ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400'
@@ -309,9 +309,9 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
                         {scheme.type === 'BUY_X_GET_Y_FREE' ? <Gift size={18} /> : scheme.type === 'VOLUME_SLAB' ? <Percent size={18} /> : <DollarSign size={18} />}
                       </div>
 
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="text-sm font-bold text-slate-900 dark:text-white">{scheme.name}</h4>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 flex-wrap min-w-0">
+                          <h4 className="text-sm font-bold text-slate-900 dark:text-white break-words">{scheme.name}</h4>
                           <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                             scheme.isActive
                               ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300'
@@ -321,7 +321,7 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
                           </span>
                         </div>
 
-                        <p className="text-xs text-slate-600 dark:text-zinc-300 mt-1">
+                        <p className="text-xs text-slate-600 dark:text-zinc-300 mt-1 break-words">
                           {scheme.type === 'BUY_X_GET_Y_FREE' && (
                             <span>Buy <strong className="text-blue-600 dark:text-blue-400">{scheme.buyQuantity}</strong> Units/Ctns &rarr; Get <strong className="text-emerald-600 dark:text-emerald-400">{scheme.freeQuantity}</strong> FREE</span>
                           )}
@@ -335,14 +335,14 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
                         </p>
 
                         {scheme.notes && (
-                          <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-1 italic">
+                          <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-1 italic break-words">
                             "{scheme.notes}"
                           </p>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
                       <button
                         onClick={() => handleToggleActive(scheme.id)}
                         className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-colors ${

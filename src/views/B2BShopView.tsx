@@ -599,7 +599,7 @@ export default function B2BShopView({ isImpersonating = false }: B2BShopViewProp
 
   return (
     <>
-      <div className="flex flex-col h-full w-full relative bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-slate-50 font-sans print:hidden">
+      <div className="flex flex-col h-full w-full max-w-full overflow-x-hidden relative bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-slate-50 font-sans print:hidden">
       
         {/* Top Header */}
         <div className="bg-white dark:bg-zinc-900/60 backdrop-blur-md px-4 md:px-8 py-4 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800/50 shrink-0 sticky top-0 z-10 w-full">
@@ -673,20 +673,20 @@ export default function B2BShopView({ isImpersonating = false }: B2BShopViewProp
                    className="bg-transparent border-none outline-none text-[14px] w-full text-slate-900 dark:text-slate-50 placeholder:text-slate-400 font-medium"
                  />
                </div>
-               <div className="flex bg-white dark:bg-zinc-900/60 backdrop-blur-md p-1 rounded-lg border border-slate-200 dark:border-zinc-800/50 shadow-sm shrink-0 gap-1">
+               <div className="flex bg-white dark:bg-zinc-900/60 backdrop-blur-md p-1 rounded-lg border border-slate-200 dark:border-zinc-800/50 shadow-sm shrink-0 gap-1 w-full md:w-auto">
                   <button 
                     onClick={() => setItemTypeFilter('All')}
-                    className={`px-4 py-1.5 rounded-md text-[13px] font-medium transition-all ${itemTypeFilter === 'All' ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                    className={`flex-1 md:flex-none justify-center px-4 py-1.5 rounded-md text-[13px] font-medium transition-all ${itemTypeFilter === 'All' ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                   >All</button>
                   <button 
                     onClick={() => setItemTypeFilter('Local')}
-                    className={`px-4 py-1.5 rounded-md text-[13px] font-medium transition-all flex items-center gap-1.5 ${itemTypeFilter === 'Local' ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                    className={`flex-1 md:flex-none justify-center px-4 py-1.5 rounded-md text-[13px] font-medium transition-all flex items-center gap-1.5 ${itemTypeFilter === 'Local' ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                   >
                     <div className="w-1.5 h-1.5 rounded-full bg-green-500"></div> Local
                   </button>
                   <button 
                     onClick={() => setItemTypeFilter('Imported')}
-                    className={`px-4 py-1.5 rounded-md text-[13px] font-medium transition-all flex items-center gap-1.5 ${itemTypeFilter === 'Imported' ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                    className={`flex-1 md:flex-none justify-center px-4 py-1.5 rounded-md text-[13px] font-medium transition-all flex items-center gap-1.5 ${itemTypeFilter === 'Imported' ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                   >
                     <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Imported
                   </button>
@@ -830,7 +830,7 @@ export default function B2BShopView({ isImpersonating = false }: B2BShopViewProp
              )}
 
               {cart.length > 0 && (
-               <div className="mt-auto md:sticky md:bottom-0 bg-white/80 dark:bg-[#0a0a0c]/80 backdrop-blur-xl border-t border-slate-200 dark:border-zinc-800/50 p-4 shadow-2xl mb-[80px] md:mb-0 -mx-4 md:mx-0 shrink-0 z-20">
+               <div className="mt-auto md:sticky md:bottom-0 bg-white/80 dark:bg-[#0a0a0c]/80 backdrop-blur-xl border-t border-slate-200 dark:border-zinc-800/50 p-4 shadow-2xl mb-[80px] md:mb-0 shrink-0 z-20">
                   <div className="flex justify-between items-center mb-4">
                      <span className="text-sm font-semibold text-slate-400">Total Amount</span>
                      <span className="text-lg font-bold font-mono text-slate-900 dark:text-slate-50">Rs {cartTotal.toLocaleString()}</span>

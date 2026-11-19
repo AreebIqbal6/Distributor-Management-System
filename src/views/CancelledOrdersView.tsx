@@ -66,25 +66,25 @@ export default function CancelledOrdersView({ pastOrders, onRestore }: { pastOrd
   };
 
   return (
-    <div className="flex flex-col h-full bg-slate-50 dark:bg-[#0a0a0c]">
-      <div className="px-6 py-4 flex flex-col gap-4 border-b border-slate-200 dark:border-zinc-800/50 bg-white dark:bg-zinc-900/60 backdrop-blur-sm shrink-0">
-        <div className="flex items-center justify-between">
+    <div className="flex flex-col h-full bg-slate-50 dark:bg-[#0a0a0c] overflow-x-hidden max-w-full">
+      <div className="px-4 sm:px-6 py-4 flex flex-col gap-4 border-b border-slate-200 dark:border-zinc-800/50 bg-white dark:bg-zinc-900/60 backdrop-blur-sm shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-             <History size={18} className="text-red-500" />
+             <History size={18} className="text-red-500 shrink-0" />
              <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">Cancelled Orders</h2>
           </div>
-          <span className="text-xs italic font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700">
-            Cancelled Orders here can be restored within 30 days
+          <span className="text-xs italic font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 w-fit">
+            Cancelled Orders can be restored within 30 days
           </span>
         </div>
         
         <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
-          <div className="flex items-center bg-slate-100 dark:bg-zinc-800 p-1 rounded-md">
+          <div className="flex items-center bg-slate-100 dark:bg-zinc-800 p-1 rounded-md overflow-x-auto no-scrollbar scroll-smooth flex-nowrap w-full sm:w-auto shrink-0">
             {(['Today', 'Week', 'Month', 'Year', 'Custom'] as FilterPeriod[]).map((period) => (
               <button
                 key={period}
                 onClick={() => setFilterPeriod(period)}
-                className={`px-3 py-1 font-semibold rounded-sm transition-colors text-[13px] ${filterPeriod === period ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-zinc-50 shadow-sm' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200'}`}
+                className={`px-3 py-1 font-semibold rounded-sm transition-colors text-[13px] shrink-0 whitespace-nowrap ${filterPeriod === period ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-zinc-50 shadow-sm' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200'}`}
               >
                 {period}
               </button>

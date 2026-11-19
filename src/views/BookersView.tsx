@@ -391,32 +391,32 @@ export default function BookersView() {
   }
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50 dark:bg-[#0a0a0c]/30">
-      <div className="max-w-4xl mx-auto">
+    <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8 bg-slate-50 dark:bg-[#0a0a0c]/30 max-w-full">
+      <div className="max-w-4xl mx-auto w-full min-w-0">
         
         {/* Tabs */}
-        <div className="flex border-b border-slate-200 dark:border-zinc-800 mb-8">
+        <div className="flex border-b border-slate-200 dark:border-zinc-800 mb-6 md:mb-8 overflow-x-auto no-scrollbar scroll-smooth flex-nowrap w-full shrink-0">
           <button 
             onClick={() => setActiveTab('bookers')}
-            className={`px-6 py-3 font-bold text-sm transition-colors border-b-2 ${activeTab === 'bookers' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
+            className={`px-4 sm:px-6 py-3 font-bold text-sm transition-colors border-b-2 shrink-0 whitespace-nowrap ${activeTab === 'bookers' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
           >
             Field Agents (Bookers)
           </button>
           <button 
             onClick={() => setActiveTab('shops')}
-            className={`px-6 py-3 font-bold text-sm transition-colors border-b-2 ${activeTab === 'shops' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
+            className={`px-4 sm:px-6 py-3 font-bold text-sm transition-colors border-b-2 shrink-0 whitespace-nowrap ${activeTab === 'shops' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
           >
             Shops Management
           </button>
           <button 
             onClick={() => setActiveTab('areas')}
-            className={`px-6 py-3 font-bold text-sm transition-colors border-b-2 ${activeTab === 'areas' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
+            className={`px-4 sm:px-6 py-3 font-bold text-sm transition-colors border-b-2 shrink-0 whitespace-nowrap ${activeTab === 'areas' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
           >
             Area Management
           </button>
           <button 
             onClick={() => setActiveTab('targets')}
-            className={`px-6 py-3 font-bold text-sm transition-colors border-b-2 ${activeTab === 'targets' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
+            className={`px-4 sm:px-6 py-3 font-bold text-sm transition-colors border-b-2 shrink-0 whitespace-nowrap ${activeTab === 'targets' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
           >
             🎯 Salesman Targets & KPIs
           </button>
@@ -430,14 +430,14 @@ export default function BookersView() {
           <SalesmanTargetsView bookers={bookers} />
         ) : (
           <>
-            <div className="flex justify-between items-center mb-8">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 md:mb-8">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-50 tracking-tight">Bookers & Shops Management</h2>
-            <p className="text-slate-500 dark:text-slate-400 mt-1">Add and manage field agents and registered B2B shops.</p>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50 tracking-tight">Bookers & Shops Management</h2>
+            <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Add and manage field agents and registered B2B shops.</p>
           </div>
           <button
             onClick={isAdding ? closeForm : openAddForm}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-sm font-semibold transition-colors flex items-center gap-2 shadow-sm shadow-blue-600/20"
+            className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-sm font-semibold transition-colors flex items-center gap-2 shadow-sm shadow-blue-600/20 shrink-0"
           >
             {isAdding ? <X size={18} /> : <Plus size={18} />}
             {isAdding ? 'Cancel' : 'Add Booker'}

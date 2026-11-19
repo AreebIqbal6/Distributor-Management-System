@@ -205,14 +205,14 @@ export default function CashManagementView({
   };
 
   return (
-    <div className="flex flex-col w-full h-full bg-slate-50 dark:bg-zinc-950 text-slate-800 dark:text-zinc-100 overflow-y-auto">
+    <div className="flex flex-col w-full h-full bg-slate-50 dark:bg-zinc-950 text-slate-800 dark:text-zinc-100 overflow-y-auto overflow-x-hidden max-w-full">
       <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-6">
         
         {/* Top Header & Status Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-zinc-800">
           <div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-2xl font-bold tracking-tight">Cash Management & Till Reconciler</h1>
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Cash Management & Till Reconciler</h1>
               <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800">
                 <CheckCircle2 size={13} /> Shift #{activeShift.shiftNumber} Active
               </span>

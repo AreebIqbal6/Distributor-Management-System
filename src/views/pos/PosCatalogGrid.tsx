@@ -101,10 +101,10 @@ export const PosCatalogGrid: React.FC<PosCatalogGridProps> = ({
         </div>
 
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 md:gap-4 w-full">
-          <div className="flex bg-white dark:bg-zinc-900/60 backdrop-blur-md p-1 rounded-sm border border-slate-200 dark:border-zinc-800/50 shadow-sm shrink-0 gap-1">
+          <div className="flex bg-white dark:bg-zinc-900/60 backdrop-blur-md p-1 rounded-sm border border-slate-200 dark:border-zinc-800/50 shadow-sm shrink-0 gap-1 w-full sm:w-auto">
             <button
               onClick={() => setRegisterItemTypeFilter('All')}
-              className={`px-3 py-1 rounded-sm text-[12px] font-medium transition-all ${
+              className={`flex-1 sm:flex-none justify-center px-3 py-1 rounded-sm text-[12px] font-medium transition-all ${
                 registerItemTypeFilter === 'All'
                   ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -114,7 +114,7 @@ export const PosCatalogGrid: React.FC<PosCatalogGridProps> = ({
             </button>
             <button
               onClick={() => setRegisterItemTypeFilter('Local')}
-              className={`px-3 py-1 rounded-sm text-[12px] font-medium transition-all flex items-center gap-1.5 ${
+              className={`flex-1 sm:flex-none justify-center px-3 py-1 rounded-sm text-[12px] font-medium transition-all flex items-center gap-1.5 ${
                 registerItemTypeFilter === 'Local'
                   ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -124,7 +124,7 @@ export const PosCatalogGrid: React.FC<PosCatalogGridProps> = ({
             </button>
             <button
               onClick={() => setRegisterItemTypeFilter('Imported')}
-              className={`px-3 py-1 rounded-sm text-[12px] font-medium transition-all flex items-center gap-1.5 ${
+              className={`flex-1 sm:flex-none justify-center px-3 py-1 rounded-sm text-[12px] font-medium transition-all flex items-center gap-1.5 ${
                 registerItemTypeFilter === 'Imported'
                   ? 'bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'

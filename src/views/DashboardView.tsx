@@ -216,23 +216,23 @@ export default function DashboardView({ pastOrders, products, onRestoreOrder }: 
                ))}
             </div>
             {filterPeriod === 'Custom' && (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                 <div className="flex items-center gap-2 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200 dark:border-zinc-800/50 px-3 py-1.5 rounded-sm shadow-sm">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">From</span>
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">From</span>
                   <input 
                     type="date" 
                     value={customStartDate}
                     onChange={(e) => setCustomStartDate(e.target.value)}
-                    className="bg-transparent text-[13px] font-semibold text-slate-800 dark:text-zinc-200 focus:outline-none [color-scheme:light] dark:[color-scheme:dark]"
+                    className="bg-transparent text-[13px] font-semibold text-slate-800 dark:text-zinc-200 focus:outline-none w-full [color-scheme:light] dark:[color-scheme:dark]"
                   />
                 </div>
                 <div className="flex items-center gap-2 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200 dark:border-zinc-800/50 px-3 py-1.5 rounded-sm shadow-sm">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">To</span>
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">To</span>
                   <input 
                     type="date" 
                     value={customEndDate}
                     onChange={(e) => setCustomEndDate(e.target.value)}
-                    className="bg-transparent text-[13px] font-semibold text-slate-800 dark:text-zinc-200 focus:outline-none [color-scheme:light] dark:[color-scheme:dark]"
+                    className="bg-transparent text-[13px] font-semibold text-slate-800 dark:text-zinc-200 focus:outline-none w-full [color-scheme:light] dark:[color-scheme:dark]"
                   />
                 </div>
               </div>
@@ -241,7 +241,7 @@ export default function DashboardView({ pastOrders, products, onRestoreOrder }: 
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8 shrink-0">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 shrink-0">
           <div className="bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800/50 p-5 rounded-2xl flex items-center gap-4 hover:border-slate-300 transition-colors">
             <div className="hidden sm:flex w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-900/20 items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
               <DollarSign size={24} />

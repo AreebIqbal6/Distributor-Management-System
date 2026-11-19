@@ -1782,10 +1782,10 @@ export default function AdminPOSView() {
 
   return (
     <>
-    <div className="print:hidden fixed inset-0 w-full flex flex-col md:flex-row overflow-hidden bg-[var(--color-void)] font-sans text-slate-900 dark:text-slate-50">
+    <div className="print:hidden fixed inset-0 w-full max-w-full overflow-hidden overflow-x-hidden flex flex-col md:flex-row bg-[var(--color-void)] font-sans text-slate-900 dark:text-slate-50">
       
       {/* Mobile Top Header */}
-      <div className="md:hidden bg-white dark:bg-[#0a0a0c] text-slate-900 dark:text-white border-b border-slate-200 dark:border-zinc-900 p-3 flex justify-between items-center shrink-0 z-30 shadow-sm relative">
+      <div className="md:hidden bg-white dark:bg-[#0a0a0c] text-slate-900 dark:text-white border-b border-slate-200 dark:border-zinc-900 p-3 flex justify-between items-center shrink-0 z-30 shadow-sm relative max-w-full">
          <div className="font-bold tracking-wider text-sm truncate cursor-pointer flex items-center gap-1.5" onClick={() => setActiveMenu('Register')}>
             <div className="w-8 h-8 bg-slate-100 dark:bg-white rounded-lg flex items-center justify-center shrink-0 overflow-hidden shadow-sm border border-slate-200/50">
                {logo ? (
@@ -2061,7 +2061,7 @@ export default function AdminPOSView() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col overflow-hidden bg-white dark:bg-[#0a0a0c] relative md:pt-0 pt-[53px]">
+      <main className="flex-1 flex flex-col overflow-hidden bg-white dark:bg-[#0a0a0c] relative min-w-0 max-w-full">
 
         <Suspense fallback={<div className="flex h-full items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>}>
           {renderContent()}

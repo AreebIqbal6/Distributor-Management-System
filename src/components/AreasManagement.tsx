@@ -125,7 +125,7 @@ export default function AreasManagement() {
         </div>
         <button
           onClick={() => { setIsAdding(!isAdding); setNewAreaName(''); }}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-md font-semibold transition-colors flex items-center gap-2 shadow-sm whitespace-nowrap"
+          className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-md font-semibold transition-colors flex items-center gap-2 shadow-sm whitespace-nowrap"
         >
           {isAdding ? <X size={18} /> : <Plus size={18} />}
           {isAdding ? 'Cancel' : 'Add Area'}
@@ -133,12 +133,12 @@ export default function AreasManagement() {
       </div>
 
       {isAdding && (
-        <div className="bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200 dark:border-zinc-800/50 rounded-lg shadow-sm p-6 animate-in slide-in-from-top-4 duration-300">
+        <div className="bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-200 dark:border-zinc-800/50 rounded-lg shadow-sm p-4 sm:p-6 animate-in slide-in-from-top-4 duration-300">
           <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50 mb-4 border-b border-slate-100 dark:border-zinc-800/50 pb-3">
             Add New Area
           </h3>
-          <form onSubmit={handleAdd} className="flex gap-3">
-            <div className="flex-1">
+          <form onSubmit={handleAdd} className="flex flex-col sm:flex-row gap-3">
+            <div className="flex-1 w-full">
               <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5 mb-1.5">
                 <MapPin size={12} /> Area Name *
               </label>
@@ -152,11 +152,11 @@ export default function AreasManagement() {
                 placeholder="e.g. Liaquatabad, Garden, Nazimabad..." 
               />
             </div>
-            <div className="flex items-end">
+            <div className="flex items-end w-full sm:w-auto">
               <button 
                 disabled={isLoading}
                 type="submit" 
-                className="bg-slate-900 dark:bg-slate-50 hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 px-6 py-2.5 rounded-sm font-bold transition-colors shadow-sm disabled:opacity-50 flex items-center gap-2"
+                className="w-full sm:w-auto justify-center bg-slate-900 dark:bg-slate-50 hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 px-6 py-2.5 rounded-sm font-bold transition-colors shadow-sm disabled:opacity-50 flex items-center gap-2"
               >
                 <Save size={18} />
                 {isLoading ? 'Saving...' : 'Save'}

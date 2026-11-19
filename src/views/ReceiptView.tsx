@@ -144,7 +144,7 @@ export default function ReceiptView() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 font-sans text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-slate-100 font-sans text-slate-900 flex flex-col max-w-full overflow-x-hidden">
       {/* Top Navigation Bar (Hidden when printing) */}
       <div className="print:hidden bg-slate-900 text-white p-4 flex justify-between items-center shadow-md">
          <Link to="/booker" className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors">

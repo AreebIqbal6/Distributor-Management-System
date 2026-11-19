@@ -771,9 +771,9 @@ export default function OurOrderView({
   }, [vendorLedgers]);
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-[#0a0a0c] overflow-y-auto">
+    <div className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-[#0a0a0c] overflow-y-auto overflow-x-hidden max-w-full">
       {/* Top Header */}
-      <div className="bg-white dark:bg-zinc-900/60 border-b border-slate-200 dark:border-zinc-800/50 px-6 py-4 shrink-0 z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-zinc-900/60 border-b border-slate-200 dark:border-zinc-800/50 px-4 md:px-6 py-4 shrink-0 z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 max-w-full">
         <div>
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">Purchase / Our Order</h1>
@@ -828,19 +828,19 @@ export default function OurOrderView({
       </div>
 
       {/* Tabs Navigation */}
-      <div className="bg-slate-100/60 dark:bg-zinc-900/40 border-b border-slate-200 dark:border-zinc-800/50 px-6 py-2 flex items-center gap-2 shrink-0">
+      <div className="bg-slate-100/60 dark:bg-zinc-900/40 border-b border-slate-200 dark:border-zinc-800/50 px-4 md:px-6 py-2 flex items-center gap-2 shrink-0 overflow-x-auto no-scrollbar scroll-smooth flex-nowrap w-full">
         <button
           onClick={() => setActiveTab('draft')}
-          className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-2 ${
+          className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${
             activeTab === 'draft'
               ? 'bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-sm border border-slate-200/80 dark:border-zinc-700'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
-          <ShoppingCart size={14} />
+          <ShoppingCart size={14} className="shrink-0" />
           Current Draft
           {ourOrderList.length > 0 && (
-            <span className="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+            <span className="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full shrink-0">
               {ourOrderList.length}
             </span>
           )}
@@ -848,16 +848,16 @@ export default function OurOrderView({
 
         <button
           onClick={() => setActiveTab('placed')}
-          className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-2 ${
+          className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${
             activeTab === 'placed'
               ? 'bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-sm border border-slate-200/80 dark:border-zinc-700'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
-          <Clock size={14} />
+          <Clock size={14} className="shrink-0" />
           Placed Orders (Awaiting Delivery)
           {activePlacedOrders.length > 0 && (
-            <span className="bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+            <span className="bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full shrink-0">
               {activePlacedOrders.length}
             </span>
           )}
@@ -865,13 +865,13 @@ export default function OurOrderView({
 
         <button
           onClick={() => setActiveTab('history')}
-          className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-2 ${
+          className={`px-4 py-2 text-xs font-bold rounded-lg transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${
             activeTab === 'history'
               ? 'bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-sm border border-slate-200/80 dark:border-zinc-700'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
-          <CheckCircle2 size={14} />
+          <CheckCircle2 size={14} className="shrink-0" />
           Received History ({historyPlacedOrders.length})
         </button>
       </div>
