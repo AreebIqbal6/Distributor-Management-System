@@ -14,3 +14,4 @@
 - Task-06: Autonomous GTM sales engine built in scripts/gtm/ (Leads CRM with 12 prospects, personalized B2B outreach dispatches, customized HTML proposals, sales pipeline orchestrator). Current pipeline: Rs. 1,070,000 PKR + $3,597 USD (107x above min 10,000 PKR coverage).
 - Task-07: CodeRabbit quality gate passed. 68/68 Vitest unit tests passed across 11 suites. Production build completed in 52.35s with zero errors.
 - Task-08: Version bumped to 0.5.88. Ready for git commit and remote deployment push.
+- Revert: As requested by user, completely removed /landing view, routes (/landing, /custom-software, /solutions, /pricing), and commercial banner on RoleSelectionView to keep the app focused on wholesale operations.

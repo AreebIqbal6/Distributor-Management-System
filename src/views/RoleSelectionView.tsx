@@ -63,18 +63,6 @@ const RoleSelectionView = () => {
             </div>
           </button>
         </div>
-
-        {/* Commercial Custom Software Link */}
-        <div className="mt-8 text-center">
-          <button
-            onClick={() => navigate('/landing')}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-zinc-800 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-white border border-slate-200 dark:border-zinc-700 hover:border-blue-500 text-xs font-bold transition-all shadow-md group"
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Interested in this Custom Distribution Software for your fleet?</span>
-            <span className="text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform">Explore Features & Pricing (USD/PKR) →</span>
-          </button>
-        </div>
       </div>
     </div>
   );

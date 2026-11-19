@@ -1,7 +1,7 @@
 {
   "project": "Distributor Management System (DMS)",
   "goal": "Implement missing professional wholesale features, deploy new version, and autonomously launch GTM sales engine to sell custom software in USD and PKR (min target >10,000 PKR).",
-  "version": "0.5.88",
+  "version": "0.5.89",
   "developer": "Precision Quality Services",
   "developer_url": "https://precisionqualityservices.vercel.app",
   "tasks": [
@@ -31,8 +31,8 @@
     },
     {
       "id": "TASK-05",
-      "title": "Custom Software Storefront & Interactive Showcase Landing Page",
-      "description": "Build high-converting CommercialLandingView with custom software positioning, 12 modules, interactive ROI calculator, and WhatsApp/inquiry routing.",
+      "title": "Remove Commercial Landing Page (Pure Distribution POS App)",
+      "description": "Completely remove CommercialLandingView, routes (/landing, /custom-software, /solutions, /pricing), and role selection banner to keep the distribution app clean and focused on wholesale operations.",
       "passes": true
     },
     {
