@@ -9,6 +9,7 @@ interface PosCheckoutPanelProps {
   isCheckoutSuccess: boolean;
   lastReceiptNumber: string | number;
   onPrintReceipt: () => void;
+  onPrintDispatchedReceipt?: () => void;
   onStartNewOrder: () => void;
   subTotal: number;
   total: number;
@@ -39,6 +40,7 @@ export const PosCheckoutPanel: React.FC<PosCheckoutPanelProps> = ({
   isCheckoutSuccess,
   lastReceiptNumber,
   onPrintReceipt,
+  onPrintDispatchedReceipt,
   onStartNewOrder,
   subTotal,
   total,
@@ -118,7 +120,7 @@ export const PosCheckoutPanel: React.FC<PosCheckoutPanelProps> = ({
               </button>
             )}
             <button
-              onClick={() => window.print()}
+              onClick={onPrintDispatchedReceipt || onPrintReceipt}
               className="w-full h-10 bg-white dark:bg-zinc-900/60 backdrop-blur-md border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-sm font-bold text-[14px] hover:bg-slate-50 dark:hover:bg-slate-700 dark:bg-[#0a0a0c] hover:border-slate-400 transition-all flex items-center justify-center gap-2 shadow-sm"
             >
               <Printer size={16} /> Print Receipt

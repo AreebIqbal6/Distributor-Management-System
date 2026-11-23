@@ -37,11 +37,11 @@ export function generatePitch(lead) {
     `I am reaching out regarding *Distributor Management System (DMS)* for *${lead.company_name}*.\n\n` +
     `${customValueHook}\n\n` +
     `*Key Modules Ready in Your Build:*\n` +
-    `✅ Offline Booker Mobile App (PWA)\n` +
-    `✅ Van Loading Gate Passes & Evening Reconciliation\n` +
-    `✅ Shop Ledgers (Khata) & 30/60/90-Day Credit Aging\n` +
-    `✅ 80mm/58mm Thermal Receipts & WhatsApp PDF Invoicing\n` +
-    `✅ Turnkey delivery & deployment in 3 days\n\n` +
+    `[Verified] Offline Booker Mobile App (PWA)\n` +
+    `[Verified] Van Loading Gate Passes & Evening Reconciliation\n` +
+    `[Verified] Shop Ledgers (Khata) & 30/60/90-Day Credit Aging\n` +
+    `[Verified] 80mm/58mm Thermal Receipts & WhatsApp PDF Invoicing\n` +
+    `[Verified] Turnkey delivery & deployment in 3 days\n\n` +
     `*Custom Software Investment:* ${priceDisplay} (${lead.currency})\n` +
     `*Interactive Live Demo:* ${liveDemoUrl}\n\n` +
     `Would you like to review the live interactive demo on your phone today?`;

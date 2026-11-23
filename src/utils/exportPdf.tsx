@@ -70,6 +70,9 @@ export const exportReceiptToPDF = async (orderId: string, silent: boolean = fals
 };
 
 export const exportHeadlessReceiptToPDF = async (receiptData: ReceiptData): Promise<{blob: Blob, filename: string}> => {
+  if (!receiptData.items || receiptData.items.length === 0) {
+    return Promise.reject(new Error("Cannot export PDF for empty receipt with no line items."));
+  }
   return new Promise((resolve, reject) => {
     const container = document.createElement('div');
     // Hide it extremely far offscreen

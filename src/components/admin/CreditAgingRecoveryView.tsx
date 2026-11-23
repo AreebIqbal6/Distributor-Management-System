@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Clock, AlertTriangle, ShieldAlert, CheckCircle, Search, Filter, Printer, MessageCircle, DollarSign, MapPin, Phone, User, Calendar } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import { Clock, AlertTriangle, ShieldAlert, CheckCircle, Search, Filter, Printer, MessageCircle, DollarSign, MapPin, Phone, User, Calendar, X } from 'lucide-react';
 import type { Order, Shop, LedgerPayment } from '../../types';
 import { getCurrencySymbol } from '../../utils/currency';
 import { formatPakistaniPhone } from '../../utils/formatPhone';
@@ -26,6 +27,7 @@ export default function CreditAgingRecoveryView({
   const [collectShopName, setCollectShopName] = useState<string | null>(null);
   const [collectAmount, setCollectAmount] = useState<number>(0);
   const [collectNotes, setCollectNotes] = useState<string>('');
+  const [isPrintingRunSheet, setIsPrintingRunSheet] = useState(false);
 
   // 1. Group orders and payments by client, compute aging
   const agingData = useMemo(() => {
@@ -176,15 +178,19 @@ export default function CreditAgingRecoveryView({
   const total90_plus = agingData.reduce((sum, d) => sum + d.b90_plus, 0);
 
   const handlePrintRunSheet = () => {
-    window.print();
+    if (filteredAgingData.length === 0) {
+      toast.error('No recovery accounts match current filter to print.');
+      return;
+    }
+    setIsPrintingRunSheet(true);
   };
 
   const handleWhatsAppReminder = (client: any) => {
     const text = `*CREDIT STATEMENT & RECOVERY REMINDER*\n` +
       `Dear ${client.clientName},\n` +
       `Your current outstanding balance is *${sym} ${client.balance.toLocaleString()}*.\n` +
-      (client.b90_plus > 0 ? `⚠️ Overdue (90+ Days): ${sym} ${client.b90_plus.toLocaleString()}\n` : '') +
-      (client.b61_90 > 0 ? `⚠️ Overdue (60+ Days): ${sym} ${client.b61_90.toLocaleString()}\n` : '') +
+      (client.b90_plus > 0 ? `Overdue (90+ Days): ${sym} ${client.b90_plus.toLocaleString()}\n` : '') +
+      (client.b61_90 > 0 ? `Overdue (60+ Days): ${sym} ${client.b61_90.toLocaleString()}\n` : '') +
       `Kindly arrange payment to ensure uninterrupted stock delivery.\n` +
       `Thank you for your business.`;
 
@@ -312,7 +318,7 @@ export default function CreditAgingRecoveryView({
             onChange={e => setSelectedArea(e.target.value)}
             className="text-xs font-semibold px-3 py-2 bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-auto"
           >
-            <option value="ALL">📍 All Route Areas ({agingData.length})</option>
+            <option value="ALL">All Route Areas ({agingData.length})</option>
             {areasList.map(a => (
               <option key={a} value={a}>
                 {a}
@@ -500,6 +506,92 @@ export default function CreditAgingRecoveryView({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Route Recovery Sheet Printable Modal */}
+      {isPrintingRunSheet && createPortal(
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm print:p-0 print:bg-white"
+          onClick={() => setIsPrintingRunSheet(false)}
+        >
+          <div 
+            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl w-full max-w-4xl shadow-2xl overflow-hidden print:border-none print:shadow-none print:w-full print:max-w-none"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="px-6 py-3 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center bg-slate-50 dark:bg-zinc-800/50 print:hidden">
+              <span className="text-xs font-bold text-slate-700 dark:text-zinc-200">Route Recovery Sheet Preview ({filteredAgingData.length} Accounts)</span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm"
+                >
+                  <Printer size={14} /> Print Run Sheet
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsPrintingRunSheet(false)}
+                  className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-8 text-slate-900 font-sans print:p-6 bg-white">
+              <div className="text-center border-b pb-4 mb-4 border-slate-200">
+                <h1 className="text-xl font-bold tracking-tight text-slate-900 uppercase">Distributor Management System</h1>
+                <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mt-0.5">Route Credit Recovery & Aging Run Sheet</p>
+                <p className="text-[11px] text-slate-500 mt-1">Area: {selectedArea === 'ALL' ? 'All Route Areas' : selectedArea} • Date: {new Date().toLocaleDateString()}</p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 text-xs mb-4 p-3 bg-slate-50 border border-slate-200 rounded-lg">
+                <div>Total Targeted Accounts: <span className="font-bold">{filteredAgingData.length}</span></div>
+                <div>Filter Category: <span className="font-bold">{selectedAgingFilter === 'ALL' ? 'All Aging Buckets' : selectedAgingFilter}</span></div>
+                <div>Total Outstanding: <span className="font-bold text-red-600">{sym} {filteredAgingData.reduce((s, d) => s + d.balance, 0).toLocaleString()}</span></div>
+              </div>
+
+              <table className="w-full text-xs border border-slate-300">
+                <thead className="bg-slate-100 text-slate-800">
+                  <tr>
+                    <th className="p-2 border border-slate-300 text-left w-10">#</th>
+                    <th className="p-2 border border-slate-300 text-left">Shop / Client Name</th>
+                    <th className="p-2 border border-slate-300 text-left">Area</th>
+                    <th className="p-2 border border-slate-300 text-left">Phone</th>
+                    <th className="p-2 border border-slate-300 text-right">Balance Due</th>
+                    <th className="p-2 border border-slate-300 text-center w-28">Amount Collected</th>
+                    <th className="p-2 border border-slate-300 text-center w-24">Shopkeeper Sign</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {filteredAgingData.map((client, idx) => (
+                    <tr key={client.clientName}>
+                      <td className="p-2 border border-slate-300 text-slate-500">{idx + 1}</td>
+                      <td className="p-2 border border-slate-300 font-bold text-slate-900">{client.clientName}</td>
+                      <td className="p-2 border border-slate-300 text-slate-600">{client.area || '-'}</td>
+                      <td className="p-2 border border-slate-300 text-slate-600">{client.phone || '-'}</td>
+                      <td className="p-2 border border-slate-300 text-right font-mono font-bold text-slate-900">{sym} {client.balance.toLocaleString()}</td>
+                      <td className="p-2 border border-slate-300 bg-slate-50"></td>
+                      <td className="p-2 border border-slate-300 bg-slate-50"></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+
+              <div className="grid grid-cols-2 gap-8 pt-8 mt-6 border-t border-slate-200 text-center text-[11px] text-slate-600">
+                <div>
+                  <div className="border-t border-slate-400 pt-1 font-semibold">Recovery Officer / Field Salesman</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">Signature & Date</div>
+                </div>
+                <div>
+                  <div className="border-t border-slate-400 pt-1 font-semibold">Accounts / Cashier Handover</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">Signature & Date</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body
       )}
     </div>
   );

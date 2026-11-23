@@ -42,13 +42,13 @@ export function runSalesOrchestration() {
 
 ---
 
-## 📊 Pipeline Summary
+## [Summary] Pipeline Summary
 - **Total Qualified Leads in Fleet:** ${leads.length} Active Distributors
 - **Total Local Pipeline Value (PKR):** Rs. ${totalPKR.toLocaleString()} (${coverageRatio}x above minimum 10,000 PKR requirement)
 - **Total International Pipeline Value (USD):** $${totalUSD.toLocaleString()} USD
 - **Target Distribution Niches:** FMCG, Beverages, Confectionery, Pharmaceuticals, Wholesale Grocers
 
-## 🔄 Pipeline Stages
+## [Stages] Pipeline Stages
 - **Qualified:** ${stageCounts['QUALIFIED'] || 0}
 - **Outreached:** ${stageCounts['OUTREACHED'] || 0}
 - **Demo Viewed:** ${stageCounts['DEMO_VIEWED'] || 0}
@@ -58,12 +58,12 @@ export function runSalesOrchestration() {
 
 ---
 
-## 🎯 Top High-Value Deal Highlights
+## [Target] Top High-Value Deal Highlights
 ${leads.slice(0, 5).map(l => `- **${l.company_name}** (${l.city}, ${l.country}): ${l.currency === 'USD' ? '$' + l.deal_value : 'Rs. ' + l.deal_value.toLocaleString()} [${l.pipeline_stage}] — *${l.angle}*`).join('\n')}
 
 ---
 
-## 💳 Payment & Banking Verification
+## [Payment] Payment & Banking Verification
 - **Local PKR Payment Channels:** Bank Transfer (IBAN), Raast Instant ID, EasyPaisa, JazzCash (supports micro-deposits from Rs. 10,000 up to full Rs. 320,000 turnkey licenses).
 - **International USD Channels:** Stripe Checkout, Lemon Squeezy, International SWIFT Wire.
 `;

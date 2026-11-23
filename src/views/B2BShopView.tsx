@@ -631,9 +631,9 @@ export default function B2BShopView({ isImpersonating = false }: B2BShopViewProp
                       return /iphone|ipad|ipod/.test(userAgent);
                     };
                     if (isIos()) {
-                      toast.success("To install on iPhone: Tap the Share button at the bottom, then 'Add to Home Screen'.", { duration: 5000, icon: '📱' });
+                      toast.success("To install on iPhone: Tap the Share button at the bottom, then 'Add to Home Screen'.", { duration: 5000 });
                     } else {
-                      toast("App might already be installed, or your browser doesn't support automatic installation. Try opening browser menu and selecting 'Install App' or 'Add to Home Screen'.", { duration: 5000, icon: 'ℹ️' });
+                      toast("App might already be installed, or your browser doesn't support automatic installation. Try opening browser menu and selecting 'Install App' or 'Add to Home Screen'.", { duration: 5000 });
                     }
                   }
                 }}
@@ -1052,7 +1052,17 @@ export default function B2BShopView({ isImpersonating = false }: B2BShopViewProp
                              <FileText size={14} /> View
                            </button>
                            <button 
-                             onClick={() => order.status === 'COMPLETED' ? setPreviewOrder(order) : toast.error("Receipt will be available once the order is completed.")}
+                             onClick={() => {
+                               if (order.status !== 'COMPLETED') {
+                                 toast.error("Receipt will be available once the order is completed.");
+                                 return;
+                               }
+                               if (!order.items || order.items.length === 0) {
+                                 toast.error("This order contains no line items. Empty receipts cannot be displayed.");
+                                 return;
+                               }
+                               setPreviewOrder(order);
+                             }}
                              disabled={order.status !== 'COMPLETED'}
                              className={`flex items-center gap-1.5 px-3 py-1.5 backdrop-blur-md border rounded-lg text-xs font-bold transition-all shadow-sm ${order.status === 'COMPLETED' ? 'bg-slate-100 dark:bg-zinc-900/60 border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-800 hover:text-slate-900 dark:text-slate-50' : 'bg-slate-100/50 dark:bg-zinc-900/30 border-slate-300 dark:border-zinc-800 text-slate-400 dark:text-slate-600 cursor-not-allowed opacity-60'}`}
                            >

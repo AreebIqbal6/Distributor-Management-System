@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { Truck, Plus, CheckCircle2, AlertTriangle, Printer, Search, Calendar, DollarSign, Package, User, MapPin, X, ArrowRight, ShieldCheck, ChevronDown, Check } from 'lucide-react';
 import type { Order, Product, VanTripSheet } from '../../types';
 import { getCurrencySymbol } from '../../utils/currency';
@@ -47,6 +48,7 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
 
   const [isCreatingTrip, setIsCreatingTrip] = useState(false);
   const [reconcilingTrip, setReconcilingTrip] = useState<VanTripSheet | null>(null);
+  const [printingTrip, setPrintingTrip] = useState<VanTripSheet | null>(null);
 
   // New Trip Form State
   const [vanNumber, setVanNumber] = useState('');
@@ -360,7 +362,13 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
                         {trip.status === 'DISPATCHED' ? 'Reconcile Van' : 'View Settlement'}
                       </button>
                       <button
-                        onClick={() => window.print()}
+                        onClick={() => {
+                          if (!trip.items || trip.items.length === 0) {
+                            toast.error('Cannot print Gate Pass for a trip with no loaded items.');
+                            return;
+                          }
+                          setPrintingTrip(trip);
+                        }}
                         title="Print Gate Pass"
                         className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg"
                       >
@@ -625,6 +633,114 @@ export default function VanSalesTripView({ pastOrders, products }: VanSalesTripV
             </div>
           </div>
         </div>
+      )}
+
+      {/* Gate Pass Printable Modal */}
+      {printingTrip && createPortal(
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm print:p-0 print:bg-white"
+          onClick={() => setPrintingTrip(null)}
+        >
+          <div 
+            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl w-full max-w-2xl shadow-2xl overflow-hidden print:border-none print:shadow-none print:w-full print:max-w-none"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="px-6 py-3 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center bg-slate-50 dark:bg-zinc-800/50 print:hidden">
+              <span className="text-xs font-bold text-slate-700 dark:text-zinc-200">Van Gate Pass Preview</span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm"
+                >
+                  <Printer size={14} /> Print Pass
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPrintingTrip(null)}
+                  className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            <div className="p-8 text-slate-900 font-sans print:p-6 bg-white">
+              <div className="text-center border-b pb-4 mb-4 border-slate-200">
+                <h1 className="text-xl font-bold tracking-tight text-slate-900 uppercase">Distributor Management System</h1>
+                <p className="text-xs font-bold text-blue-600 uppercase tracking-widest mt-0.5">Van Loading Gate Pass & Delivery Trip</p>
+                <p className="text-[11px] text-slate-500 mt-1">Official Gate Clearance & Dispatch Authorization</p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 text-xs mb-6 border border-slate-200 rounded-lg p-3 bg-slate-50/50">
+                <div>
+                  <div className="text-slate-500 font-medium">Trip Ref / Gate Pass #:</div>
+                  <div className="font-bold text-slate-900 font-mono text-sm">{printingTrip.tripNumber}</div>
+                  <div className="text-slate-500 font-medium mt-2">Vehicle / Van Number:</div>
+                  <div className="font-bold text-slate-900">{printingTrip.vanNumber}</div>
+                </div>
+                <div>
+                  <div className="text-slate-500 font-medium">Driver / Salesman:</div>
+                  <div className="font-bold text-slate-900">{printingTrip.driverName}</div>
+                  <div className="text-slate-500 font-medium mt-2">Route / Delivery Area:</div>
+                  <div className="font-bold text-slate-900">{printingTrip.routeArea}</div>
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">Dispatched Inventory Load</h4>
+                {printingTrip.loadedInventory.length === 0 ? (
+                  <p className="text-xs text-slate-400 italic">No specific stock line items recorded for this trip.</p>
+                ) : (
+                  <table className="w-full text-xs border border-slate-200">
+                    <thead className="bg-slate-100 text-slate-700">
+                      <tr>
+                        <th className="p-2 text-left border-b border-slate-200 w-12">#</th>
+                        <th className="p-2 text-left border-b border-slate-200">Item Description</th>
+                        <th className="p-2 text-right border-b border-slate-200 w-28">Quantity Loaded</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {printingTrip.loadedInventory.map((item, idx) => (
+                        <tr key={idx}>
+                          <td className="p-2 text-slate-400">{idx + 1}</td>
+                          <td className="p-2 font-semibold text-slate-800">{item.productName}</td>
+                          <td className="p-2 text-right font-bold text-slate-900">{item.loadedQty} {item.unit || 'Ctns'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+
+              {printingTrip.status === 'RECONCILED' && (
+                <div className="mb-6 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs">
+                  <div className="font-bold text-emerald-800 mb-1">Reconciliation Settlement</div>
+                  <div className="text-slate-700">Cash Handover: <span className="font-bold">{sym} {printingTrip.cashCollected.toLocaleString()}</span></div>
+                  {printingTrip.fuelExpenses > 0 && (
+                    <div className="text-slate-700">Fuel & Trip Expenses: <span className="font-bold">{sym} {printingTrip.fuelExpenses.toLocaleString()}</span></div>
+                  )}
+                </div>
+              )}
+
+              <div className="grid grid-cols-3 gap-6 pt-8 mt-6 border-t border-slate-200 text-center text-[11px] text-slate-600">
+                <div>
+                  <div className="border-t border-slate-400 pt-1 font-semibold">Loaded & Dispatched By</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">Warehouse Dispatcher</div>
+                </div>
+                <div>
+                  <div className="border-t border-slate-400 pt-1 font-semibold">Driver Acknowledgment</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">{printingTrip.driverName}</div>
+                </div>
+                <div>
+                  <div className="border-t border-slate-400 pt-1 font-semibold">Gate Security Clearance</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">Security Gate Officer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body
       )}
     </div>
   );

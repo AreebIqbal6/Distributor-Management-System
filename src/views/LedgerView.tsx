@@ -1,6 +1,6 @@
 import type { LedgerPayment } from '../types/index';
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Search, Plus, Trash2, ArrowUpRight, ArrowDownRight, Printer, MessageCircle, Clock } from 'lucide-react';
+import { BookOpen, Search, Plus, Trash2, ArrowUpRight, ArrowDownRight, Printer, MessageCircle, Clock, Check, X } from 'lucide-react';
 import { getCurrencySymbol } from '../utils/currency';
 import { generateLedgerStatementWhatsAppText, openWhatsAppMessage } from '../utils/whatsapp';
 import CreditAgingRecoveryView from '../components/admin/CreditAgingRecoveryView';
@@ -152,7 +152,7 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
             onClick={() => setLedgerTab('aging')}
             className={`px-4 sm:px-6 py-3 font-bold text-sm transition-colors border-b-2 shrink-0 whitespace-nowrap ${ledgerTab === 'aging' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
           >
-            💳 Credit Recovery & Aging Analysis
+            Credit Recovery & Aging Analysis
           </button>
         </div>
 
@@ -252,7 +252,7 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
                             }}
                             className="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold transition-colors whitespace-nowrap"
                           >
-                            ✓ Mark Paid
+                            <span className="flex items-center gap-1"><Check size={14} /> Mark Paid</span>
                           </button>
                         </div>
                       )}
@@ -320,7 +320,7 @@ export default function LedgerView({ pastOrders }: LedgerViewProps) {
           >
              <div className="px-6 py-4 border-b border-slate-200 dark:border-zinc-800 flex justify-between items-center">
                 <h3 className="font-bold text-lg text-slate-900 dark:text-slate-50">Log Received Payment</h3>
-                <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors">✕</button>
+                <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors"><X size={18} /></button>
              </div>
              <div className="p-6 flex flex-col gap-4">
                 <div>

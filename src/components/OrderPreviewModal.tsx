@@ -3,7 +3,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { Product } from '../views/ProductsView';
 import Receipt from './Receipt';
-import { FolderDown, Globe, Printer, X, Check, Download, CheckCircle2, MessageCircle } from 'lucide-react';
+import { FolderDown, Globe, Printer, X, Check, Download, CheckCircle2, MessageCircle, FileText } from 'lucide-react';
 import { saveOrderBackup } from '../utils/exportManager';
 import { generateCustomerReceiptWhatsAppText, openWhatsAppMessage } from '../utils/whatsapp';
 import toast from 'react-hot-toast';
@@ -60,6 +60,10 @@ export default function OrderPreviewModal({
   const isSubmittingRef = useRef(false);
 
   const handleShareWhatsApp = async () => {
+    if (!cart || cart.length === 0) {
+      toast.error('Cannot generate receipt for an empty order.');
+      return;
+    }
     const rawStore = localStorage.getItem('shaheen_store_name');
     const storeName = (!rawStore || rawStore.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStore;
     const ntn = localStorage.getItem('shaheen_ntn') || undefined;
@@ -109,6 +113,26 @@ export default function OrderPreviewModal({
   }, [isOpen, draftOrderId]);
 
   if (!isOpen) return null;
+
+  if (!cart || cart.length === 0) {
+    return createPortal(
+      <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex flex-col items-center justify-center z-[100] p-4 print:hidden" onClick={onClose}>
+        <div className="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-zinc-700 text-center" onClick={e => e.stopPropagation()}>
+          <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 flex items-center justify-center mx-auto mb-3">
+            <FileText size={24} />
+          </div>
+          <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">Receipt Unavailable</h3>
+          <p className="text-xs text-slate-500 dark:text-zinc-400 mb-6">
+            This order contains no line items. Empty receipts cannot be displayed or printed.
+          </p>
+          <button onClick={onClose} className="px-5 py-2 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-xl text-xs font-bold hover:opacity-90 transition-opacity">
+            Close
+          </button>
+        </div>
+      </div>,
+      document.body
+    );
+  }
 
   const isAdmin = window.location.pathname.startsWith('/admin');
   return createPortal(

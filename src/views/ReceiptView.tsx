@@ -132,12 +132,12 @@ export default function ReceiptView() {
     );
   }
 
-  if (error || !order) {
+  if (error || !order || !order.items || order.items.length === 0) {
     return (
       <div className="min-h-screen bg-slate-100 flex flex-col items-center justify-center p-6 text-center">
-         <div className="bg-white p-8 rounded-xl shadow-sm border border-red-100 max-w-sm w-full">
-            <h1 className="text-xl font-bold text-red-600 mb-2">Receipt Error</h1>
-            <p className="text-slate-600 mb-6">{error || 'Receipt could not be found.'}</p>
+         <div className="bg-white p-8 rounded-xl shadow-sm border border-slate-200 max-w-sm w-full">
+            <h1 className="text-xl font-bold text-slate-800 mb-2">Receipt Unavailable</h1>
+            <p className="text-slate-600 mb-6">{error || (!order ? 'Receipt could not be found.' : `Order #${order.id} contains no line items. Empty receipts cannot be displayed or printed.`)}</p>
             <Link to="/booker" className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md font-semibold inline-block transition-colors">Return Home</Link>
          </div>
       </div>

@@ -8,7 +8,7 @@ interface PrintPOModalProps {
 }
 
 export const PrintPOModal: React.FC<PrintPOModalProps> = ({ order, onClose }) => {
-  if (!order) return null;
+  if (!order || !order.items || order.items.length === 0) return null;
 
   return (
     <div

@@ -419,7 +419,7 @@ export default function BookersView() {
             onClick={() => setActiveTab('targets')}
             className={`px-4 sm:px-6 py-3 font-bold text-sm transition-colors border-b-2 shrink-0 whitespace-nowrap ${activeTab === 'targets' ? 'border-blue-600 text-blue-600 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'}`}
           >
-            🎯 Salesman Targets & KPIs
+            Salesman Targets & KPIs
           </button>
         </div>
 

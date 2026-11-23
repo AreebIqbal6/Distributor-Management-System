@@ -276,7 +276,7 @@ export default function B2BCheckout({ cart, total, onSuccess, onBack }: B2BCheck
                               <div className="text-xs text-slate-500">
                                 {shop.address} 
                                 {(shop.contact_number || shop.contactNumber) && (
-                                  <span className="whitespace-nowrap ml-1">📱 {formatPakistaniPhone(shop.contact_number || shop.contactNumber)}</span>
+                                  <span className="whitespace-nowrap ml-1 text-slate-500">• {formatPakistaniPhone(shop.contact_number || shop.contactNumber)}</span>
                                 )}
                               </div>
                             </div>

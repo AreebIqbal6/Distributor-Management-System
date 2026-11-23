@@ -17,14 +17,14 @@
 </p>
 
 <p align="center">
-  🌐 <strong>Live Application:</strong> <a href="https://distributormanagementsystem.vercel.app">https://distributormanagementsystem.vercel.app</a> &nbsp;•&nbsp;
-  🏢 <strong>Admin Portal:</strong> <a href="https://distributormanagementsystem.vercel.app/admin">/admin</a> &nbsp;•&nbsp;
-  📱 <strong>Booker Portal:</strong> <a href="https://distributormanagementsystem.vercel.app/booker">/booker</a>
+  <strong>Live Application:</strong> <a href="https://distributormanagementsystem.vercel.app">https://distributormanagementsystem.vercel.app</a> &nbsp;•&nbsp;
+  <strong>Admin Portal:</strong> <a href="https://distributormanagementsystem.vercel.app/admin">/admin</a> &nbsp;•&nbsp;
+  <strong>Booker Portal:</strong> <a href="https://distributormanagementsystem.vercel.app/booker">/booker</a>
 </p>
 
 ---
 
-## 🚀 Features
+## Features
 
 ### Core Modules
 * **Admin Dashboard (Desktop First):** Complete control over inventory, pricing, past orders, and ledgers.
@@ -40,7 +40,7 @@
 
 ---
 
-## 📚 System Architecture & Engineering Specification (IEEE Std 830 / 1016)
+## System Architecture & Engineering Specification (IEEE Std 830 / 1016)
 
 A complete, formal software engineering specification conforming to **IEEE Std 830-1998 (SRS)** and **IEEE Std 1016-2009 (SDD/SDS)** is available in both Microsoft Word (`.docx`) and GitHub Markdown (`.md`) formats:
 
@@ -58,7 +58,7 @@ A complete, formal software engineering specification conforming to **IEEE Std 8
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 * **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4
 * **State & Data Fetching:** Zustand, TanStack Query (React Query)
@@ -70,7 +70,7 @@ A complete, formal software engineering specification conforming to **IEEE Std 8
 
 ---
 
-## ⚙️ Local Development Setup
+## Local Development Setup
 
 ### Prerequisites
 * **Node.js** (v20+ recommended)
@@ -110,13 +110,13 @@ npm run tauri build
 
 ---
 
-## 🔒 Security
+## Security
 
 * **GitHub Actions:** The repository enforces an `Automated Security Gate` on push, validating all Supabase database migrations, checking RLS policies via `pgTAP`, and scanning the codebase for vulnerabilities.
 * **Data Loss Prevention:** Built-in silent local backups write to the local file system on the host PC to prevent critical data loss during network outages.
 
 ---
 
-## 📝 License & Attribution
+## License & Attribution
 
 Proprietary Software. Developed and maintained by [Precision Quality Services](https://precisionqualityservices.vercel.app). All rights reserved.

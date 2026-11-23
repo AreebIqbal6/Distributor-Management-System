@@ -767,9 +767,9 @@ export default function CashManagementView({
               <button
                 type="button"
                 onClick={() => setReprintZReportData(null)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 text-sm font-bold"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 text-sm font-bold p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
               >
-                ✕
+                <X size={18} />
               </button>
             </div>
 

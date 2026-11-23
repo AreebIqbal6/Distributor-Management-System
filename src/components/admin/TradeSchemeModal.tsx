@@ -174,9 +174,9 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
                     onChange={e => setType(e.target.value as any)}
                     className="w-full text-xs px-3 py-2 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-white"
                   >
-                    <option value="BUY_X_GET_Y_FREE">🎁 Buy X Get Y Free (e.g. 12+1 Bonus)</option>
-                    <option value="VOLUME_SLAB">📊 Volume Slab Discount (% Off)</option>
-                    <option value="TRADE_DISCOUNT">🏷️ Trade Discount (Flat Rs. Off per Unit)</option>
+                    <option value="BUY_X_GET_Y_FREE">Buy X Get Y Free (e.g. 12+1 Bonus)</option>
+                    <option value="VOLUME_SLAB">Volume Slab Discount (% Off)</option>
+                    <option value="TRADE_DISCOUNT">Trade Discount (Flat Rs. Off per Unit)</option>
                   </select>
                 </div>
               </div>
@@ -189,7 +189,7 @@ export default function TradeSchemeModal({ isOpen, onClose, products }: TradeSch
                     onChange={e => setProductId(e.target.value)}
                     className="w-full text-xs px-3 py-2 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-white"
                   >
-                    <option value="all-products">🌟 All Products (Universal Scheme)</option>
+                    <option value="all-products">All Products (Universal Scheme)</option>
                     {products.map(p => (
                       <option key={p.id} value={p.id}>
                         {p.name} ({p.sku || p.barcode})

@@ -160,7 +160,7 @@ export default function OurOrderView({
   // Wizard Handlers
   const handleOpenLowStockWizard = () => {
     if (lowStockProducts.length === 0) {
-      toast.success('All items have healthy inventory stock!', { icon: '🎉' });
+      toast.success('All items have healthy inventory stock!');
       return;
     }
 
@@ -439,7 +439,7 @@ export default function OurOrderView({
 
   // WhatsApp Share Generator
   const handleShareWhatsApp = (order: ConfirmedPurchaseOrder) => {
-    const supplierText = order.supplierName ? `🏢 *Vendor:* ${order.supplierName}\n` : '';
+    const supplierText = order.supplierName ? `*Vendor:* ${order.supplierName}\n` : '';
     let itemsText = '';
     order.items.forEach((it, idx) => {
       const unitText = `${it.unitQuantity || 1} ${it.unit || 'Pcs'} (${it.quantityNeeded} Pcs)`;
@@ -447,7 +447,7 @@ export default function OurOrderView({
       const lineTotalText = it.totalCost ? ` -> Rs. ${it.totalCost.toLocaleString()}` : '';
       const statusText =
         it.status === 'RECEIVED'
-          ? ' [✓ Received]'
+          ? ' [Received]'
           : it.status === 'PARTIALLY_RECEIVED'
           ? ` [Partial: ${it.receivedUnitQuantity || 0}/${it.unitQuantity || 0}]`
           : '';
@@ -455,16 +455,16 @@ export default function OurOrderView({
     });
 
     const message =
-      `📦 *PURCHASE REQUISITION ORDER*\n` +
-      `🏢 *Distributor Management System*\n` +
-      `📋 *PO Ref:* #${order.orderNumber}\n` +
+      `*PURCHASE REQUISITION ORDER*\n` +
+      `*Distributor Management System*\n` +
+      `*PO Ref:* #${order.orderNumber}\n` +
       supplierText +
-      `📅 *Date:* ${new Date(order.date).toLocaleDateString()}\n` +
+      `*Date:* ${new Date(order.date).toLocaleDateString()}\n` +
       `----------------------------------------\n` +
       itemsText +
       `----------------------------------------\n` +
-      `📦 *Total Line Items:* ${order.items.length}\n` +
-      `💰 *Total Estimated Value:* Rs. ${order.totalAmount.toLocaleString()}\n\n` +
+      `*Total Line Items:* ${order.items.length}\n` +
+      `*Total Estimated Value:* Rs. ${order.totalAmount.toLocaleString()}\n\n` +
       `_Please confirm dispatch schedule and delivery ETA._`;
 
     let phone = order.supplierPhone ? order.supplierPhone.replace(/[^0-9]/g, '') : '';
@@ -637,7 +637,7 @@ export default function OurOrderView({
       })
     );
 
-    toast.success(`Received +${arrivedPieces} pcs of "${item.name}" into inventory!`, { icon: '📦' });
+    toast.success(`Received +${arrivedPieces} pcs of "${item.name}" into inventory!`);
     setReceiveItemModal((prev) => ({ ...prev, isOpen: false, item: null }));
   };
 
@@ -700,8 +700,7 @@ export default function OurOrderView({
     );
 
     toast.success(
-      `All items from Order #${order.orderNumber} (+${totalPiecesReceived} pcs) successfully received!`,
-      { icon: '✅' }
+      `All items from Order #${order.orderNumber} (+${totalPiecesReceived} pcs) successfully received!`
     );
     setReceiveAllModal({ isOpen: false, order: null, updateMasterCost: true, paymentMethod: 'NONE' });
   };
@@ -902,7 +901,13 @@ export default function OurOrderView({
               setSupplierFilter={setSupplierFilter}
               activeSuppliersInOrders={activeSuppliersInOrders}
               onShareWhatsApp={handleShareWhatsApp}
-              onPrintPO={(order) => setPrintOrderModal(order)}
+              onPrintPO={(order) => {
+                if (!order.items || order.items.length === 0) {
+                  toast.error('Cannot print an empty purchase order with no items.');
+                  return;
+                }
+                setPrintOrderModal(order);
+              }}
               onReceiveAll={handleOpenReceiveAll}
               onReceiveItem={handleOpenReceiveItem}
               onDeleteOrder={handleDeleteOrder}
@@ -919,7 +924,13 @@ export default function OurOrderView({
                 setExpandedHistoryOrderIds((prev) => ({ ...prev, [orderId]: !prev[orderId] }))
               }
               onShareWhatsApp={handleShareWhatsApp}
-              onPrintPO={(order) => setPrintOrderModal(order)}
+              onPrintPO={(order) => {
+                if (!order.items || order.items.length === 0) {
+                  toast.error('Cannot print an empty purchase order with no items.');
+                  return;
+                }
+                setPrintOrderModal(order);
+              }}
               onDeleteOrder={handleDeleteOrder}
               onSwitchToPlaced={() => setActiveTab('placed')}
               onSwitchToDraft={() => setActiveTab('draft')}

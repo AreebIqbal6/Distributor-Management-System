@@ -57,9 +57,7 @@ export const QuickExpenseModal: React.FC<QuickExpenseModalProps> = ({
     }
 
     if (isOverDrawer) {
-      toast('Warning: Expense exceeds current drawer balance', {
-        icon: '⚠️',
-      });
+      toast.error('Warning: Expense exceeds current drawer balance');
     }
 
     const type = mode === 'EXPENSE' ? 'EXPENSE_OUT' : 'FLOAT_IN';

@@ -290,7 +290,7 @@ export default function SalesmanTargetsView({ bookers }: SalesmanTargetsViewProp
                       {item.gap > 0 ? (
                         <span>Remaining Gap: Rs. {item.gap.toLocaleString()} (Req. Rs. {item.requiredDailyRunRate.toLocaleString()}/day)</span>
                       ) : (
-                        <span className="text-emerald-600 font-semibold">🎉 Target Achieved & Surpassed!</span>
+                        <span className="text-emerald-600 font-semibold flex items-center gap-1"><CheckCircle2 size={13} /> Target Achieved & Surpassed!</span>
                       )}
                     </div>
                   </div>

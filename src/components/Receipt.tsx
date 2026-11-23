@@ -3,6 +3,7 @@ import React from 'react';
 import Barcode from 'react-barcode';
 import { QRCodeSVG } from 'qrcode.react';
 import { toWords } from 'number-to-words';
+import { FileText } from 'lucide-react';
 import { getCurrencySymbol, getCurrencyWord } from '../utils/currency';
 
 export interface ReceiptData {
@@ -61,6 +62,23 @@ export default function Receipt({ data, className = '', isPrintable = true }: Re
   const sym = getCurrencySymbol();
   const currencyWord = getCurrencyWord();
   
+  // Guard: Never render or print an empty receipt
+  if (!data.items || data.items.length === 0) {
+    return (
+      <div className={`receipt-container bg-transparent print:hidden flex flex-col items-center justify-center p-8 ${className}`}>
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-8 max-w-md w-full text-center shadow-sm">
+          <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 flex items-center justify-center mx-auto mb-3">
+            <FileText size={24} />
+          </div>
+          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1">Receipt Unavailable</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Order #{displayId} contains no recorded line items. Empty receipts cannot be displayed or printed.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   // Smart chunking: first page gets fewer items (has header), continuation pages get more
   const chunks: typeof data.items[] = [];
   if (data.items.length <= ITEMS_FIRST_PAGE) {

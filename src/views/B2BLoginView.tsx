@@ -158,9 +158,9 @@ export default function B2BLoginView({ onLoginSuccess }: { onLoginSuccess: () =>
                 return /iphone|ipad|ipod/.test(userAgent);
               };
               if (isIos()) {
-                toast.success("To install on iPhone: Tap the Share button at the bottom, then 'Add to Home Screen'.", { duration: 5000, icon: '📱' });
+                toast.success("To install on iPhone: Tap the Share button at the bottom, then 'Add to Home Screen'.", { duration: 5000 });
               } else {
-                toast("App might already be installed, or your browser doesn't support automatic installation. Try opening browser menu and selecting 'Install App' or 'Add to Home Screen'.", { duration: 5000, icon: 'ℹ️' });
+                toast("App might already be installed, or your browser doesn't support automatic installation. Try opening browser menu and selecting 'Install App' or 'Add to Home Screen'.", { duration: 5000 });
               }
             }
           }}

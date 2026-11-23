@@ -6,6 +6,10 @@ import toast from 'react-hot-toast';
 import { ensureBackupFolder } from './backupValidator';
 
 export const saveOrderBackup = async (orderId: string, cart: any[], details: any) => {
+  if (!cart || cart.length === 0) {
+    toast.error('Cannot backup an empty order with no items.');
+    return false;
+  }
   const isTauri = '__TAURI_INTERNALS__' in window || '__TAURI__' in window;
 
   try {

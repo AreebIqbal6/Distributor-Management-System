@@ -20,6 +20,9 @@ async function fetchImageBase64(url: string) {
 }
 
 export const generateOrderExcel = async (orderId: string, cart: any[], details: any) => {
+  if (!cart || cart.length === 0) {
+    throw new Error("Cannot generate Excel for empty order with no line items.");
+  }
   try {
     const isTauri = '__TAURI_INTERNALS__' in window || '__TAURI__' in window;
     

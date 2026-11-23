@@ -156,6 +156,7 @@ export default function AdminPOSView() {
   const [viewOrderDetails, setViewOrderDetails] = useState<any>(null);
   
   const [receiptOrderDetails, setReceiptOrderDetails] = useState<any>(null);
+  const [lastDispatchedOrder, setLastDispatchedOrder] = useState<any>(null);
   
   // B2B Wholesale Fields
   const [clientName, setClientName] = useState(() => localStorage.getItem('shaheen_admin_clientName') || '');
@@ -1323,6 +1324,7 @@ export default function AdminPOSView() {
               setLastReceiptNumber('');
               setDraftOrderId('');
               setActiveSupabaseId('');
+      setLastDispatchedOrder(null);
             }}
           >Yes, Clear</button>
         </div>
@@ -1341,6 +1343,7 @@ export default function AdminPOSView() {
       setLastReceiptNumber('');
       setDraftOrderId('');
       setActiveSupabaseId('');
+      setLastDispatchedOrder(null);
       setTimeout(() => hiddenScannerRef.current?.focus(), 100);
   }, []);
 
@@ -1405,6 +1408,15 @@ export default function AdminPOSView() {
     setTimeout(() => hiddenScannerRef.current?.focus(), 100);
   }, []);
 
+  const handlePrintDispatchedReceipt = useCallback(() => {
+    const orderToPrint = lastDispatchedOrder || pastOrders.find(o => String(o.receiptNumber) === String(lastReceiptNumber)) || pastOrders[0];
+    if (!orderToPrint || !orderToPrint.items || orderToPrint.items.length === 0) {
+      toast.error('No dispatched order line items available to print.');
+      return;
+    }
+    setReceiptOrderDetails(orderToPrint);
+  }, [lastDispatchedOrder, pastOrders, lastReceiptNumber]);
+
   const handleDispatch = useCallback(async () => {
     if (isSubmitting || isDispatchingRef.current) return false;
 
@@ -1449,23 +1461,24 @@ export default function AdminPOSView() {
       if (window.electronAPI?.dispatchOrder) {
         const res = await window.electronAPI.dispatchOrder(orderData);
         if (res?.success) {
-          setPastOrders(prev => [{ receiptNumber: res.orderId, date: new Date(), ...orderData }, ...prev]);
+          const dispatched = { receiptNumber: res.orderId, date: new Date(), ...orderData };
+          setPastOrders(prev => [dispatched, ...prev]);
           setLastReceiptNumber(res.orderId);
+          setLastDispatchedOrder(dispatched);
           setIsCheckoutSuccess(true);
           isDispatchingRef.current = false;
-          isDispatchingRef.current = false;
-        setIsSubmitting(false);
+          setIsSubmitting(false);
           return true;
         } else {
           toast.error("Dispatch failed: " + res?.error);
           isDispatchingRef.current = false;
-          isDispatchingRef.current = false;
-        setIsSubmitting(false);
+          setIsSubmitting(false);
           return false;
         }
       } else {
         setPastOrders(prev => [newOrder, ...prev]);
         setLastReceiptNumber(newOrder.receiptNumber as string);
+        setLastDispatchedOrder(newOrder);
 
         try {
           if (window.__TAURI_INTERNALS__ || window.__TAURI__) {
@@ -1703,6 +1716,7 @@ export default function AdminPOSView() {
                   isCheckoutSuccess={isCheckoutSuccess}
                   lastReceiptNumber={lastReceiptNumber}
                   onPrintReceipt={handlePrintReceipt}
+                  onPrintDispatchedReceipt={handlePrintDispatchedReceipt}
                   onStartNewOrder={handleStartNewOrder}
                   subTotal={subTotal}
                   total={total}
@@ -1714,28 +1728,35 @@ export default function AdminPOSView() {
                   onToggleTaxExempt={() => setOrderTaxExempt(!orderTaxExempt)}
                   previousBalance={customerPreviousBalance}
                   onShareWhatsApp={() => {
+                    const orderToShare = (lastDispatchedOrder && lastDispatchedOrder.items && lastDispatchedOrder.items.length > 0)
+                      ? lastDispatchedOrder
+                      : (cart.length > 0 ? { items: cart, clientName, area, subTotal, total, tax, taxRate, receiptNumber: draftOrderId } : null);
+                    if (!orderToShare || !orderToShare.items || orderToShare.items.length === 0) {
+                      toast.error('Cannot generate WhatsApp receipt for an empty order.');
+                      return;
+                    }
                     const rawStoreName = localStorage.getItem('shaheen_store_name');
-  const storeName = (!rawStoreName || rawStoreName.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStoreName;
+                    const storeName = (!rawStoreName || rawStoreName.toLowerCase().includes('shaheen')) ? 'Distributor Management System' : rawStoreName;
                     const ntn = localStorage.getItem('shaheen_ntn') || undefined;
                     const strn = localStorage.getItem('shaheen_strn') || undefined;
                     const text = generateCustomerReceiptWhatsAppText({
-                      receiptNumber: lastReceiptNumber ? String(lastReceiptNumber) : draftOrderId,
+                      receiptNumber: lastReceiptNumber ? String(lastReceiptNumber) : (orderToShare.receiptNumber || draftOrderId),
                       storeName,
-                      clientName,
-                      area,
-                      items: cart.map(item => ({
+                      clientName: orderToShare.clientName || clientName,
+                      area: orderToShare.area || area,
+                      items: orderToShare.items.map((item: any) => ({
                         name: item.name,
                         quantity: item.quantity,
                         unit: item.uom,
                         price: item.price,
                         total: item.price * item.quantity
                       })),
-                      subTotal,
-                      taxAmount: tax > 0 ? tax : undefined,
-                      taxRate: tax > 0 ? taxRate : undefined,
-                      total,
+                      subTotal: orderToShare.subTotal ?? subTotal,
+                      taxAmount: (orderToShare.tax || tax) > 0 ? (orderToShare.tax || tax) : undefined,
+                      taxRate: (orderToShare.taxRate || taxRate) > 0 ? (orderToShare.taxRate || taxRate) : undefined,
+                      total: orderToShare.total ?? total,
                       previousBalance: customerPreviousBalance,
-                      netTotalDue: customerPreviousBalance ? total + customerPreviousBalance : undefined,
+                      netTotalDue: customerPreviousBalance ? (orderToShare.total ?? total) + customerPreviousBalance : undefined,
                       ntn,
                       strn
                     });
