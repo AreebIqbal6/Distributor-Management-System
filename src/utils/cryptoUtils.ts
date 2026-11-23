@@ -1,7 +1,17 @@
 /**
  * Utility functions for cryptographic operations.
- * Reverted to base64 encoding per user request to allow admins to view plaintext passwords.
+ * Supports legacy base64 decoding for Booker management UI while providing
+ * cryptographic salted SHA-256 hashing for Admin offline authentication.
  */
+
+export const computeSecureHash = async (plainText: string): Promise<string> => {
+  const salt = "shaheen_pos_salt_v1";
+  const encoder = new TextEncoder();
+  const data = encoder.encode(plainText + salt);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+};
 
 export const hashPassword = async (password: string): Promise<string> => {
   return btoa(password);

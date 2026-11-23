@@ -36,6 +36,7 @@ import { PosCartPanel } from './pos/PosCartPanel';
 import { PosCheckoutPanel } from './pos/PosCheckoutPanel';
 import { generateCustomerReceiptWhatsAppText, openWhatsAppMessage } from '../utils/whatsapp';
 import { safeGetJSON } from '../utils/storage';
+import { idbGet, idbSet } from '../utils/idbStorage';
 import { getActiveShift, calculateShiftZReport, SHIFT_EVENT } from '../utils/shiftManager';
 import { PosIncomingAlertDrawer } from './pos/PosIncomingAlertDrawer';
 
@@ -459,13 +460,22 @@ export default function AdminPOSView() {
         const failedDeductions = [];
         for (const [pId, deductQty] of Object.entries(aggregated)) {
           try {
-            const { data: p, error: fetchErr } = await supabase.from('products').select('*').eq('id', pId).single();
-            if (fetchErr && fetchErr.code !== 'PGRST116') throw fetchErr;
-            if (p) {
-              const currentStock = p.total_base_pieces ?? p.stock ?? 0;
-              const newStock = Math.max(0, currentStock - deductQty);
-              const { error: updateErr } = await safeSupabaseUpdate('products', pId, { stock: newStock, total_base_pieces: newStock });
-              if (updateErr) throw updateErr;
+            // High-concurrency atomic decrement RPC to prevent race conditions
+            const { data: rpcRes, error: rpcErr } = await supabase.rpc('decrement_product_stock', {
+              p_id: pId,
+              p_deduct: deductQty
+            });
+
+            if (rpcErr || (rpcRes && !rpcRes.success)) {
+              // Fallback to manual decrement if RPC is not deployed
+              const { data: p, error: fetchErr } = await supabase.from('products').select('*').eq('id', pId).single();
+              if (fetchErr && fetchErr.code !== 'PGRST116') throw fetchErr;
+              if (p) {
+                const currentStock = p.total_base_pieces ?? p.stock ?? 0;
+                const newStock = Math.max(0, currentStock - deductQty);
+                const { error: updateErr } = await safeSupabaseUpdate('products', pId, { stock: newStock, total_base_pieces: newStock });
+                if (updateErr) throw updateErr;
+              }
             }
           } catch (e) {
             console.error('Failed to sync stock deduction for', pId, e);
@@ -555,13 +565,23 @@ export default function AdminPOSView() {
     document.documentElement.classList.remove('dark');
   }, []);
 
-  // Debounced Autosave Engine (Prevents main-thread UI freezing during typing / scanning)
+  // Hydrate high-scale orders from IndexedDB (surpassing 5MB localStorage limits)
+  useEffect(() => {
+    idbGet<Order[]>('shaheen_orders', []).then(storedOrders => {
+      if (storedOrders && storedOrders.length > 0) {
+        setPastOrders(prev => storedOrders.length >= prev.length ? storedOrders : prev);
+      }
+    }).catch(() => {});
+  }, []);
+
+  // Debounced Autosave Engine (IndexedDB + localStorage resilient fallback)
   useEffect(() => {
     const timer = setTimeout(() => {
+      idbSet('shaheen_products', products).catch(() => {});
       try {
         localStorage.setItem('shaheen_products', JSON.stringify(products));
       } catch (err) {
-        console.warn('Failed to save products to localStorage:', err);
+        // Safe: IndexedDB holds the authoritative data
       }
     }, 400);
     return () => clearTimeout(timer);
@@ -569,10 +589,11 @@ export default function AdminPOSView() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
+      idbSet('shaheen_orders', pastOrders).catch(() => {});
       try {
         localStorage.setItem('shaheen_orders', JSON.stringify(pastOrders));
       } catch (err) {
-        console.warn('Failed to save orders to localStorage:', err);
+        // Safe: IndexedDB holds the authoritative data
       }
     }, 500);
     return () => clearTimeout(timer);

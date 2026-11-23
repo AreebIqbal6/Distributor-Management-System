@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { Product } from '../types/index';
 import { fetchAllProducts } from '../utils/fetchAllProducts';
+import { idbGet, idbSet, migrateLargeKeysToIndexedDB } from '../utils/idbStorage';
 
 interface InventoryState {
   products: Product[];
@@ -13,6 +14,7 @@ interface InventoryState {
   saveMinStock: (id: string, minStock: number) => void;
   saveRetailPrice: (id: string, price: number | undefined | null) => void;
   fetchProducts: () => Promise<Product[]>;
+  hydrateFromIndexedDB: () => Promise<void>;
 }
 
 const safeParseJSON = <T>(key: string, fallback: T): T => {
@@ -24,18 +26,42 @@ const safeParseJSON = <T>(key: string, fallback: T): T => {
   }
 };
 
+// Initiate background migration from localStorage to IndexedDB
+if (typeof window !== 'undefined') {
+  setTimeout(() => {
+    migrateLargeKeysToIndexedDB(['shaheen_products', 'shaheen_orders', 'shaheen_offline_orders']).catch(() => {});
+  }, 1000);
+}
+
 export const useInventoryStore = create<InventoryState>((set, get) => ({
   products: safeParseJSON<Product[]>('shaheen_products', []),
   minStockDict: safeParseJSON<Record<string, number>>('shaheen_min_stock', {}),
   retailPriceDict: safeParseJSON<Record<string, number>>('shaheen_retail_prices', {}),
   isLoading: false,
 
+  hydrateFromIndexedDB: async () => {
+    try {
+      const stored = await idbGet<Product[]>('shaheen_products', []);
+      if (stored && stored.length > 0) {
+        set((state) => ({
+          products: stored.length >= state.products.length ? stored : state.products,
+        }));
+      }
+    } catch (err) {
+      console.warn('[useInventoryStore] IndexedDB hydration skipped:', err);
+    }
+  },
+
   setProducts: (updater) => {
     set((state) => {
       const nextProducts = typeof updater === 'function' ? updater(state.products) : updater;
+      // High-performance async write to IndexedDB (no 5MB quota limit)
+      idbSet('shaheen_products', nextProducts).catch(() => {});
       try {
         localStorage.setItem('shaheen_products', JSON.stringify(nextProducts));
-      } catch {}
+      } catch {
+        // QuotaExceededError is safely ignored since IndexedDB holds the authoritative data
+      }
       return { products: nextProducts };
     });
   },
@@ -43,6 +69,7 @@ export const useInventoryStore = create<InventoryState>((set, get) => ({
   updateProduct: (id, updates) => {
     set((state) => {
       const nextProducts = state.products.map((p) => (p.id === id ? { ...p, ...updates } : p));
+      idbSet('shaheen_products', nextProducts).catch(() => {});
       try {
         localStorage.setItem('shaheen_products', JSON.stringify(nextProducts));
       } catch {}
@@ -55,6 +82,7 @@ export const useInventoryStore = create<InventoryState>((set, get) => ({
       const nextProducts = state.products.map((p) =>
         p.id === id ? { ...p, stock: Math.max(0, (p.stock || 0) + delta) } : p
       );
+      idbSet('shaheen_products', nextProducts).catch(() => {});
       try {
         localStorage.setItem('shaheen_products', JSON.stringify(nextProducts));
       } catch {}

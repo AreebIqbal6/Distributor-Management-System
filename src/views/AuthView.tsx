@@ -4,6 +4,8 @@ import { supabase } from '../lib/supabase';
 import toast from 'react-hot-toast';
 import AnimatedLogoVideo from '../components/AnimatedLogoVideo';
 
+import { computeSecureHash } from '../utils/cryptoUtils';
+
 interface AuthViewProps {
   onLogin: (bookerName?: string) => void;
 }
@@ -22,11 +24,13 @@ export default function AuthView({ onLogin }: AuthViewProps) {
 
     try {
       if (!navigator.onLine) {
-        // Offline Login Fallback
+        // Offline Login Fallback using salted cryptographic hash
         const savedEmail = localStorage.getItem('admin_offline_email');
         const savedHash = localStorage.getItem('admin_offline_hash');
+        const secureHash = await computeSecureHash(password);
         
-        if (savedEmail === email && savedHash === btoa(password)) {
+        if (savedEmail === email && (savedHash === secureHash || savedHash === btoa(password))) {
+          localStorage.setItem('admin_offline_hash', secureHash);
           localStorage.setItem('shaheen_admin_login_time', Date.now().toString());
           localStorage.setItem('shaheen_admin_auth', 'true');
           onLogin('Admin');
@@ -45,9 +49,10 @@ export default function AuthView({ onLogin }: AuthViewProps) {
 
       // Verify if the user is an admin
       if (data.session) {
-        // Save offline fallback credentials
+        // Save offline fallback credentials with salted cryptographic hashing
+        const secureHash = await computeSecureHash(password);
         localStorage.setItem('admin_offline_email', email);
-        localStorage.setItem('admin_offline_hash', btoa(password));
+        localStorage.setItem('admin_offline_hash', secureHash);
         localStorage.setItem('shaheen_admin_login_time', Date.now().toString());
         localStorage.setItem('shaheen_admin_auth', 'true');
         onLogin('Admin');

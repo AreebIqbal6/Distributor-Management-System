@@ -153,6 +153,22 @@ export default defineConfig({
       input: {
         main: 'index.html',
         admin: 'admin.html'
+      },
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/jspdf') || id.includes('node_modules/html2canvas') || id.includes('node_modules/jspdf-autotable') || id.includes('node_modules/html-to-image')) {
+            return 'export-pdf';
+          }
+          if (id.includes('node_modules/exceljs')) {
+            return 'export-excel';
+          }
+          if (id.includes('node_modules/leaflet') || id.includes('node_modules/react-leaflet')) {
+            return 'map-vendor';
+          }
+          if (id.includes('node_modules/@zxing') || id.includes('node_modules/html5-qrcode') || id.includes('node_modules/@undecaf') || id.includes('node_modules/@ericblade') || id.includes('node_modules/barcode-detector')) {
+            return 'scanner-vendor';
+          }
+        }
       }
     },
     minify: 'terser',

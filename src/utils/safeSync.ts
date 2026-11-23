@@ -17,11 +17,43 @@ export interface OfflineAction {
 
 const OFFLINE_QUEUE_KEY = 'shaheen_offline_sync_queue';
 
+// Ephemeral client-only fields that must be pre-stripped to avoid HTTP 400 Bad Request retry loops
+const CLIENT_ONLY_FIELDS = new Set([
+  'isOffline',
+  'pcsPerBox',
+  'boxPerCtn',
+  'basePrice',
+  'retailPrice',
+  'minStock',
+  'source',
+  'temp_id',
+  'subTotal',
+  'taxAmount',
+  'taxRate',
+  'taxName'
+]);
+
+function preSanitizePayload<T>(payload: T): T {
+  if (Array.isArray(payload)) {
+    return payload.map(item => preSanitizePayload(item)) as unknown as T;
+  }
+  if (payload !== null && typeof payload === 'object') {
+    const clean: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(payload)) {
+      if (!CLIENT_ONLY_FIELDS.has(k)) {
+        clean[k] = v;
+      }
+    }
+    return clean as unknown as T;
+  }
+  return payload;
+}
+
 /**
  * Safely updates a row in Supabase, dynamically stripping columns if the table schema doesn't have them.
  */
 export async function safeSupabaseUpdate(table: string, id: string, payload: any) {
-  let currentPayload = { ...payload };
+  let currentPayload = preSanitizePayload({ ...payload });
   let attempts = 0;
 
   while (attempts < 5) {
@@ -50,7 +82,7 @@ export async function safeSupabaseUpdate(table: string, id: string, payload: any
  * Safely inserts a row or multiple rows into Supabase, stripping unknown schema fields.
  */
 export async function safeSupabaseInsert(table: string, payload: any) {
-  let currentPayload = Array.isArray(payload) ? [...payload.map((p) => ({ ...p }))] : { ...payload };
+  let currentPayload = preSanitizePayload(Array.isArray(payload) ? [...payload.map((p) => ({ ...p }))] : { ...payload });
   let attempts = 0;
 
   while (attempts < 5) {
@@ -87,7 +119,7 @@ export async function safeSupabaseInsert(table: string, payload: any) {
  * Safely upserts row(s) into Supabase, stripping unknown schema fields.
  */
 export async function safeSupabaseUpsert(table: string, payload: any, options?: { onConflict?: string }) {
-  let currentPayload = Array.isArray(payload) ? [...payload.map((p) => ({ ...p }))] : { ...payload };
+  let currentPayload = preSanitizePayload(Array.isArray(payload) ? [...payload.map((p) => ({ ...p }))] : { ...payload });
   let attempts = 0;
 
   while (attempts < 5) {
