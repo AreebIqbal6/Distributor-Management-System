@@ -2,6 +2,7 @@ import type { Order, CartItem, Booker } from '../types/index';
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '../lib/supabase';
 import { safeSupabaseInsert } from '../utils/safeSync';
+import { idbSet } from '../utils/idbStorage';
 import { generateUUID } from '../utils/uuid';
 import { Package, MapPin, User, CreditCard, Send, Building, Phone, ChevronDown, Search } from 'lucide-react';
 import { formatPakistaniPhone } from '../utils/formatPhone';
@@ -186,11 +187,16 @@ export default function B2BCheckout({ cart, total, onSuccess, onBack }: B2BCheck
 
       onSuccess();
     } catch (err: unknown) {
-      // If offline or network error, push to offline queue
+      // If offline or network error, push to resilient IndexedDB offline queue
       console.warn('Network error, saving to offline queue:', err);
       const queue = JSON.parse(localStorage.getItem('shaheen_offline_orders') || '[]');
       queue.push(orderPayload);
-      localStorage.setItem('shaheen_offline_orders', JSON.stringify(queue));
+      idbSet('shaheen_offline_orders', queue).catch(() => {});
+      try {
+        localStorage.setItem('shaheen_offline_orders', JSON.stringify(queue));
+      } catch {
+        // Safe: IndexedDB holds the authoritative queue
+      }
       
       // Still trigger success so the user is unblocked
       onSuccess();

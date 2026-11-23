@@ -5,6 +5,7 @@ import { playNotificationSound } from '../utils/audio';
 import { useDebounce } from '../hooks/useDebounce';
 import { supabase } from '../lib/supabase';
 import { safeSupabaseInsert } from '../utils/safeSync';
+import { idbGet, idbSet } from '../utils/idbStorage';
 import { generateUUID } from '../utils/uuid';
 import { ShoppingCart, Store, CreditCard, Search, ArrowRight, Package, User, LogOut, History, WifiOff, RefreshCw, CheckCircle2, FileText, Smartphone, Trash2, X, MapPin } from 'lucide-react';
 import { fetchAllProducts } from '../utils/fetchAllProducts';
@@ -235,9 +236,13 @@ export default function B2BShopView({ isImpersonating = false }: B2BShopViewProp
       }
       if (failedOrders.length === 0) {
         localStorage.removeItem('shaheen_offline_orders');
+        idbSet('shaheen_offline_orders', []).catch(() => {});
         if (showLoading) toast.success('All offline orders synced successfully!');
       } else {
-        localStorage.setItem('shaheen_offline_orders', JSON.stringify(failedOrders));
+        idbSet('shaheen_offline_orders', failedOrders).catch(() => {});
+        try {
+          localStorage.setItem('shaheen_offline_orders', JSON.stringify(failedOrders));
+        } catch {}
         if (showLoading) toast.error(`${failedOrders.length} order(s) failed to sync. Check console.`);
       }
       await fetchPastOrders();

@@ -38,17 +38,17 @@ export default function AnimatedLogoVideo({
   }, []);
 
   // Standard responsive sizing scale (1:1 aspect ratio):
-  // xs: 32px (micro status)
-  // sm: 48px (compact cards / table loaders)
-  // md: 80px (modals, section loaders)
-  // lg: 120px (auth hero cards)
-  // xl: 144px–192px (desktop full-page portal loader & session verifier)
+  // xs: 28px–32px (micro indicators)
+  // sm: 40px–48px (table row / compact card loaders)
+  // md: 64px–80px (modal / section loaders)
+  // lg: 96px–112px (auth / hero cards)
+  // xl: 128px–144px (full-page portal loader & session verifier)
   const sizeClasses: Record<string, string> = {
-    xs: 'w-8 h-8',
-    sm: 'w-12 h-12',
-    md: 'w-20 h-20',
-    lg: 'w-28 h-28 sm:w-32 sm:h-32',
-    xl: 'w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44',
+    xs: 'w-7 h-7 sm:w-8 sm:h-8',
+    sm: 'w-10 h-10 sm:w-12 sm:h-12',
+    md: 'w-16 h-16 sm:w-20 sm:h-20',
+    lg: 'w-24 h-24 sm:w-28 sm:h-28',
+    xl: 'w-32 h-32 sm:w-36 sm:h-36',
   };
 
   const hasCustomSize = className.includes('w-') || className.includes('h-');
@@ -93,12 +93,14 @@ export default function AnimatedLogoVideo({
             className="w-full h-full object-contain pointer-events-none"
           >
             <source src={splashWebm} type="video/webm" />
-            <source src="/logo_loader.webm" type="video/webm" />
-            <img
-              src="/logo_loader.webp"
-              alt="Distributor Management System"
-              className="w-48 h-48 sm:w-64 sm:h-64 object-contain"
-            />
+            <picture className="w-48 h-48 sm:w-64 sm:h-64 flex items-center justify-center">
+              <source srcSet="/logo_transparent.webp" type="image/webp" />
+              <img
+                src="/logo_transparent.png"
+                alt="Distributor Management System"
+                className="w-full h-full object-contain"
+              />
+            </picture>
           </video>
         </div>
 
@@ -115,26 +117,69 @@ export default function AnimatedLogoVideo({
     );
   }
 
-  // 2. TRANSPARENT COME-AND-GO ANIMATED LOADER
-  // Calibrated 1.5s loop (Come -> Hold -> Go) matching the exact rhythm of loading.
-  // 100% true alpha transparency, visible from frame 0 with zero blank canvas.
+  // 2. TRANSPARENT COME-AND-GO CONTINUOUS ANIMATED LOADER
+  // Calibrated 1.8s loop (Come -> Hold -> Go) matching the exact rhythm of loading.
+  // 100% true alpha transparency, zero cream box, instant 0ms first frame.
   if (mode === 'loader') {
     return (
       <div className={`flex flex-col items-center justify-center ${className}`}>
+        <style>{`
+          @keyframes dms-come-and-go {
+            0% {
+              opacity: 0.35;
+              transform: scale(0.92);
+              filter: drop-shadow(0 4px 12px rgba(16, 185, 129, 0.15));
+            }
+            40% {
+              opacity: 1;
+              transform: scale(1.02);
+              filter: drop-shadow(0 12px 28px rgba(16, 185, 129, 0.35));
+            }
+            60% {
+              opacity: 1;
+              transform: scale(1.00);
+              filter: drop-shadow(0 8px 22px rgba(16, 185, 129, 0.28));
+            }
+            100% {
+              opacity: 0.35;
+              transform: scale(0.92);
+              filter: drop-shadow(0 4px 12px rgba(16, 185, 129, 0.15));
+            }
+          }
+          @keyframes dms-glow-breathe {
+            0%, 100% {
+              transform: scale(0.85);
+              opacity: 0.15;
+            }
+            50% {
+              transform: scale(1.15);
+              opacity: 0.35;
+            }
+          }
+        `}</style>
         <div className={`relative ${sizeClass} flex items-center justify-center select-none`}>
-          {/* Ambient emerald & navy breathing glow backdrop */}
+          {/* Ambient emerald & navy breathing glow backlight */}
           <div
-            className="absolute inset-0 rounded-full bg-emerald-500/15 dark:bg-emerald-400/20 blur-xl pointer-events-none animate-pulse"
-            style={{ animationDuration: '1.5s' }}
+            className="absolute inset-0 rounded-full bg-emerald-500/20 dark:bg-emerald-400/25 blur-xl pointer-events-none"
+            style={{
+              animation: 'dms-glow-breathe 1.8s ease-in-out infinite',
+              willChange: 'transform, opacity',
+            }}
           />
 
           {/* Active 100% Transparent Calibrated Come-and-Go Animated Emblem */}
-          <picture className="relative z-10 w-full h-full flex items-center justify-center">
-            <source srcSet="/logo_loader.webp" type="image/webp" />
+          <picture
+            className="relative z-10 w-full h-full flex items-center justify-center"
+            style={{
+              animation: 'dms-come-and-go 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+              willChange: 'transform, opacity',
+            }}
+          >
+            <source srcSet="/logo_transparent.webp" type="image/webp" />
             <img
-              src="/logo_loader.webp"
+              src="/logo_transparent.png"
               alt="Distributor Management System"
-              className="w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_8px_20px_rgba(16,185,129,0.22)]"
+              className="w-full h-full object-contain pointer-events-none select-none"
               loading="eager"
               decoding="sync"
             />
@@ -161,9 +206,9 @@ export default function AnimatedLogoVideo({
         className="absolute inset-0 rounded-full bg-emerald-500/10 dark:bg-emerald-400/15 blur-lg pointer-events-none"
       />
       <picture className="relative z-10 w-full h-full flex items-center justify-center">
-        <source srcSet="/logo_loader.webp" type="image/webp" />
+        <source srcSet="/logo_transparent.webp" type="image/webp" />
         <img
-          src="/logo_loader.webp"
+          src="/logo_transparent.png"
           alt="Distributor Management System Logo"
           className="w-full h-full object-contain pointer-events-none select-none drop-shadow-[0_4px_12px_rgba(16,185,129,0.20)]"
           loading="eager"

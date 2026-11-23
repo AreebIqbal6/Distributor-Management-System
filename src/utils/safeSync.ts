@@ -52,8 +52,8 @@ function preSanitizePayload<T>(payload: T): T {
 /**
  * Safely updates a row in Supabase, dynamically stripping columns if the table schema doesn't have them.
  */
-export async function safeSupabaseUpdate(table: string, id: string, payload: any) {
-  let currentPayload = preSanitizePayload({ ...payload });
+export async function safeSupabaseUpdate(table: string, id: string, payload: Record<string, unknown>) {
+  let currentPayload = preSanitizePayload({ ...payload }) as Record<string, unknown>;
   let attempts = 0;
 
   while (attempts < 5) {
@@ -81,12 +81,14 @@ export async function safeSupabaseUpdate(table: string, id: string, payload: any
 /**
  * Safely inserts a row or multiple rows into Supabase, stripping unknown schema fields.
  */
-export async function safeSupabaseInsert(table: string, payload: any) {
-  let currentPayload = preSanitizePayload(Array.isArray(payload) ? [...payload.map((p) => ({ ...p }))] : { ...payload });
+export async function safeSupabaseInsert(table: string, payload: Record<string, unknown> | Record<string, unknown>[]) {
+  let currentPayload = preSanitizePayload(
+    Array.isArray(payload) ? [...payload.map((p) => ({ ...p }))] : { ...payload }
+  ) as Record<string, unknown> | Record<string, unknown>[];
   let attempts = 0;
 
   while (attempts < 5) {
-    const { data, error } = await supabase.from(table).insert(currentPayload as any).select();
+    const { data, error } = await supabase.from(table).insert(currentPayload as Record<string, unknown>).select();
 
     if (error) {
       const errMsg = error.message || '';
@@ -118,12 +120,18 @@ export async function safeSupabaseInsert(table: string, payload: any) {
 /**
  * Safely upserts row(s) into Supabase, stripping unknown schema fields.
  */
-export async function safeSupabaseUpsert(table: string, payload: any, options?: { onConflict?: string }) {
-  let currentPayload = preSanitizePayload(Array.isArray(payload) ? [...payload.map((p) => ({ ...p }))] : { ...payload });
+export async function safeSupabaseUpsert(
+  table: string,
+  payload: Record<string, unknown> | Record<string, unknown>[],
+  options?: { onConflict?: string }
+) {
+  let currentPayload = preSanitizePayload(
+    Array.isArray(payload) ? [...payload.map((p) => ({ ...p }))] : { ...payload }
+  ) as Record<string, unknown> | Record<string, unknown>[];
   let attempts = 0;
 
   while (attempts < 5) {
-    const { data, error } = await supabase.from(table).upsert(currentPayload as any, options).select();
+    const { data, error } = await supabase.from(table).upsert(currentPayload as Record<string, unknown>, options).select();
 
     if (error) {
       const errMsg = error.message || '';
