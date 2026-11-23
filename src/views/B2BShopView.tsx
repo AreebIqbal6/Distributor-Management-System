@@ -1014,8 +1014,7 @@ export default function B2BShopView({ isImpersonating = false }: B2BShopViewProp
                            (order.receipt_number || '').toString().toLowerCase().includes(q) || 
                            (order.client_name || order.shop_name || '').toLowerCase().includes(q);
                   }).map((order, idx) => (
-                    <div key={idx} className="bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-800/80 border border-slate-200 dark:border-zinc-800/50 rounded-xl p-4 flex flex-col shadow-sm hover:shadow-md transition-all relative overflow-hidden group">
-                       <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 dark:bg-blue-400/5 rounded-bl-full -z-0 transition-transform group-hover:scale-110 pointer-events-none"></div>
+                    <div key={idx} className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 flex flex-col shadow-sm transition-colors relative overflow-hidden">
                        
                        <div className="flex justify-between items-start mb-4 relative z-10">
                           <div className="flex items-center gap-3">

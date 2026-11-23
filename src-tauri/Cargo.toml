@@ -1,6 +1,6 @@
 [package]
 name = "distributor-management-system"
-version = "0.5.91"
+version = "0.5.92"
 description = "Distributor Management System Desktop Application"
 authors = ["you"]
 license = ""

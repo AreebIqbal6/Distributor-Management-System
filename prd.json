@@ -1,7 +1,7 @@
 {
   "project": "Distributor Management System (DMS)",
   "goal": "Implement missing professional wholesale features, deploy new version, and autonomously launch GTM sales engine to sell custom software in USD and PKR (min target >10,000 PKR).",
-  "version": "0.5.89",
+  "version": "0.5.92",
   "developer": "Precision Quality Services",
   "developer_url": "https://precisionqualityservices.vercel.app",
   "tasks": [

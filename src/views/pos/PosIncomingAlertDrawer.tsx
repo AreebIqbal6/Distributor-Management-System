@@ -51,9 +51,8 @@ export const PosIncomingAlertDrawer: React.FC<PosIncomingAlertDrawerProps> = ({
               {incomingOrders.map((order, idx) => (
                 <div
                   key={order.id || idx}
-                  className="bg-gradient-to-br from-white to-blue-50/30 dark:from-slate-800 dark:to-slate-800/80 border border-blue-100 dark:border-zinc-800/50 rounded-xl p-4 flex flex-col shadow-sm hover:shadow-md transition-all relative overflow-hidden group hover:-translate-y-0.5 active:scale-[0.98]"
+                  className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-4 flex flex-col shadow-sm transition-colors relative overflow-hidden"
                 >
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 dark:bg-blue-400/5 rounded-bl-full -z-0 transition-transform group-hover:scale-110 pointer-events-none"></div>
                   <div className="flex justify-between items-start mb-2 relative z-10">
                     <span className="font-bold text-slate-900 dark:text-slate-50 text-sm">
                       {order.client_name || 'B2B Client'}

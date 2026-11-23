@@ -82,8 +82,11 @@ export default function VersionGate() {
     const searchParams = new URLSearchParams(window.location.search);
     searchParams.set('force_update', timestamp.toString());
     searchParams.set('dms_v', timestamp.toString());
-    const targetUrl = cleanPath + '?' + searchParams.toString() + window.location.hash;
-    window.location.replace(targetUrl);
+    const targetUrl = window.location.origin + cleanPath + '?' + searchParams.toString() + window.location.hash;
+    window.location.href = targetUrl;
+    setTimeout(() => {
+      window.location.reload();
+    }, 400);
   }, []);
 
   const handleUpdateAndReload = useCallback(async () => {
@@ -158,18 +161,15 @@ export default function VersionGate() {
   }
 
   return (
-    <div className="fixed inset-0 z-[9999999] bg-slate-950/90 backdrop-blur-xl flex items-center justify-center p-4 select-none">
-      <div className="w-full max-w-md bg-white dark:bg-zinc-900 border border-red-200 dark:border-red-900/50 rounded-2xl shadow-2xl p-6 flex flex-col items-center text-center relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-        
-        {/* Glow Accent */}
-        <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-red-500 via-amber-500 to-red-500" />
+    <div className="fixed inset-0 z-[9999999] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 select-none">
+      <div className="w-full max-w-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl shadow-xl p-6 flex flex-col items-center text-center relative overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         
         {/* Warning Icon Badge */}
-        <div className="w-16 h-16 rounded-2xl bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center mb-4 mt-2 shadow-inner">
-          <ShieldAlert size={36} strokeWidth={2.2} />
+        <div className="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 flex items-center justify-center mb-3.5 border border-red-200/50 dark:border-red-900/40">
+          <ShieldAlert size={24} strokeWidth={2} />
         </div>
 
-        <h2 className="text-xl font-black text-slate-900 dark:text-slate-50 tracking-tight">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           System Update Required
         </h2>
 
@@ -178,37 +178,37 @@ export default function VersionGate() {
         </p>
 
         {/* Version Compare Badges */}
-        <div className="w-full bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl p-3 my-5 flex items-center justify-around">
+        <div className="w-full bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg p-3 my-4 flex items-center justify-around">
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Your Version</span>
-            <span className="text-sm font-extrabold text-red-600 dark:text-red-400 mt-0.5">v{CURRENT_APP_VERSION}</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Your Version</span>
+            <span className="text-sm font-semibold text-red-600 dark:text-red-400 tabular-nums mt-0.5">v{CURRENT_APP_VERSION}</span>
           </div>
           
-          <div className="h-8 w-px bg-slate-200 dark:border-zinc-800" />
+          <div className="h-7 w-px bg-slate-200 dark:bg-zinc-800" />
 
           <div className="flex flex-col items-center">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Required Version</span>
-            <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">v{requiredVersion}</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Required Version</span>
+            <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">v{requiredVersion}</span>
           </div>
         </div>
 
-        {/* Action Button - Always clickable */}
+        {/* Action Button - Deliberate, clean, un-slopped */}
         <button
           onClick={handleUpdateAndReload}
-          className="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm rounded-lg shadow-sm active:scale-[0.99] transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
-          <RefreshCw size={18} className={isReloading ? 'animate-spin' : ''} />
+          <RefreshCw size={16} className={isReloading ? 'animate-spin' : ''} />
           <span>{isReloading ? 'Purging Cache & Reloading...' : 'Update Now & Reload'}</span>
         </button>
 
-        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-3 font-medium">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-2.5">
           Clicking will clear cached data and load version {requiredVersion} immediately.
         </p>
 
         {/* Secondary Direct Network Bypass */}
         <button
           onClick={executeHardReload}
-          className="mt-3 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer opacity-80 hover:opacity-100"
+          className="mt-2 text-xs font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 underline cursor-pointer"
         >
           Force Hard Reset & Bypass Cache
         </button>
