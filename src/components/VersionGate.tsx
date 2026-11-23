@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { AlertTriangle, RefreshCw, ShieldAlert, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { RefreshCw, ShieldAlert } from 'lucide-react';
 import { 
   CURRENT_APP_VERSION, 
   fetchRemoteVersionInfo, 
@@ -76,45 +76,82 @@ export default function VersionGate() {
     };
   }, [checkVersion]);
 
-  // Automatically trigger update and reload after a brief 1.5s notice
-  useEffect(() => {
-    if (isOutdated && !isReloading) {
-      const timer = setTimeout(() => {
-        handleUpdateAndReload();
-      }, 1500);
-      return () => clearTimeout(timer);
-    }
-  }, [isOutdated, isReloading]);
+  const executeHardReload = useCallback(() => {
+    const timestamp = Date.now();
+    const cleanPath = window.location.pathname;
+    const searchParams = new URLSearchParams(window.location.search);
+    searchParams.set('force_update', timestamp.toString());
+    searchParams.set('dms_v', timestamp.toString());
+    const targetUrl = cleanPath + '?' + searchParams.toString() + window.location.hash;
+    window.location.replace(targetUrl);
+  }, []);
 
-  const handleUpdateAndReload = async () => {
+  const handleUpdateAndReload = useCallback(async () => {
     setIsReloading(true);
 
-    try {
-      // 1. Purge all CacheStorage caches (PWA Service Worker caches)
-      if (typeof window !== 'undefined' && 'caches' in window) {
-        const cacheNames = await caches.keys();
-        await Promise.all(cacheNames.map(name => caches.delete(name)));
-      }
+    // Safety fallback: guaranteed reload within 1000ms even if service worker / cache APIs hang on mobile
+    const safetyTimer = setTimeout(() => {
+      executeHardReload();
+    }, 1000);
 
-      // 2. Unregister service workers to ensure fresh fetch
+    try {
+      // 1. Post SKIP_WAITING to all active/waiting service workers
       if ('serviceWorker' in navigator) {
-        const registrations = await navigator.serviceWorker.getRegistrations();
-        for (const reg of registrations) {
-          await reg.unregister();
+        try {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          for (const reg of registrations) {
+            if (reg.waiting) {
+              reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+            }
+            if (reg.active) {
+              reg.active.postMessage({ type: 'SKIP_WAITING' });
+            }
+            await reg.update().catch(() => {});
+            await reg.unregister().catch(() => {});
+          }
+        } catch (swErr) {
+          console.warn('[VersionGate] SW unregister error:', swErr);
         }
       }
 
-      // Clear chunk reload trackers
-      sessionStorage.removeItem('shaheen_last_chunk_reload');
-      sessionStorage.removeItem('shaheen_chunk_eb_reload');
-    } catch (e) {
-      console.warn('Cache clearing error:', e);
-    }
+      // 2. Purge all CacheStorage caches
+      if (typeof window !== 'undefined' && 'caches' in window) {
+        try {
+          const cacheNames = await caches.keys();
+          await Promise.all(cacheNames.map(name => caches.delete(name)));
+        } catch (cacheErr) {
+          console.warn('[VersionGate] Cache purge error:', cacheErr);
+        }
+      }
 
-    // 3. Force hard browser/webview reload with cache-busting timestamp query parameter
-    const targetUrl = window.location.origin + window.location.pathname + '?v=' + Date.now() + window.location.hash;
-    window.location.href = targetUrl;
-  };
+      // 3. Clear temporary reload trackers and cached version tokens
+      try {
+        sessionStorage.removeItem('shaheen_last_chunk_reload');
+        sessionStorage.removeItem('shaheen_chunk_eb_reload');
+        localStorage.removeItem('dms_app_version');
+      } catch {}
+
+    } catch (e) {
+      console.warn('[VersionGate] Update cleanup error:', e);
+    } finally {
+      clearTimeout(safetyTimer);
+      executeHardReload();
+    }
+  }, [executeHardReload]);
+
+  // Attempt one automatic reload after 2.5 seconds if outdated, but never loop infinitely
+  useEffect(() => {
+    if (isOutdated && !isReloading) {
+      const autoAttempted = sessionStorage.getItem('dms_auto_reload_attempted');
+      if (!autoAttempted) {
+        sessionStorage.setItem('dms_auto_reload_attempted', 'true');
+        const timer = setTimeout(() => {
+          handleUpdateAndReload();
+        }, 2500);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [isOutdated, isReloading, handleUpdateAndReload]);
 
   if (!isOutdated) {
     return null;
@@ -155,19 +192,26 @@ export default function VersionGate() {
           </div>
         </div>
 
-        {/* Action Button */}
+        {/* Action Button - Always clickable */}
         <button
           onClick={handleUpdateAndReload}
-          disabled={isReloading}
-          className="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+          className="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <RefreshCw size={18} className={isReloading ? 'animate-spin' : ''} />
-          <span>{isReloading ? 'Reloading Latest Version...' : 'Update Now & Reload'}</span>
+          <span>{isReloading ? 'Purging Cache & Reloading...' : 'Update Now & Reload'}</span>
         </button>
 
         <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-3 font-medium">
           Clicking will clear cached data and load version {requiredVersion} immediately.
         </p>
+
+        {/* Secondary Direct Network Bypass */}
+        <button
+          onClick={executeHardReload}
+          className="mt-3 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer opacity-80 hover:opacity-100"
+        >
+          Force Hard Reset & Bypass Cache
+        </button>
       </div>
     </div>
   );

@@ -13,6 +13,25 @@ const CURRENT_VERSION = packageJson.version;
 
 // Pre-flight boot self-healing & automatic cache purging on version upgrade
 try {
+  // Check for force-update or cache-bust parameters in URL
+  if (typeof window !== 'undefined' && window.location) {
+    const searchParams = new URLSearchParams(window.location.search);
+    if (searchParams.has('force_update') || searchParams.has('dms_v')) {
+      if ('caches' in window) {
+        caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).catch(() => {});
+      }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(regs => {
+          regs.forEach(r => r.update().catch(() => {}));
+        }).catch(() => {});
+      }
+      searchParams.delete('force_update');
+      searchParams.delete('dms_v');
+      const cleanSearch = searchParams.toString() ? '?' + searchParams.toString() : '';
+      window.history.replaceState(null, '', window.location.pathname + cleanSearch + window.location.hash);
+    }
+  }
+
   const legacyStoreName = localStorage.getItem('shaheen_store_name');
   if (!legacyStoreName || legacyStoreName.toLowerCase().includes('shaheen')) {
     localStorage.setItem('shaheen_store_name', 'Distributor Management System');
