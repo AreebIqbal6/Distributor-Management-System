@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Distributor Management System",
-  "version": "0.5.91",
+  "version": "0.5.92",
   "identifier": "com.distributor.management.system",
   "build": {
     "frontendDist": "https://distributormanagementsystem.vercel.app",

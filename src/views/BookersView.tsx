@@ -438,7 +438,7 @@ export default function BookersView() {
           </div>
           <button
             onClick={isAdding ? closeForm : openAddForm}
-            className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-sm font-semibold transition-colors flex items-center gap-2 shadow-sm shadow-blue-600/20 shrink-0"
+            className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors flex items-center gap-2 shadow-sm shrink-0"
           >
             {isAdding ? <X size={18} /> : <Plus size={18} />}
             {isAdding ? 'Cancel' : 'Add Booker'}

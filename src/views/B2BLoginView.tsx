@@ -136,11 +136,11 @@ export default function B2BLoginView({ onLoginSuccess }: { onLoginSuccess: () =>
         <div className="mx-auto mb-6 flex justify-center">
           <AnimatedLogoVideo mode="hero" className="w-32 h-32" />
         </div>
-        <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
           Booker Portal
         </h2>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 font-medium mb-4">
-          Secure Field Agent Access
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 mb-4">
+          Field Agent Station Access
         </p>
 
         {!isStandalone && (
@@ -164,70 +164,70 @@ export default function B2BLoginView({ onLoginSuccess }: { onLoginSuccess: () =>
               }
             }
           }}
-          className="mx-auto flex items-center gap-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-900 px-5 py-2.5 rounded-full text-sm font-bold shadow-lg hover:scale-105 transition-transform"
+          className="mx-auto flex items-center gap-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-900 px-4 py-2 rounded-lg text-xs font-semibold shadow-sm hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors cursor-pointer"
         >
-          <Smartphone size={16} /> Install Booker App
+          <Smartphone size={14} /> Install Booker App
         </button>
         )}
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white dark:bg-zinc-900/60 backdrop-blur-md py-8 px-4 shadow-2xl sm:rounded-2xl sm:px-10 border border-slate-100 dark:border-zinc-800/50/50">
+      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-white dark:bg-zinc-900/60 backdrop-blur-md py-6 px-4 shadow-sm sm:rounded-xl sm:px-8 border border-slate-200 dark:border-zinc-800">
           
-          <div className="mb-6 bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 p-3 rounded-lg flex items-center gap-2 text-xs font-bold uppercase tracking-wide border border-amber-200 dark:border-amber-800/30">
-             <WifiOff size={16} /> Offline Login Supported
+          <div className="mb-5 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 p-2.5 rounded-lg flex items-center gap-2 text-xs font-medium border border-amber-200/60 dark:border-amber-800/30">
+             <WifiOff size={15} /> Offline Login Supported
           </div>
 
-          <form className="space-y-6" onSubmit={handleLogin}>
+          <form className="space-y-4" onSubmit={handleLogin}>
             <div>
-              <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5 uppercase tracking-wide">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Username
               </label>
-              <div className="mt-1 relative">
+              <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <User className="h-5 w-5 text-slate-400" />
+                  <User className="h-4 w-4 text-slate-400" />
                 </div>
                 <input
                   type="text"
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="appearance-none block w-full pl-10 pr-10 py-3 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-white font-medium transition-all"
+                  className="appearance-none block w-full pl-9 pr-3 py-2 text-sm border border-slate-300 dark:border-zinc-700 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-white transition-colors"
                   placeholder="Enter your username"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5 uppercase tracking-wide">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                 Password
               </label>
-              <div className="mt-1 relative">
+              <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Key className="h-5 w-5 text-slate-400" />
+                  <Key className="h-4 w-4 text-slate-400" />
                 </div>
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="appearance-none block w-full pl-10 pr-10 py-3 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-white font-medium transition-all"
+                  className="appearance-none block w-full pl-9 pr-3 py-2 text-sm border border-slate-300 dark:border-zinc-700 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-white transition-colors"
                   placeholder="Enter your password"
                 />
               </div>
             </div>
 
             {error && (
-              <div className="text-red-500 text-sm font-medium bg-red-50 dark:bg-red-900/20 p-3 rounded-lg border border-red-200 dark:border-red-800/30">
+              <div className="text-red-500 text-xs font-medium bg-red-50 dark:bg-red-900/20 p-2.5 rounded-lg border border-red-200 dark:border-red-800/30">
                 {error}
               </div>
             )}
 
-            <div>
+            <div className="pt-2">
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex justify-center items-center py-3.5 px-4 border border-transparent rounded-xl shadow-lg shadow-blue-600/30 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full flex justify-center items-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isLoading ? (
                   <div className="flex items-center gap-2">

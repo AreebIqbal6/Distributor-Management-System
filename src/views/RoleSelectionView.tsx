@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shield, ShoppingBag } from 'lucide-react';
+import { Shield, ShoppingBag, ArrowRight } from 'lucide-react';
 import AnimatedLogoVideo from '../components/AnimatedLogoVideo';
 
 const RoleSelectionView = () => {
@@ -11,58 +11,51 @@ const RoleSelectionView = () => {
     navigate(role === 'admin' ? '/admin' : '/booker');
   };
 
-  const rawLogo = localStorage.getItem('shaheen_store_logo') || localStorage.getItem('shaheen_logo');
-  const logo = (!rawLogo || rawLogo.toLowerCase().includes('shaheen') || rawLogo === '/logo_old.png') ? '/logo_transparent.png' : rawLogo;
-
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-zinc-900 flex flex-col items-center justify-center p-6">
-      <div className="max-w-4xl w-full">
-        <div className="text-center mb-12">
-          <div className="flex justify-center mb-6">
-            <AnimatedLogoVideo mode="hero" className="w-28 h-28" />
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0a0a0c] flex flex-col items-center justify-center p-6">
+      <div className="max-w-2xl w-full">
+        <div className="text-center mb-10">
+          <div className="flex justify-center mb-5">
+            <AnimatedLogoVideo mode="hero" className="w-24 h-24" />
           </div>
-          <h1 className="text-4xl font-bold text-slate-900 dark:text-white mb-4">Welcome to Distributor Management System</h1>
-          <p className="text-lg text-slate-600 dark:text-zinc-400">Please configure this device by selecting its primary role.</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Configure Station Role</h1>
+          <p className="text-sm text-slate-500 dark:text-zinc-400">Select the operational role for this device.</p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid sm:grid-cols-2 gap-4">
           {/* Admin Option */}
           <button
             onClick={() => handleSelectRole('admin')}
-            className="group relative bg-white dark:bg-zinc-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-emerald-500 overflow-hidden text-left"
+            className="group bg-white dark:bg-zinc-900/60 p-6 rounded-xl border border-slate-200 dark:border-zinc-800 hover:border-slate-400 dark:hover:border-zinc-600 shadow-sm transition-colors text-left cursor-pointer"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-teal-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="relative z-10">
-              <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <Shield className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
-              </div>
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Administrator POS</h2>
-              <p className="text-slate-600 dark:text-zinc-400 mb-6">
-                Full access to inventory management, sales processing, analytics, and settings. Recommended for the main store counter.
-              </p>
-              <div className="flex items-center text-emerald-600 dark:text-emerald-400 font-semibold">
-                Configure as Admin →
-              </div>
+            <div className="w-10 h-10 bg-slate-100 dark:bg-zinc-800 rounded-lg flex items-center justify-center mb-4 text-slate-700 dark:text-slate-300">
+              <Shield size={20} />
+            </div>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white mb-1.5">Administrator POS</h2>
+            <p className="text-xs text-slate-500 dark:text-zinc-400 mb-4 leading-relaxed">
+              Full inventory management, cash control, accounting ledgers, and settings for main terminal.
+            </p>
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400">
+              <span>Open Admin Station</span>
+              <ArrowRight size={14} />
             </div>
           </button>
 
           {/* Booker Option */}
           <button
             onClick={() => handleSelectRole('booker')}
-            className="group relative bg-white dark:bg-zinc-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-blue-500 overflow-hidden text-left"
+            className="group bg-white dark:bg-zinc-900/60 p-6 rounded-xl border border-slate-200 dark:border-zinc-800 hover:border-slate-400 dark:hover:border-zinc-600 shadow-sm transition-colors text-left cursor-pointer"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="relative z-10">
-              <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <ShoppingBag className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-              </div>
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">Booker Portal</h2>
-              <p className="text-slate-600 dark:text-zinc-400 mb-6">
-                Streamlined interface for taking orders, managing carts, and offline syncing. Recommended for field tablets and order takers.
-              </p>
-              <div className="flex items-center text-blue-600 dark:text-blue-400 font-semibold">
-                Configure as Booker →
-              </div>
+            <div className="w-10 h-10 bg-slate-100 dark:bg-zinc-800 rounded-lg flex items-center justify-center mb-4 text-slate-700 dark:text-slate-300">
+              <ShoppingBag size={20} />
+            </div>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white mb-1.5">Field Booker Portal</h2>
+            <p className="text-xs text-slate-500 dark:text-zinc-400 mb-4 leading-relaxed">
+              Order booking, catalog viewing, client registers, and GPS route logging for field devices.
+            </p>
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400">
+              <span>Open Booker Station</span>
+              <ArrowRight size={14} />
             </div>
           </button>
         </div>
@@ -72,3 +65,4 @@ const RoleSelectionView = () => {
 };
 
 export default RoleSelectionView;
+
